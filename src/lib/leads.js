@@ -7,7 +7,7 @@
  */
 export const SHEET_WEBHOOK =
   import.meta.env.VITE_SHEET_WEBHOOK_URL ||
-  'https://script.google.com/macros/s/AKfycbweyzu9lF5p4T5VdUKr4Z8-hTMgkz8JHDvSJQ02VGBq9bElQxy8gYrLxcI7fmnAb6ej/exec';
+  'https://script.google.com/macros/s/AKfycbxUF0Bi7qYyBb1gXYAd7yBYNQOWRCZOPAjm0xd1Wws4etTxMvU_9CKiuLm7IXqcp4Q/exec';
 
 /**
  * Append a lead row. Resolves true when the row was (almost certainly) written.
@@ -22,30 +22,35 @@ export async function pushLeadToSheet(lead) {
     Object.fromEntries(Object.entries(lead).filter(([, v]) => v !== undefined && v !== null && v !== ''))
   );
 
+  let res;
   try {
-    const res = await fetch(SHEET_WEBHOOK, { method: 'POST', body });
-    // Apps Script catches its own exceptions and still answers 200, so inspect the
-    // body when it is readable.
-    const text = await res.text().catch(() => '');
-    if (text) {
-      try {
-        const decoded = JSON.parse(text);
-        const result = String(decoded.result ?? decoded.status ?? '').toLowerCase();
-        if (result === 'error' || result === 'fail' || result === 'failure' || decoded.ok === false) return false;
-      } catch {
-        // Not JSON — Apps Script sometimes returns its HTML wrapper. Treat 2xx as written.
-      }
-    }
-    return res.ok || res.type === 'opaque';
+    res = await fetch(SHEET_WEBHOOK, { method: 'POST', body });
   } catch {
-    // Some deployments omit CORS headers on the redirect hop, which surfaces as a
-    // TypeError even though the row was written. Re-send opaquely so nothing is lost.
-    try {
-      await fetch(SHEET_WEBHOOK, { method: 'POST', mode: 'no-cors', body });
-      return true;
-    } catch {
-      return false;
-    }
+    // A correctly deployed Web App ("Who has access: Anyone") answers with readable
+    // CORS headers. A throw here means the request never got through — almost always
+    // a 401 from a deployment that still requires a Google sign-in. Never report that
+    // as success: a `mode: 'no-cors'` retry would look like it worked and silently
+    // drop the lead.
+    return false;
+  }
+
+  if (!res.ok) return false;
+
+  // Apps Script catches its own exceptions and still answers 200, so a 2xx alone is
+  // not proof. Inspect the body.
+  const text = await res.text().catch(() => '');
+  if (!text) return false;
+
+  try {
+    const decoded = JSON.parse(text);
+    const result = String(decoded.result ?? decoded.status ?? '').toLowerCase();
+    if (decoded.ok === false) return false;
+    if (result === 'error' || result === 'fail' || result === 'failure') return false;
+    return result === 'success' || result === 'ok' || decoded.ok === true;
+  } catch {
+    // Not JSON. If Google served its sign-in page instead of the script, that is a
+    // misconfigured deployment, not a written row.
+    return !/<(!doctype|html)/i.test(text.slice(0, 200));
   }
 }
 

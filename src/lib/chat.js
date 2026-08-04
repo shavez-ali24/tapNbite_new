@@ -33,9 +33,9 @@ const TOOLS = [
       description:
         "Record a restaurant owner's contact details so the Tap N Bite team can call them " +
         'about a demo. Call this only when the person has actually given you their restaurant ' +
-        'name, city, phone number and email in the conversation. Never invent, guess, ' +
-        'autocomplete or use placeholder values. Call it once per person; do not call it ' +
-        'again after it has succeeded.',
+        'name, city, phone number, email AND their preferred time for the call. Ask for the ' +
+        'preferred time before calling this. Never invent, guess, autocomplete or use ' +
+        'placeholder values. Call it once per person; do not call it again after it has succeeded.',
       parameters: {
         type: 'object',
         properties: {
@@ -45,7 +45,10 @@ const TOOLS = [
           email: { type: 'string', description: 'Email address exactly as given.' },
           preferredTime: {
             type: 'string',
-            description: 'When they would like to be contacted, in their own words. Empty string if they did not say.',
+            description:
+              'When they want the demo call, in their own words (e.g. "tomorrow after 4pm", ' +
+              '"weekday mornings", "anytime"). Always ask for this before saving. Empty string ' +
+              'only if they explicitly refused to say.',
           },
           name: { type: 'string', description: "The person's own name if they gave it, otherwise an empty string." },
           notes: { type: 'string', description: 'One short line on their main problem or requirement, if mentioned.' },

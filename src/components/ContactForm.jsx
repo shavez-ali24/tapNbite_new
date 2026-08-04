@@ -6,8 +6,9 @@ import { pushLeadToSheet } from '../lib/leads.js';
 /**
  * Writes the lead straight to the Google Sheet — there is no PHP backend any more.
  *
- * Fields mirror the Sheet's columns exactly (see docs/google-sheet-webhook.md):
- * email, phone, city, restaurantName, preferredTime, source, message.
+ * Fields mirror the Sheet's columns (see docs/google-sheet-webhook.md):
+ * restaurantName, email, phone, city, preferredTime, source. The Sheet's Notes
+ * column is left to the chatbot — the form does not ask for a message.
  */
 const FIELDS = [
   { name: 'restaurantName', label: 'Restaurant name', type: 'text', required: true },
@@ -89,13 +90,6 @@ export default function ContactForm() {
             />
           </div>
         ))}
-
-        <div>
-          <label htmlFor="message" className="mb-2 block text-sm font-semibold text-slate-900">
-            What do you want to solve?
-          </label>
-          <textarea id="message" name="message" rows={4} className={`${inputClass} resize-none`} />
-        </div>
 
         <button
           type="submit"
