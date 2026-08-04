@@ -74,29 +74,65 @@ h5,
   color: transparent;
 }
 
-/* Scroll reveal — driven by [data-reveal] + IntersectionObserver in useScrollReveal */
+/* Scroll reveal — GSAP owns every transform (see hooks/useScrollReveal.js).
+   CSS only hides the element so it cannot flash before GSAP seeds its start state. */
 [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 20px, 0);
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-[data-reveal='left'] {
-  transform: translate3d(-26px, 0, 0);
-}
-[data-reveal='right'] {
-  transform: translate3d(26px, 0, 0);
-}
-[data-reveal='scale'] {
-  transform: scale(0.95);
-}
-[data-reveal='fade'] {
-  transform: none;
 }
 [data-reveal].is-visible {
   opacity: 1;
-  transform: none;
+}
+
+/* Pointer-tilt cards. The transform is driven by GSAP; this sets up the 3D context
+   and the cursor-tracking glow. */
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tilt-card--glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  background: radial-gradient(
+    circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(249, 115, 22, 0.16),
+    transparent 55%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+.tilt-card--glow:hover::before {
+  opacity: 1;
+}
+
+/* Reflection sweeping across the hero screenshot, like light catching a screen. */
+.hero-shot-sheen {
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.42) 46%,
+    rgba(255, 255, 255, 0.08) 58%,
+    transparent 70%
+  );
+  background-size: 280% 100%;
+  animation: heroSheen 7.5s cubic-bezier(0.4, 0, 0.2, 1) 1.6s infinite;
+}
+@keyframes heroSheen {
+  0% {
+    background-position: 180% 0;
+  }
+  38%,
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+/* Gradient hairline that draws itself in as the steps row scrolls into view. */
+.step-rail {
+  transform-origin: left center;
 }
 
 /* Light sweep across primary buttons on hover */

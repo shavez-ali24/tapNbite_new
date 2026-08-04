@@ -1,8 +1,13 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo.jsx';
 import ContactForm from '../components/ContactForm.jsx';
-import { ArrowRight, Check, ChevronRight, Clock, Mail, Phone } from '../components/icons.jsx';
-import { Badge, FaqItem, IconTile, PingDot } from '../components/ui.jsx';
+import Hero from '../components/Hero.jsx';
+import AnimatedText from '../components/AnimatedText.jsx';
+import TiltCard from '../components/TiltCard.jsx';
+import { ChevronRight, Clock, Mail, Phone } from '../components/icons.jsx';
+import { Badge, FaqItem, IconTile } from '../components/ui.jsx';
+import { EASE, ScrollTrigger, gsap, parallax, prefersReducedMotion } from '../lib/animate.js';
 
 const FEATURES = [
   {
@@ -127,6 +132,45 @@ function MarqueeTrack({ ariaHidden = false }) {
 }
 
 export default function Home() {
+  const stepsRef = useRef(null);
+
+  // Draw the connecting rail across the onboarding steps as they scroll into view, and
+  // pop each numbered badge as the line reaches it.
+  useEffect(() => {
+    const el = stepsRef.current;
+    if (!el || prefersReducedMotion()) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.step-rail',
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 70%', scrub: 0.8 },
+        }
+      );
+
+      // set() + to() rather than from() — see the note in Hero.jsx.
+      gsap.set('[data-step-badge]', { scale: 0.4, opacity: 0 });
+      gsap.to('[data-step-badge]', {
+        scale: 1,
+        opacity: 1,
+        duration: 0.7,
+        ease: 'back.out(2.2)',
+        stagger: 0.12,
+        scrollTrigger: { trigger: el, start: 'top 74%', once: true },
+      });
+    }, el);
+
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => {
+      cancelAnimationFrame(raf);
+      ctx.revert();
+      gsap.set('[data-step-badge]', { clearProps: 'all' });
+    };
+  }, []);
+
   return (
     <main id="main">
       <Seo
@@ -135,70 +179,7 @@ export default function Home() {
         keywords="Tap N Bite, QR code restaurant ordering, QR menu restaurant, digital menu, contactless ordering, tableside ordering, mobile restaurant ordering, restaurant order management, online food ordering, restaurant POS software, restaurant SaaS, QR table ordering, takeaway ordering, delivery restaurant orders, free restaurant software, hospitality technology"
       />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-cream to-red-50/70 pt-20 pb-32">
-        <div className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-[0.35]" />
-        <div className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-brand-300/25 blur-3xl animate-blob" />
-        <div
-          className="pointer-events-none absolute -right-16 top-40 h-96 w-96 rounded-full bg-ember-400/20 blur-3xl animate-blob"
-          style={{ animationDelay: '-7s' }}
-        />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="animate-fade-up">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-brand-200/80 bg-white/80 px-4 py-2 text-sm font-semibold text-brand-700 shadow-sm backdrop-blur">
-                <PingDot />
-                Currently 100% Free
-              </div>
-              <h1 className="mt-6 text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold leading-[1.08] tracking-tight text-slate-900">
-                Transform Your Restaurant with <span className="text-gradient animate-gradient-x">Smart QR Ordering</span>
-              </h1>
-              <p className="mt-6 max-w-xl text-lg sm:text-xl leading-relaxed text-slate-600">
-                Turn every table into a smart ordering point. Guests scan, browse your menu, and order instantly—all
-                managed in real-time from your admin panel.
-              </p>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Link
-                  to="/pricing"
-                  className="btn-sheen group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-ember-500 px-8 py-4 text-base font-semibold text-white shadow-glow transition-all duration-300 hover:-translate-y-1 hover:shadow-glow-lg"
-                >
-                  Start Free Today
-                  <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-                <Link
-                  to="/features"
-                  className="inline-flex items-center gap-2 rounded-full border-2 border-slate-300 bg-white/60 px-8 py-4 text-base font-semibold text-slate-700 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-400 hover:bg-white hover:text-brand-600"
-                >
-                  Explore Features
-                </Link>
-              </div>
-              <div className="mt-9 flex flex-wrap gap-2.5">
-                {HERO_PILLS.map((pill) => (
-                  <div
-                    key={pill}
-                    className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3.5 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-200/80 backdrop-blur"
-                  >
-                    <Check className="h-4 w-4 text-brand-500" />
-                    {pill}
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="relative animate-scale-in" style={{ animationDelay: '0.15s' }}>
-              <div className="relative">
-                <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-r from-brand-400 via-brand-500 to-ember-500 opacity-30 blur-2xl animate-float-slow" />
-                <div className="relative overflow-hidden rounded-[1.75rem] border-[10px] border-white bg-white shadow-2xl">
-                  <img src="/images/produvt-principle.png" alt="Tap N Bite Dashboard" className="w-full h-auto" />
-                </div>
-                <div className="absolute -bottom-5 -left-4 hidden items-center gap-2.5 rounded-2xl border border-white/70 bg-white/90 px-4 py-3 shadow-xl backdrop-blur sm:inline-flex animate-float">
-                  <PingDot className="h-2.5 w-2.5" color="bg-emerald-500" />
-                  <span className="text-sm font-semibold text-slate-800">Orders update in real time</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       {/* Social proof */}
       <section className="border-y border-orange-100/80 bg-white py-12">
@@ -219,20 +200,23 @@ export default function Home() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14 text-center lg:mb-16" data-reveal="">
             <Badge className="mb-5">Platform</Badge>
-            <h2 className="mb-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900">
-              Everything You Need to Run Your Restaurant
-            </h2>
+            <AnimatedText
+              as="h2"
+              className="mb-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900"
+              text="Everything You Need to Run Your Restaurant"
+            />
             <p className="mx-auto max-w-2xl text-lg leading-relaxed text-slate-600">
               A complete solution that replaces paper menus, manual ordering, and disconnected tools with one powerful
               platform.
             </p>
           </div>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 [perspective:1000px]">
             {FEATURES.map((feature) => (
-              <article
+              <TiltCard
+                as="article"
                 key={feature.title}
                 data-reveal=""
-                className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-7 shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-card-hover"
+                className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-7 shadow-card transition-[box-shadow,border-color] duration-500 hover:border-brand-200 hover:shadow-card-hover"
               >
                 <div className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-brand-200/40 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
                 <IconTile className="relative h-14 w-14 rounded-2xl">
@@ -242,7 +226,7 @@ export default function Home() {
                 </IconTile>
                 <h3 className="relative mb-2 text-lg font-bold tracking-tight text-slate-900">{feature.title}</h3>
                 <p className="relative text-sm leading-relaxed text-slate-600">{feature.body}</p>
-              </article>
+              </TiltCard>
             ))}
           </div>
         </div>
@@ -254,15 +238,17 @@ export default function Home() {
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14 text-center lg:mb-16" data-reveal="">
             <Badge className="mb-5">Onboarding</Badge>
-            <h2 className="mb-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900">
-              Get Started in 5 Simple Steps
-            </h2>
+            <AnimatedText
+              as="h2"
+              className="mb-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900"
+              text="Get Started in 5 Simple Steps"
+            />
             <p className="mx-auto max-w-2xl text-lg leading-relaxed text-slate-600">
               From setup to your first order in under 15 minutes
             </p>
           </div>
-          <div className="relative">
-            <div className="pointer-events-none absolute left-0 right-0 top-12 hidden h-0.5 bg-gradient-to-r from-brand-200 via-brand-400 to-ember-400 opacity-60 lg:block" />
+          <div className="relative" ref={stepsRef}>
+            <div className="step-rail pointer-events-none absolute left-0 right-0 top-12 hidden h-0.5 bg-gradient-to-r from-brand-200 via-brand-400 to-ember-400 opacity-60 lg:block" />
             <div className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4 xl:gap-5">
               {STEPS.map((step, i) => (
                 <div
@@ -272,7 +258,10 @@ export default function Home() {
                     i === STEPS.length - 1 ? 'sm:col-span-2 sm:mx-auto sm:max-w-md lg:col-span-1 lg:max-w-none' : ''
                   }`}
                 >
-                  <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-ember-500 text-lg font-bold text-white shadow-lg ring-4 ring-white transition-transform duration-500 group-hover:scale-110">
+                  <div
+                    data-step-badge
+                    className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-ember-500 text-lg font-bold text-white shadow-lg ring-4 ring-white transition-transform duration-500 group-hover:scale-110"
+                  >
                     {i + 1}
                   </div>
                   <h3 className="mb-2 text-base font-bold tracking-tight text-slate-900">{step.title}</h3>

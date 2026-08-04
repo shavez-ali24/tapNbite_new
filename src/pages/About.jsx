@@ -1,4 +1,5 @@
 import Seo from '../components/Seo.jsx';
+import AnimatedText from '../components/AnimatedText.jsx';
 import { Check } from '../components/icons.jsx';
 import { CtaBanner, IconTile, ScreenshotFrame } from '../components/ui.jsx';
 
@@ -46,9 +47,15 @@ export default function About() {
               <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
               Our Story
             </div>
-            <h1 className="mb-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-slate-900">
-              We're Building the Restaurant OS for <span className="text-gradient animate-gradient-x">QR-First Dining</span>
-            </h1>
+            <AnimatedText
+              as="h1"
+              className="mb-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-slate-900"
+              text="We're Building the Restaurant OS for"
+              highlight="QR-First Dining"
+              highlightClassName="text-gradient animate-gradient-x"
+              immediate
+              delay={0.15}
+            />
             <p className="text-xl leading-relaxed text-slate-600">
               Tap N Bite started with a simple idea: ordering should be fast for guests, and fully controlled by restaurant
               owners—without needing a big IT team.

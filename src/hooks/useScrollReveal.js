@@ -1,46 +1,77 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { EASE, ScrollTrigger, gsap, prefersReducedMotion } from '../lib/animate.js';
 
 /**
- * Replaces the IntersectionObserver block that used to live in includes/footer.php.
- * Re-runs on every navigation so freshly mounted sections get observed.
+ * Scroll reveal for every `[data-reveal]` element, driven by GSAP ScrollTrigger.
+ *
+ * Keeps the markup contract the old IntersectionObserver version used
+ * (`data-reveal`, `data-reveal="left|right|scale|fade"`, `data-reveal-delay`) so pages
+ * did not need rewriting — but GSAP gives real easing, per-row stagger via batching,
+ * and it refreshes correctly after route changes and image decode.
+ *
+ * CSS only sets `opacity: 0` on `[data-reveal]` to stop a flash before this runs; every
+ * transform below is owned by GSAP.
  */
-export default function useScrollReveal(selector = '[data-reveal]') {
+const FROM = {
+  '': { y: 36, opacity: 0 },
+  up: { y: 36, opacity: 0 },
+  left: { x: -48, opacity: 0 },
+  right: { x: 48, opacity: 0 },
+  scale: { scale: 0.94, opacity: 0 },
+  fade: { opacity: 0 },
+};
+
+export default function useScrollReveal() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const items = Array.from(document.querySelectorAll(selector));
+    const items = gsap.utils.toArray('[data-reveal]');
     if (!items.length) return undefined;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !('IntersectionObserver' in window)) {
+    if (prefersReducedMotion()) {
       items.forEach((el) => el.classList.add('is-visible'));
       return undefined;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -8% 0px' }
-    );
+    const ctx = gsap.context(() => {
+      // Seed every start state up front so nothing can flash at its final position.
+      items.forEach((el) => gsap.set(el, FROM[el.getAttribute('data-reveal') || ''] ?? FROM['']));
 
-    items.forEach((el) => {
-      if (el.classList.contains('is-visible')) return;
-      // Stagger siblings so rows and grids cascade instead of popping at once.
-      let delay = el.getAttribute('data-reveal-delay');
-      if (delay === null && el.parentElement) {
-        const index = Array.prototype.indexOf.call(el.parentElement.children, el);
-        delay = Math.min(index * 70, 350);
-      }
-      if (delay) el.style.transitionDelay = `${delay}ms`;
-      observer.observe(el);
+      // Batching groups elements that enter together, so a grid row cascades instead of
+      // each card firing its own independent trigger.
+      ScrollTrigger.batch(items, {
+        interval: 0.12,
+        batchMax: 4,
+        start: 'top 88%',
+        once: true,
+        onEnter: (batch) => {
+          batch.forEach((el) => el.classList.add('is-visible'));
+          gsap.to(batch, {
+            x: 0,
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 1,
+            ease: EASE,
+            stagger: 0.09,
+            overwrite: 'auto',
+            delay: Number(batch[0].getAttribute('data-reveal-delay') || 0) / 1000,
+          });
+        },
+      });
     });
 
-    return () => observer.disconnect();
-  }, [pathname, selector]);
+    // Screenshots change layout height as they decode, which would otherwise leave
+    // triggers measured against stale positions.
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener('load', onLoad);
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+
+    return () => {
+      window.removeEventListener('load', onLoad);
+      cancelAnimationFrame(raf);
+      ctx.revert();
+    };
+  }, [pathname]);
 }

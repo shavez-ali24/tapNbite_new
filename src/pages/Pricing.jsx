@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo.jsx';
+import AnimatedText from '../components/AnimatedText.jsx';
 import { ArrowRight } from '../components/icons.jsx';
 import { CheckItem, CtaBanner, FaqItem, IconTile, MutedCheckItem, PingDot } from '../components/ui.jsx';
 
@@ -75,9 +76,15 @@ export default function Pricing() {
               <PingDot />
               Currently Free Forever
             </div>
-            <h1 className="mb-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-slate-900">
-              Simple Pricing That <span className="text-gradient animate-gradient-x">Starts at Free</span>
-            </h1>
+            <AnimatedText
+              as="h1"
+              className="mb-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-slate-900"
+              text="Simple Pricing That"
+              highlight="Starts at Free"
+              highlightClassName="text-gradient animate-gradient-x"
+              immediate
+              delay={0.15}
+            />
             <p className="text-xl leading-relaxed text-slate-600">
               We're focused on building the best QR ordering experience. For now, Tap N Bite is free for everyone while we
               grow and learn with our early restaurant partners.

@@ -1,4 +1,5 @@
 import Seo from '../components/Seo.jsx';
+import AnimatedText from '../components/AnimatedText.jsx';
 import { Badge, CheckItem, CtaBanner, ScreenshotFrame } from '../components/ui.jsx';
 
 const BLOCKS = [
@@ -137,7 +138,11 @@ function FeatureBlock({ block }) {
         <span className="h-3 w-px bg-brand-300" />
         {block.kicker}
       </div>
-      <h2 className="mb-6 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">{block.title}</h2>
+      <AnimatedText
+        as="h2"
+        className="mb-6 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900"
+        text={block.title}
+      />
       <p className="mb-7 text-lg leading-relaxed text-slate-600">{block.body}</p>
       {block.legend && (
         <div className="mb-7 flex flex-wrap gap-2">
@@ -204,9 +209,15 @@ export default function Features() {
               <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
               Product Tour
             </div>
-            <h1 className="mb-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-slate-900">
-              Built for Modern, <span className="text-gradient animate-gradient-x">Fast-Moving Restaurants</span>
-            </h1>
+            <AnimatedText
+              as="h1"
+              className="mb-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-slate-900"
+              text="Built for Modern,"
+              highlight="Fast-Moving Restaurants"
+              highlightClassName="text-gradient animate-gradient-x"
+              immediate
+              delay={0.15}
+            />
             <p className="text-xl leading-relaxed text-slate-600">
               Tap N Bite brings your entire ordering flow into one place: from QR code scan to completed order, with full
               control for restaurant owners.

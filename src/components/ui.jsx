@@ -1,5 +1,7 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Plus } from './icons.jsx';
+import { attachTilt, parallax } from '../lib/animate.js';
 
 /** Small orange pill used above section headings. */
 export function Badge({ children, className = '', dot = false, ping = false }) {
@@ -99,21 +101,34 @@ export function CtaBanner({ title, body, ctaLabel, ctaTo }) {
   );
 }
 
-/** Screenshot in the thick white frame with the blurred gradient halo behind it. */
-export function ScreenshotFrame({ src, alt, reveal, className = '', hover = true, order = '' }) {
+/**
+ * Screenshot in the thick white frame with the blurred gradient halo behind it.
+ *
+ * The image drifts against the scroll (`parallax`) so alternating feature rows read as
+ * layered rather than flat, and tilts toward the pointer on hover.
+ */
+export function ScreenshotFrame({ src, alt, reveal, className = '', hover = true, order = '', drift = 54 }) {
+  const imageRef = useRef(null);
+  const frameRef = useRef(null);
+
+  useEffect(() => {
+    const tween = drift ? parallax(imageRef.current, { strength: drift }) : null;
+    const detach = hover ? attachTilt(frameRef.current, { max: 5, scale: 1.015 }) : () => {};
+    return () => {
+      tween?.scrollTrigger?.kill();
+      tween?.kill();
+      detach();
+    };
+  }, [drift, hover]);
+
   return (
-    <div className={`relative ${order}`} data-reveal={reveal}>
+    <div className={`relative ${order} [perspective:1100px]`} data-reveal={reveal}>
       <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-r from-brand-400 to-ember-500 opacity-20 blur-2xl" />
       <div
-        className={`group relative overflow-hidden rounded-[1.5rem] border-8 border-white shadow-2xl ${
-          hover ? 'transition-transform duration-500 hover:-translate-y-1.5' : ''
-        } ${className}`}
+        ref={frameRef}
+        className={`tilt-card group relative overflow-hidden rounded-[1.5rem] border-8 border-white shadow-2xl ${className}`}
       >
-        <img
-          src={src}
-          alt={alt}
-          className={`w-full h-auto ${hover ? 'transition-transform duration-700 group-hover:scale-[1.03]' : ''}`}
-        />
+        <img ref={imageRef} src={src} alt={alt} className="w-full h-auto scale-[1.08] will-change-transform" />
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowRight } from './icons.jsx';
+import { EASE_SOFT, gsap, prefersReducedMotion } from '../lib/animate.js';
 
 const LINKS = [
   { to: '/features', label: 'Features' },
@@ -26,27 +27,52 @@ export default function Header({ contactHref = '/#contact' }) {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  // Header elevation + scroll progress bar (was an inline IIFE in includes/header.php).
+  // Elevation, scroll progress, and hide-on-scroll-down / reveal-on-scroll-up. The
+  // last one buys back the full viewport while reading but keeps the CTA one flick away.
   useEffect(() => {
+    const header = headerRef.current;
+    const progress = progressRef.current;
+    if (!header) return undefined;
+
+    const scaleX = prefersReducedMotion() ? null : gsap.quickTo(progress, 'scaleX', { duration: 0.25, ease: 'none' });
+    const slide = prefersReducedMotion() ? null : gsap.quickTo(header, 'yPercent', { duration: 0.45, ease: EASE_SOFT });
+
+    let lastY = window.scrollY;
     let ticking = false;
+
     const update = () => {
       const y = window.scrollY || document.documentElement.scrollTop;
-      if (headerRef.current) headerRef.current.setAttribute('data-scrolled', y > 12 ? 'true' : 'false');
-      if (progressRef.current) {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+      header.setAttribute('data-scrolled', y > 12 ? 'true' : 'false');
+
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(y / max, 1) : 0;
+      if (scaleX) scaleX(ratio);
+      else if (progress) progress.style.transform = `scaleX(${ratio})`;
+
+      if (slide) {
+        const goingDown = y > lastY;
+        // Only hide well past the hero, and never while the mobile menu is open.
+        if (y > 420 && Math.abs(y - lastY) > 6) slide(goingDown && !open ? -100 : 0);
+        if (y <= 420) slide(0);
       }
+
+      lastY = y;
       ticking = false;
     };
+
     const onScroll = () => {
       if (ticking) return;
       ticking = true;
       window.requestAnimationFrame(update);
     };
+
     window.addEventListener('scroll', onScroll, { passive: true });
     update();
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [pathname]);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      gsap.set(header, { yPercent: 0 });
+    };
+  }, [pathname, open]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -130,10 +156,13 @@ export default function Header({ contactHref = '/#contact' }) {
         />
       </header>
 
+      {/* overflow-hidden matters: the panel inside parks at -translate-x-full while
+          closed, and without clipping, that off-screen copy widens
+          document.scrollWidth and the whole page scrolls sideways. */}
       <div
         id="mobile-nav"
         data-open={open ? 'true' : 'false'}
-        className={`fixed inset-0 z-50 md:hidden ${open ? '' : 'pointer-events-none'}`}
+        className={`fixed inset-0 z-50 overflow-hidden md:hidden ${open ? '' : 'pointer-events-none'}`}
         aria-hidden={!open}
       >
         <div
