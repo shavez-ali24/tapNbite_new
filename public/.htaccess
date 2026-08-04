@@ -1,0 +1,19 @@
+# Apache config for the built React SPA (this file is copied into dist/ by Vite).
+# Only needed on Apache hosts; Netlify uses _redirects instead.
+
+RewriteEngine On
+Options -Indexes
+
+DirectoryIndex index.html
+
+# Legacy URLs from the PHP build of the site.
+RewriteRule ^(features|pricing|about|thank-you)\.(php|html)$ /$1 [R=301,L]
+RewriteRule ^index\.(php|html)$ / [R=301,L]
+
+# Real files (assets, images) are served as-is.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Everything else is a client-side route: hand it to the SPA shell.
+RewriteRule ^ /index.html [L]
