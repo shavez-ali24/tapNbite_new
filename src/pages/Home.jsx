@@ -5,6 +5,8 @@ import ContactForm from '../components/ContactForm.jsx';
 import Hero from '../components/Hero.jsx';
 import AnimatedText from '../components/AnimatedText.jsx';
 import TiltCard from '../components/TiltCard.jsx';
+import StatsBand from '../components/StatsBand.jsx';
+import OrderFlowDemo from '../components/OrderFlowDemo.jsx';
 import { ChevronRight, Clock, Mail, Phone } from '../components/icons.jsx';
 import { Badge, FaqItem, IconTile } from '../components/ui.jsx';
 import { EASE, ScrollTrigger, gsap, parallax, prefersReducedMotion } from '../lib/animate.js';
@@ -180,6 +182,28 @@ export default function Home() {
       />
 
       <Hero />
+
+      <StatsBand />
+
+      {/* Watch the product work — the loop a screenshot cannot show */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-white via-orange-50/30 to-white py-24">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_-10%,rgba(251,146,60,0.12),transparent)]" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 text-center" data-reveal="">
+            <Badge className="mb-5">Live walkthrough</Badge>
+            <AnimatedText
+              as="h2"
+              className="mb-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900"
+              text="One Scan, and the Whole Floor Keeps Up"
+            />
+            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-slate-600">
+              This is the actual loop, playing on repeat — guest scans, your panel fills in, the kitchen sees it, the
+              table turns over.
+            </p>
+          </div>
+          <OrderFlowDemo />
+        </div>
+      </section>
 
       {/* Social proof */}
       <section className="border-y border-orange-100/80 bg-white py-12">

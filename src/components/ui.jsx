@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Plus } from './icons.jsx';
-import { attachTilt, parallax } from '../lib/animate.js';
+import { attachTilt, drawStroke, parallax } from '../lib/animate.js';
 
 /** Small orange pill used above section headings. */
 export function Badge({ children, className = '', dot = false, ping = false }) {
@@ -25,12 +25,30 @@ export function PingDot({ className = 'h-2 w-2', color = 'bg-brand-500' }) {
   );
 }
 
-/** Gradient check bullet — repeated on features/pricing/about. */
-export function CheckItem({ children }) {
+/**
+ * Gradient check bullet — repeated on features/pricing/about.
+ *
+ * With `draw`, the tick strokes itself on as the list scrolls in, which turns a plain
+ * feature list into something that reads as being ticked off.
+ */
+export function CheckItem({ children, draw = false }) {
+  const tickRef = useRef(null);
+
+  useEffect(() => {
+    if (!draw) return undefined;
+    const tween = drawStroke(tickRef.current, { duration: 0.5, start: 'top 92%' });
+    return () => {
+      tween?.scrollTrigger?.kill();
+      tween?.kill();
+    };
+  }, [draw]);
+
   return (
     <li className="flex items-start gap-3">
       <span className="mt-0.5 inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-ember-500 text-white shadow-sm shadow-brand-500/30">
-        <Check className="h-3.5 w-3.5" strokeWidth="3" />
+        <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path ref={tickRef} strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
+        </svg>
       </span>
       <span className="text-slate-700">{children}</span>
     </li>

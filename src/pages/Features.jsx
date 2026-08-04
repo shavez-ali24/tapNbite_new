@@ -1,5 +1,6 @@
 import Seo from '../components/Seo.jsx';
 import AnimatedText from '../components/AnimatedText.jsx';
+import TableFloorDemo from '../components/TableFloorDemo.jsx';
 import { Badge, CheckItem, CtaBanner, ScreenshotFrame } from '../components/ui.jsx';
 
 const BLOCKS = [
@@ -222,6 +223,26 @@ export default function Features() {
               Tap N Bite brings your entire ordering flow into one place: from QR code scan to completed order, with full
               control for restaurant owners.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Live floor widget — the table view, actually running */}
+      <section className="relative overflow-hidden border-y border-orange-100/70 bg-gradient-to-b from-white to-orange-50/40 py-20">
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-9 text-center" data-reveal="">
+            <Badge className="mb-5">Try it</Badge>
+            <AnimatedText
+              as="h2"
+              className="mb-3 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900"
+              text="A Service, Sped Up"
+            />
+            <p className="mx-auto max-w-2xl text-lg text-slate-600">
+              Tables fill, get billed and turn over — exactly what your floor map does during a rush.
+            </p>
+          </div>
+          <div data-reveal="scale">
+            <TableFloorDemo />
           </div>
         </div>
       </section>

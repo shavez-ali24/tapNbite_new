@@ -119,7 +119,9 @@ export default function Pricing() {
                   <p className="mb-8 text-slate-600">For restaurants of any size during our launch phase.</p>
                   <ul className="mb-8 space-y-3.5">
                     {INCLUDED.map((item) => (
-                      <CheckItem key={item}>{item}</CheckItem>
+                      <CheckItem key={item} draw>
+                        {item}
+                      </CheckItem>
                     ))}
                   </ul>
                   <Link

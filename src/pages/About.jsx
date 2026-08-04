@@ -1,7 +1,9 @@
+import { useEffect, useRef } from 'react';
 import Seo from '../components/Seo.jsx';
 import AnimatedText from '../components/AnimatedText.jsx';
 import { Check } from '../components/icons.jsx';
 import { CtaBanner, IconTile, ScreenshotFrame } from '../components/ui.jsx';
+import { ScrollTrigger, gsap, prefersReducedMotion } from '../lib/animate.js';
 
 const CARDS = [
   {
@@ -29,6 +31,33 @@ const PRINCIPLES = [
 ];
 
 export default function About() {
+  const railRef = useRef(null);
+
+  // Vertical rail that fills as the principles scroll past, so the list reads as a
+  // progression rather than four disconnected cards.
+  useEffect(() => {
+    const el = railRef.current;
+    if (!el || prefersReducedMotion()) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '[data-rail-fill]',
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top 72%', end: 'bottom 65%', scrub: 0.7 },
+        }
+      );
+    }, el);
+
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => {
+      cancelAnimationFrame(raf);
+      ctx.revert();
+    };
+  }, []);
+
   return (
     <main id="main">
       <Seo
@@ -123,12 +152,23 @@ export default function About() {
               <h2 className="mb-7 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
                 Our Product Principles
               </h2>
-              <ul className="space-y-4">
+              <ul ref={railRef} className="relative space-y-4 pl-6">
+                {/* Track + fill: the fill scales from the top as you scroll. */}
+                <span className="pointer-events-none absolute left-[9px] top-2 bottom-2 w-0.5 rounded-full bg-slate-200/80" />
+                <span
+                  data-rail-fill
+                  className="pointer-events-none absolute left-[9px] top-2 bottom-2 w-0.5 origin-top rounded-full bg-gradient-to-b from-brand-400 via-brand-500 to-ember-500"
+                />
                 {PRINCIPLES.map((principle) => (
                   <li
                     key={principle.title}
-                    className="group flex items-start gap-4 rounded-2xl border border-slate-200/70 bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-card"
+                    data-reveal="right"
+                    className="group relative flex items-start gap-4 rounded-2xl border border-slate-200/70 bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-card"
                   >
+                    {/* Node centred on the rail: ul has pl-6 (24px) and the rail sits at
+                        left-[9px] with a 2px width, so its centre is 10px from the ul's
+                        left edge — i.e. -19px from this li, less half the 10px dot. */}
+                    <span className="absolute -left-[19px] top-7 h-2.5 w-2.5 rounded-full bg-white ring-2 ring-brand-400" />
                     <div className="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-ember-500 text-white shadow-md shadow-brand-500/25 transition-transform duration-300 group-hover:scale-105">
                       <Check className="h-5 w-5" />
                     </div>

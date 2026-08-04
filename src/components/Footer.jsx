@@ -51,7 +51,7 @@ export default function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 mb-5">Quick Links</h3>
             <ul className="space-y-3.5 text-sm">
               {QUICK_LINKS.map((link) => (
-                <li key={link.to}>
+                <li key={link.to} data-reveal="left">
                   <Link
                     to={link.to}
                     className="group inline-flex items-center gap-2 text-slate-300 transition-colors hover:text-white"

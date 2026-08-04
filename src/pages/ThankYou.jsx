@@ -1,8 +1,48 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo.jsx';
-import { ArrowRight, Check } from '../components/icons.jsx';
+import { ArrowRight } from '../components/icons.jsx';
+import { gsap, prefersReducedMotion } from '../lib/animate.js';
 
 export default function ThankYou() {
+  const sealRef = useRef(null);
+
+  // The tick draws itself inside an expanding ring — a confirmation worth watching for
+  // half a second, since this page is the payoff for filling in the form.
+  useEffect(() => {
+    const root = sealRef.current;
+    if (!root) return undefined;
+
+    const tick = root.querySelector('[data-tick]');
+    const ring = root.querySelector('[data-ring]');
+
+    if (prefersReducedMotion()) {
+      gsap.set(tick, { strokeDashoffset: 0 });
+      return undefined;
+    }
+
+    const ctx = gsap.context(() => {
+      const len = tick.getTotalLength();
+      gsap.set(tick, { strokeDasharray: len, strokeDashoffset: len });
+
+      gsap
+        .timeline({ delay: 0.25 })
+        .from(root, { scale: 0.6, opacity: 0, duration: 0.6, ease: 'back.out(2)' })
+        .to(tick, { strokeDashoffset: 0, duration: 0.55, ease: 'power2.out' }, '-=0.15')
+        .fromTo(
+          ring,
+          { scale: 0.7, opacity: 0.85 },
+          { scale: 1.7, opacity: 0, duration: 1.1, ease: 'power2.out' },
+          '-=0.35'
+        );
+    }, root);
+
+    return () => {
+      ctx.revert();
+      gsap.set(tick, { strokeDasharray: 'none', strokeDashoffset: 0 });
+    };
+  }, []);
+
   return (
     <main
       id="main"
@@ -20,8 +60,14 @@ export default function ThankYou() {
       />
       <section className="relative w-full overflow-hidden rounded-[2rem] border border-orange-100 bg-white/90 p-8 shadow-2xl backdrop-blur-sm animate-fade-up sm:p-10">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-400 via-brand-500 to-ember-500" />
-        <span className="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-ember-500 text-white shadow-glow animate-scale-in">
-          <Check className="h-8 w-8" />
+        <span
+          ref={sealRef}
+          className="relative mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-ember-500 text-white shadow-glow"
+        >
+          <span data-ring className="pointer-events-none absolute inset-0 rounded-2xl ring-2 ring-brand-400" />
+          <svg className="relative h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path data-tick strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
+          </svg>
         </span>
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Thank you for reaching out.</h1>
         <p className="mt-4 text-lg leading-relaxed text-slate-700">

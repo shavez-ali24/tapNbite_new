@@ -152,4 +152,50 @@ export function countUp(el, to, { duration = 1.6, suffix = '', prefix = '' } = {
   });
 }
 
+/**
+ * Draw an SVG stroke on as it scrolls into view, using the dash-offset trick.
+ * Works on any element with a getTotalLength() (path, line, polyline, circle).
+ */
+export function drawStroke(el, { duration = 1.1, delay = 0, start = 'top 85%', scrub = false } = {}) {
+  if (!el) return null;
+  const len = el.getTotalLength();
+
+  if (prefersReducedMotion()) {
+    gsap.set(el, { strokeDasharray: 'none', strokeDashoffset: 0 });
+    return null;
+  }
+
+  gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
+  return gsap.to(el, {
+    strokeDashoffset: 0,
+    duration,
+    delay,
+    ease: scrub ? 'none' : EASE,
+    scrollTrigger: { trigger: el, start, once: !scrub, scrub: scrub ? 0.8 : false },
+  });
+}
+
+/**
+ * Loop a timeline builder with a pause between cycles. Used by the product demos so
+ * they replay while a visitor is reading, without spinning when off-screen.
+ */
+export function loopWhenVisible(trigger, build, { repeatDelay = 1.2 } = {}) {
+  if (!trigger || prefersReducedMotion()) return null;
+
+  const tl = gsap.timeline({ repeat: -1, repeatDelay, paused: true });
+  build(tl);
+
+  ScrollTrigger.create({
+    trigger,
+    start: 'top 82%',
+    end: 'bottom 18%',
+    onEnter: () => tl.play(),
+    onEnterBack: () => tl.play(),
+    onLeave: () => tl.pause(),
+    onLeaveBack: () => tl.pause(),
+  });
+
+  return tl;
+}
+
 export { gsap, ScrollTrigger };
