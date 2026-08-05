@@ -7,6 +7,17 @@ html {
   scroll-padding-top: 6rem;
 }
 
+/* Belt-and-braces guard against sideways panning. Decorative blobs, the parked mobile
+   drawer and animation start states all live slightly outside the viewport by design;
+   `clip` stops any of them turning into horizontal scroll.
+   `clip` rather than `hidden` on purpose — hidden would make this a scroll container
+   and break the sticky header. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

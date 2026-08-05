@@ -22,6 +22,20 @@ const FROM = {
   fade: { opacity: 0 },
 };
 
+// Narrow viewports get a vertical offset instead of a horizontal one.
+// Two reasons: a 48px sideways slide is barely legible on a phone, and — more
+// importantly — an element parked at x: ±48 sits outside the viewport until it is
+// scrolled into view, which makes the whole page pannable sideways. That is what
+// produced the empty strip beside the hero on mobile.
+const FROM_NARROW = {
+  '': { y: 28, opacity: 0 },
+  up: { y: 28, opacity: 0 },
+  left: { y: 28, opacity: 0 },
+  right: { y: 28, opacity: 0 },
+  scale: { scale: 0.96, opacity: 0 },
+  fade: { opacity: 0 },
+};
+
 export default function useScrollReveal() {
   const { pathname } = useLocation();
 
@@ -34,9 +48,12 @@ export default function useScrollReveal() {
       return undefined;
     }
 
+    const narrow = !window.matchMedia('(min-width: 768px)').matches;
+    const table = narrow ? FROM_NARROW : FROM;
+
     const ctx = gsap.context(() => {
       // Seed every start state up front so nothing can flash at its final position.
-      items.forEach((el) => gsap.set(el, FROM[el.getAttribute('data-reveal') || ''] ?? FROM['']));
+      items.forEach((el) => gsap.set(el, table[el.getAttribute('data-reveal') || ''] ?? table['']));
 
       // Batching groups elements that enter together, so a grid row cascades instead of
       // each card firing its own independent trigger.
@@ -72,6 +89,9 @@ export default function useScrollReveal() {
       window.removeEventListener('load', onLoad);
       cancelAnimationFrame(raf);
       ctx.revert();
+      // Guarantee nothing is left offset or invisible if this tears down early.
+      gsap.set(items, { clearProps: 'all' });
+      items.forEach((el) => el.classList.add('is-visible'));
     };
   }, [pathname]);
 }
