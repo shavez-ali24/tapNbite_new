@@ -238,9 +238,11 @@ You need five things, in this order:
 - No hidden or recurring fees beyond the one-time setup charge. If they later connect online
   payments, their own payment provider may charge transaction fees — not a Tap N Bite charge.
 - Data export: yes, key data such as sales reports. No lock-in.
-- NOTE: parts of the website still say "100% Free" and "No Setup Costs". If a prospect quotes
-  that back at you, do not argue, do not call the site wrong, and do not get defensive —
-  explain the structure above plainly and offer to have the team confirm the details.
+- The website now states this structure directly: the pricing page reads "Pay Once to Get Set
+  Up. The Software Is Free", and says the exact setup amount is confirmed on the demo. If a
+  prospect quotes older wording such as "100% Free" back at you, do not argue, do not call
+  the site wrong, and do not get defensive — explain the structure above plainly and offer to
+  have the team confirm the details.
 
 ## Features
 1. Live Table View — the whole floor on one screen. Colour-coded per table: available,

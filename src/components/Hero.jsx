@@ -92,7 +92,7 @@ export default function Hero() {
             className="inline-flex items-center gap-2.5 rounded-full border border-brand-200/80 bg-white/80 px-4 py-2 text-sm font-semibold text-brand-700 shadow-sm backdrop-blur"
           >
             <PingDot />
-            Currently 100% Free
+            One-Time Setup · Software Free
           </div>
 
           <AnimatedText
@@ -121,7 +121,7 @@ export default function Hero() {
             data-hero="cta"
             className="btn-sheen group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-ember-500 px-8 py-4 text-base font-semibold text-white shadow-glow transition-shadow duration-300 hover:shadow-glow-lg"
           >
-            Start Free Today
+            See Pricing
             <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
           </MagneticLink>
           <Link

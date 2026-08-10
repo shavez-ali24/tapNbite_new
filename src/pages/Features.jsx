@@ -284,7 +284,7 @@ export default function Features() {
       <section className="bg-white py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <CtaBanner
-            title="Start with Tap N Bite for Free Today"
+            title="Get Started with Tap N Bite Today"
             body="Set up your restaurant, add your menu, and go live with QR ordering in less time than it takes to finish a lunch rush."
             ctaLabel="View Pricing & Get Started"
             ctaTo="/pricing"

@@ -189,7 +189,7 @@ export default function About() {
       <section className="bg-white pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <CtaBanner
-            title="We're Currently Onboarding Early Restaurants for Free"
+            title="We're Currently Onboarding Early Restaurants"
             body="If you run a restaurant, café, or cloud kitchen and want to modernize your ordering without heavy hardware or complex software, we'd love to talk."
             ctaLabel="Talk to Us"
             ctaTo="/#contact"

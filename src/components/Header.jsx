@@ -204,7 +204,7 @@ export default function Header({ contactHref = '/#contact' }) {
               onClick={() => setOpen(false)}
               className="mobile-cta btn-sheen mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-ember-500 px-6 py-4 text-base font-semibold text-white shadow-lg shadow-brand-500/30"
             >
-              Get Started Free
+              Book a Free Demo
               <ArrowRight />
             </Link>
           </div>

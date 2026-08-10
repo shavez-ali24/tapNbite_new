@@ -10,7 +10,7 @@ const STATS = [
   { to: 15, suffix: ' min', label: 'From signup to first live order', sub: 'Typical setup' },
   { to: 0, suffix: '', label: 'Apps for guests to install', sub: 'Opens in the browser' },
   { to: 3, suffix: '', label: 'Order types in one system', sub: 'Eat here · Takeaway · Delivery' },
-  { to: 100, suffix: '%', label: 'Free during our launch phase', sub: 'No monthly fee' },
+  { to: 1, suffix: '', label: 'One-time setup charge to go live', sub: 'Software free during launch' },
 ];
 
 export default function StatsBand() {

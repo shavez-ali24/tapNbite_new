@@ -78,13 +78,17 @@ const STEPS = [
 
 const HERO_PILLS = ['No app download required', 'Setup in 15 minutes', 'Unlimited orders & tables'];
 
-const BRANDS = ['Urban Cafe', 'City Bites', 'Spice Street', 'Cloud Kitchen Co.', 'The Curry House', 'Rooftop Grill'];
+const BRANDS = ['Sevenz Restaurant', 'Winterland Hotel', 'Flame N Dough Restaurant'];
+
+// Each track scrolls left by exactly its own width, so a track narrower than the viewport
+// leaves a visible gap between loops. Repeating the (short) brand list keeps it seamless.
+const TRACK_BRANDS = [...BRANDS, ...BRANDS, ...BRANDS];
 
 const FAQS = [
   {
-    question: 'Is Tap N Bite really free?',
+    question: 'What does Tap N Bite cost?',
     answer:
-      'Yes. Tap N Bite is completely free for all restaurants. We may introduce paid plans in the future, but existing users will be informed well in advance.',
+      'There is a one-time setup charge to get your menu, QR codes and floor plan configured, and the software itself is free to run during our launch phase — no monthly fee, no per-order fee and no per-table fee. The team confirms the exact setup amount on your demo call.',
   },
   {
     question: 'Do my guests need to download an app?',
@@ -119,8 +123,8 @@ function Strong({ children }) {
 function MarqueeTrack({ ariaHidden = false }) {
   return (
     <div className="marquee__track" aria-hidden={ariaHidden || undefined}>
-      {BRANDS.map((brand) => (
-        <span key={brand} className="contents">
+      {TRACK_BRANDS.map((brand, i) => (
+        <span key={`${brand}-${i}`} className="contents">
           <span
             className={`text-lg font-semibold text-slate-400 ${ariaHidden ? '' : 'transition-colors hover:text-brand-600'}`}
           >
@@ -177,8 +181,8 @@ export default function Home() {
     <main id="main">
       <Seo
         title="Tap N Bite – QR Code Restaurant Ordering & Booking SaaS"
-        description="Tap N Bite is a free QR code restaurant ordering and table-side ordering system. Let guests scan, order, and pay while you manage everything from one simple admin panel."
-        keywords="Tap N Bite, QR code restaurant ordering, QR menu restaurant, digital menu, contactless ordering, tableside ordering, mobile restaurant ordering, restaurant order management, online food ordering, restaurant POS software, restaurant SaaS, QR table ordering, takeaway ordering, delivery restaurant orders, free restaurant software, hospitality technology"
+        description="Tap N Bite is a QR code restaurant ordering and table-side ordering system. One-time setup charge, then the software is free during our launch phase. Guests scan and order while you manage everything from one admin panel."
+        keywords="Tap N Bite, QR code restaurant ordering, QR menu restaurant, digital menu, contactless ordering, tableside ordering, mobile restaurant ordering, restaurant order management, online food ordering, restaurant POS software, restaurant SaaS, QR table ordering, takeaway ordering, delivery restaurant orders, no monthly fee restaurant software, hospitality technology"
       />
 
       <Hero />
@@ -209,7 +213,7 @@ export default function Home() {
       <section className="border-y border-orange-100/80 bg-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="mb-7 text-center text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-            Trusted by restaurants worldwide
+            Trusted by restaurants and hotels
           </p>
           <div className="marquee">
             <MarqueeTrack />

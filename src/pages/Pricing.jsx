@@ -22,34 +22,52 @@ const FUTURE = [
   'Priority support & onboarding',
 ];
 
+const SETUP_INCLUDES = [
+  'Your full menu built for you — categories, items, prices, photos',
+  'QR codes generated and print-ready for every table',
+  'Your floor plan and sections mapped in the live table view',
+  'Branding applied: logo, colours and restaurant details',
+  'Staff accounts created and your team walked through the panel',
+];
+
 const VALUES = [
   {
-    title: 'No Setup Costs',
-    body: 'Start using Tap N Bite without paying anything up front. All you need is your browser and a printer for your QR codes.',
+    title: 'Pay Once, Not Every Month',
+    body: 'A single one-time setup charge gets you live. After that the software costs nothing to run during our launch phase — no monthly bill arrives.',
     path: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
   },
   {
     title: 'No Long Contracts',
-    body: "Test the system in your restaurant with zero risk. If it doesn't fit your workflow, you can stop any time.",
+    body: "Nothing to lock into after setup. If the system doesn't fit your workflow, you can stop using it any time.",
     path: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
   },
   {
     title: 'Unlimited Usage',
-    body: "We don't charge per order or per table during the launch phase. Use it every day, all day, at no cost.",
+    body: "We don't charge per order or per table during the launch phase. Use it every day, all day, at no extra cost.",
     path: 'M13 10V3L4 14h7v7l9-11h-7z',
   },
 ];
 
 const FAQS = [
   {
-    question: 'Will I have to pay later?',
+    question: 'So is the software free or not?',
     answer:
-      "In the future we may add paid plans with extra features. If that happens, you'll be notified clearly and given time to decide what works best for you. We want Tap N Bite to stay accessible, especially for smaller businesses.",
+      'Both parts are true, and we would rather be plain about it. The software is free to run during our launch phase — no monthly fee, no per-order fee, no per-table fee. What you pay for is the one-time setup that gets your restaurant live.',
+  },
+  {
+    question: 'How much is the setup charge?',
+    answer:
+      'It is kept deliberately low, and the team confirms the exact amount on your demo call so you get a real number for your restaurant rather than a guess from a web page. The demo itself is free and carries no obligation.',
   },
   {
     question: 'Are there any hidden fees?',
     answer:
-      'No. During this free phase we do not charge for orders, tables, or staff accounts. Your own payment provider may charge transaction fees if you connect online payments in the future.',
+      'No. Beyond the one-time setup there is nothing recurring during the launch phase — orders, tables and staff accounts are all included. If you later connect online payments, your own payment provider may charge transaction fees; that is their charge, not ours.',
+  },
+  {
+    question: 'Will I have to pay later?',
+    answer:
+      "In the future we may add paid plans with extra features. If that happens, you'll be notified clearly and given time to decide what works best for you. We want Tap N Bite to stay accessible, especially for smaller businesses.",
   },
   {
     question: 'Can I export my data?',
@@ -62,8 +80,8 @@ export default function Pricing() {
     <main id="main">
       <Seo
         title="Pricing – Tap N Bite QR Restaurant Ordering"
-        description="Tap N Bite is currently free for all restaurants. See what's included and how pricing may evolve in the future."
-        keywords="Tap N Bite pricing, free restaurant ordering, restaurant software cost, QR menu pricing, hospitality SaaS pricing, restaurant subscription, affordable POS alternative, free QR ordering, restaurant plans"
+        description="One-time setup charge, then the Tap N Bite software is free to run during our launch phase — no monthly fee, no per-order fee, no per-table fee. See exactly what's included."
+        keywords="Tap N Bite pricing, restaurant software cost, one-time setup fee, QR menu pricing, hospitality SaaS pricing, no monthly fee restaurant software, affordable POS alternative, QR ordering pricing, restaurant plans"
       />
 
       {/* Page hero */}
@@ -74,20 +92,21 @@ export default function Pricing() {
           <div className="mx-auto max-w-3xl text-center animate-fade-up">
             <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-brand-200/80 bg-white/80 px-4 py-2 text-sm font-semibold text-brand-700 shadow-sm backdrop-blur">
               <PingDot />
-              Currently Free Forever
+              One-Time Setup · Software Free
             </div>
             <AnimatedText
               as="h1"
               className="mb-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-slate-900"
-              text="Simple Pricing That"
-              highlight="Starts at Free"
+              text="Pay Once to Get Set Up."
+              highlight="The Software Is Free"
               highlightClassName="text-gradient animate-gradient-x"
               immediate
               delay={0.15}
             />
             <p className="text-xl leading-relaxed text-slate-600">
-              We're focused on building the best QR ordering experience. For now, Tap N Bite is free for everyone while we
-              grow and learn with our early restaurant partners.
+              We charge a single one-time fee to get your restaurant live — menu built, QR codes printed, floor plan
+              mapped. After that the software itself is free to run during our launch phase: no monthly fee, no
+              per-order fee, no per-table fee.
             </p>
           </div>
         </div>
@@ -112,10 +131,28 @@ export default function Pricing() {
                 <div className="relative">
                   <div className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-600">Current Plan</div>
                   <h2 className="mb-3 text-3xl font-bold tracking-tight text-slate-900">Launch Plan</h2>
-                  <div className="mb-6 flex items-end gap-2">
+                  <div className="mb-2 flex items-end gap-2">
                     <span className="text-6xl font-extrabold tracking-tight text-gradient">Free</span>
-                    <span className="pb-2 text-sm font-medium text-slate-500">for every restaurant</span>
+                    <span className="pb-2 text-sm font-medium text-slate-500">software, while we're in launch</span>
                   </div>
+                  <p className="mb-6 text-sm text-slate-500">
+                    No monthly fee · No per-order fee · No per-table fee
+                  </p>
+
+                  <div className="mb-8 rounded-2xl border border-brand-200 bg-brand-50/70 p-5">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span className="text-sm font-bold uppercase tracking-[0.14em] text-brand-700">
+                        + One-time setup
+                      </span>
+                      <span className="text-sm font-semibold text-brand-700">Confirmed on your demo</span>
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      A single charge to get you live — we build your menu, generate your QR codes and map your floor
+                      plan. It's kept deliberately low, and the team gives you the exact amount for your restaurant on
+                      the call.
+                    </p>
+                  </div>
+
                   <p className="mb-8 text-slate-600">For restaurants of any size during our launch phase.</p>
                   <ul className="mb-8 space-y-3.5">
                     {INCLUDED.map((item) => (
@@ -128,11 +165,11 @@ export default function Pricing() {
                     to="/#contact"
                     className="btn-sheen group flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-ember-500 px-6 py-4 text-base font-semibold text-white shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow-lg"
                   >
-                    Get Started Free
+                    Book a Free Demo
                     <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                   <p className="mt-4 text-center text-sm text-slate-500">
-                    No credit card required. No setup fees. You can leave at any time.
+                    The demo is free with no obligation. Nothing recurring after setup, and you can leave at any time.
                   </p>
                 </div>
               </div>
@@ -153,9 +190,37 @@ export default function Pricing() {
                 ))}
               </ul>
               <div className="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-500">
-                We will always communicate pricing changes clearly and early. Our goal is to keep a generous free option
-                for smaller restaurants.
+                We will always communicate pricing changes clearly and early. Our goal is to stay affordable for smaller
+                restaurants.
               </div>
+            </div>
+          </div>
+
+          {/* What the one-time charge actually buys */}
+          <div
+            className="mt-14 rounded-[2rem] border border-brand-100 bg-gradient-to-br from-orange-50/80 to-red-50/60 p-8 sm:p-10"
+            data-reveal=""
+          >
+            <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-5">
+                <div className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-600">
+                  What the setup fee covers
+                </div>
+                <h2 className="mb-4 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                  We do the setup, you just open
+                </h2>
+                <p className="leading-relaxed text-slate-600">
+                  The one-time charge is for the work of getting your restaurant properly configured — not for the
+                  software. Most venues are taking live orders the same day.
+                </p>
+              </div>
+              <ul className="space-y-3.5 lg:col-span-7">
+                {SETUP_INCLUDES.map((item) => (
+                  <CheckItem key={item} draw>
+                    {item}
+                  </CheckItem>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
@@ -167,10 +232,11 @@ export default function Pricing() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-16 text-center" data-reveal="">
             <h2 className="mb-4 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-              What You Get on the Free Launch Plan
+              What the Launch Plan Gives You
             </h2>
             <p className="mx-auto max-w-2xl text-lg text-slate-600">
-              Everything you need to run QR ordering from day one, with no hidden fees or surprise bills.
+              Everything you need to run QR ordering from day one — one setup charge, then no hidden fees or surprise
+              bills.
             </p>
           </div>
           <div className="grid gap-8 md:grid-cols-3">
@@ -214,9 +280,9 @@ export default function Pricing() {
       <section className="bg-white pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <CtaBanner
-            title="Join Tap N Bite While It's Free"
-            body="Become one of our early partner restaurants and help shape the future of digital ordering."
-            ctaLabel="Request Your Free Setup"
+            title="Get Your Restaurant Live With Tap N Bite"
+            body="Become one of our early partner restaurants and help shape the future of digital ordering. The demo is free — the team confirms your setup cost on the call."
+            ctaLabel="Book Your Free Demo"
             ctaTo="/#contact"
           />
         </div>

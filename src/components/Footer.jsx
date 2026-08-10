@@ -20,7 +20,7 @@ export default function Footer() {
             <img src="/images/logo.png" alt="Tap N Bite" className="h-12 mb-5 brightness-0 invert" />
             <p className="max-w-sm text-sm leading-relaxed text-slate-400">
               Turn every table into a smart ordering point. QR menus, live orders, and a floor you can read at a
-              glance — free while we grow.
+              glance — one-time setup, then free to run while we grow.
             </p>
             <div className="mt-7">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 mb-3">Follow us</p>
@@ -116,7 +116,7 @@ export default function Footer() {
               <span className="absolute inline-flex h-full w-full rounded-full bg-brand-500 animate-pulse-ring" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
             </span>
-            Free for restaurants during launch
+            No monthly fee during launch
           </p>
         </div>
       </div>
