@@ -35,7 +35,7 @@ export default function Footer() {
                   <Instagram />
                 </a>
                 <a
-                  href="https://wa.me/919759777779"
+                  href="https://wa.me/91-9286617017"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-slate-300 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#25D366] hover:text-white hover:ring-transparent"
@@ -79,16 +79,16 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="tel:+919759777779" className="inline-flex items-center gap-3 transition-colors hover:text-white">
+                <a href="tel:+91-9286617017" className="inline-flex items-center gap-3 transition-colors hover:text-white">
                   <span className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-white/5 text-brand-400 ring-1 ring-white/10">
                     <Phone className="h-4 w-4" />
                   </span>
-                  +91 97597 77779
+                  +91 92866 17017
                 </a>
               </li>
               <li>
                 <a
-                  href="https://wa.me/919759777779"
+                  href="https://wa.me/91-9286617017"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 transition-colors hover:text-white"
@@ -96,7 +96,7 @@ export default function Footer() {
                   <span className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-[#25D366]/15 text-[#25D366] ring-1 ring-[#25D366]/25">
                     <WhatsApp className="h-4 w-4" />
                   </span>
-                  WhatsApp +91 97597 77779
+                  WhatsApp +91 92866 17017
                 </a>
               </li>
               <li className="inline-flex items-center gap-3 text-slate-400">

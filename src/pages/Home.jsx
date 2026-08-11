@@ -376,12 +376,12 @@ export default function Home() {
                 <ContactRow icon={<Phone />} label="Call or WhatsApp">
                   <p className="font-medium text-slate-800">
                     <a
-                      href="https://wa.me/919759777779"
+                      href="https://wa.me/91-9286617017"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="transition-colors hover:text-brand-600"
                     >
-                      +91 97597 77779
+                      +91 92866 17017
                     </a>
                   </p>
                 </ContactRow>

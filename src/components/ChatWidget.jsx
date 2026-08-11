@@ -227,7 +227,7 @@ export default function ChatWidget() {
           AI assistant — may be imprecise. Details you share here are sent to our team so they can contact you. Prefer
           to talk now?{' '}
           <a
-            href="https://wa.me/919759777779"
+            href="https://wa.me/91-9286617017"
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-slate-500 underline decoration-slate-300 hover:text-brand-600"
