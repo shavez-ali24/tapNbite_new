@@ -1,0 +1,302 @@
+Cluster,Primary keyword,Secondary keyword,Intent,Customer segment,Target URL,Business relevance,Priority,Ranking opportunity,Verified volume,Verified competition,Content status,Conversion potential,Research context
+A,TapnBite,Tap N Bite,brand,Restaurant owner,/,direct,P1,Test matching page in GSC,,,local build,high,Brief
+A,Tap N Bite,TapnBite,brand,Restaurant owner,/,direct,P1,Test matching page in GSC,,,local build,high,Brief
+A,Tap and Bite,TapnBite,brand,Restaurant owner,/,direct,P1,Test matching page in GSC,,,local build,high,Brief
+A,TapnBite India,TapnBite,brand,Restaurant owner,/,direct,P1,Test matching page in GSC,,,local build,high,Brief
+A,TapnBite Restaurant Software,TapnBite,brand,Restaurant owner,/,direct,P1,Test matching page in GSC,,,local build,high,Brief
+A,TapnBite QR Ordering,QR Code Ordering System,brand,Restaurant owner,/qr-code-ordering,direct,P1,Test matching page in GSC,,,local build,high,Brief
+A,TapnBite Restaurant Management,TapnBite,brand,Restaurant owner,/,direct,P1,Test matching page in GSC,,,local build,high,Brief
+A,TapnBite Digital Menu,QR Menu,brand,Restaurant owner,/qr-menu,direct,P1,Test matching page in GSC,,,local build,high,Brief
+A,TapnBite Pricing,Restaurant Management Software Price,transactional,Restaurant owner,/pricing,direct,P1,Test matching page in GSC,,,local build,high,Brief
+A,TapnBite Demo,Buy Restaurant Management Software,transactional,Restaurant owner,/request-demo,direct,P1,Test matching page in GSC,,,local build,high,Brief
+A,TapnBite Features,Restaurant Admin Dashboard,brand,Restaurant owner,/features,direct,P1,Test matching page in GSC,,,local build,high,Brief
+A,TapnBite Software,TapnBite,brand,Restaurant owner,/,direct,P1,Test matching page in GSC,,,local build,high,Brief
+B,Restaurant Management Software,Best Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Best Restaurant Management Software,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Restaurant Management Software India,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Best Restaurant Management Software in India,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Online Restaurant Management System,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Restaurant Management System,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Restaurant Management App,,commercial,Restaurant owner,,undetermined,hold,Verify before targeting,,,hold for verification,unknown,Brief
+B,Restaurant Management Platform,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Restaurant Management Solution,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Restaurant Business Software,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Restaurant Operations Software,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Restaurant Automation Software,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Restaurant ERP Software,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+B,Restaurant Management SaaS,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Cloud Based Restaurant Software,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Affordable Restaurant Software,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Small Restaurant Management Software,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,All In One Restaurant Software,,commercial,Restaurant owner,,undetermined,hold,Verify before targeting,,,hold for verification,unknown,Brief
+B,Restaurant Digital Transformation,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Restaurant Software for Small Business,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Restaurant Software for Startups,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+B,Restaurant Owner Management App,,commercial,Restaurant owner,,undetermined,hold,Verify before targeting,,,hold for verification,unknown,Brief
+B,Restaurant Administration Software,Restaurant Management Software,commercial,Restaurant owner,/restaurant-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+C,QR Code Ordering System,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,QR Code Ordering System for Restaurants,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,QR Menu,TapnBite Digital Menu,commercial,Restaurant owner,/qr-menu,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,QR Menu for Restaurants,TapnBite Digital Menu,commercial,Restaurant owner,/qr-menu,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,QR Code Menu Generator,Restaurant QR Code Generator,commercial,Restaurant owner,/tools/qr-code-generator,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Digital Menu,TapnBite Digital Menu,commercial,Restaurant owner,/qr-menu,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Digital Menu for Restaurants,TapnBite Digital Menu,commercial,Restaurant owner,/qr-menu,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Online Restaurant Menu,TapnBite Digital Menu,commercial,Restaurant owner,/qr-menu,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Restaurant Menu QR Code,TapnBite Digital Menu,commercial,Restaurant owner,/qr-menu,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Restaurant QR Code Generator,QR Code Menu Generator,commercial,Restaurant owner,/tools/qr-code-generator,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Dynamic QR Code Menu,TapnBite Digital Menu,commercial,Restaurant owner,/qr-menu,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Scan and Order,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Scan and Order Food,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Scan QR Code to Order Food,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Table QR Code Ordering,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,QR Based Food Ordering System,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Contactless Ordering System,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Contactless Dining,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Contactless Restaurant Menu,TapnBite Digital Menu,commercial,Restaurant owner,/qr-menu,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Self Ordering System,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Self Service Restaurant Ordering,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Mobile Restaurant Ordering,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Tableside Ordering,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Dine In Ordering System,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Digital Menu Card,TapnBite Digital Menu,commercial,Restaurant owner,/qr-menu,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Digital Restaurant Menu Card,TapnBite Digital Menu,commercial,Restaurant owner,/qr-menu,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Restaurant Menu Management Software,TapnBite Digital Menu,commercial,Restaurant owner,/qr-menu,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Online Food Menu,TapnBite Digital Menu,commercial,Restaurant owner,/qr-menu,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Paperless Restaurant Menu,TapnBite Digital Menu,commercial,Restaurant owner,/qr-menu,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Interactive Digital Menu,TapnBite Digital Menu,commercial,Restaurant owner,/qr-menu,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Restaurant Ordering Without App,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,Restaurant Ordering Without App Download,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,QR Menu with Ordering,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+C,QR Ordering Software India,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Petpooja
+D,Restaurant Billing Software,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Best Restaurant Billing Software,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Restaurant Billing Software India,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Restaurant Billing Application,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Restaurant POS Software,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Best Restaurant POS Software in India,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Cloud POS Software,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Restaurant Point of Sale System,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Restaurant POS System,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Restaurant Billing System,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Food Billing Software,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Cafe Billing Software,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Hotel Billing Software,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,GST Restaurant Billing Software,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Restaurant Invoice Software,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Restaurant Receipt Generator,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Restaurant Bill Printing Software,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Restaurant POS for Small Business,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Affordable Restaurant POS,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Restaurant Billing and Inventory Software,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Restaurant Billing Software Price,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Online Restaurant Billing Software,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+D,Restaurant POS Alternative,,commercial,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Marg
+E,Kitchen Display System,Kitchen Display System India,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,Kitchen Display System India,Kitchen Display System,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,Restaurant Kitchen Display System,Kitchen Display System,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,KDS Software,Kitchen Display System,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,Kitchen Management Software,Kitchen Display System,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,Kitchen Order Management System,Kitchen Display System,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,Kitchen Order Ticket,Kitchen Display System,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,KOT Software,Kitchen Display System,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,Digital Kitchen Order Ticket,Kitchen Display System,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,Restaurant Kitchen Automation,Kitchen Display System,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,Chef Order Management System,Kitchen Display System,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,Kitchen Order Tracking,Kitchen Display System,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,Real Time Kitchen Orders,Kitchen Display System,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,Restaurant Food Preparation Management,Kitchen Display System,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,Paperless Kitchen System,Kitchen Display System,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,Restaurant Kitchen Screen,Kitchen Display System,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,Kitchen Order Queue Management,Kitchen Display System,commercial,Kitchen lead,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+E,Restaurant Order Status Tracking,Restaurant Order Management Software,commercial,Kitchen lead,/restaurant-order-management,direct,P2,Test matching page in GSC,,,local build,medium,Restroworks
+F,Restaurant Order Management Software,Restaurant Order Status Tracking,commercial,Floor manager,/restaurant-order-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+F,Restaurant Order Management System,Restaurant Order Status Tracking,commercial,Floor manager,/restaurant-order-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+F,Restaurant Table Management,Restaurant Table Management Software,commercial,Floor manager,/table-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+F,Restaurant Table Management Software,Restaurant Table Management,commercial,Floor manager,/table-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+F,Live Table Management,Restaurant Table Management,commercial,Floor manager,/table-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+F,Table Occupancy Management,Restaurant Table Management,commercial,Floor manager,/table-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+F,Restaurant Floor Management,Restaurant Table Management,commercial,Floor manager,/table-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+F,Restaurant Floor Plan Software,,commercial,Floor manager,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+F,Table Order Management,Restaurant Order Status Tracking,commercial,Floor manager,/restaurant-order-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+F,Restaurant Waiter App,,commercial,Floor manager,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+F,Restaurant Staff Ordering App,,commercial,Floor manager,,undetermined,hold,Verify before targeting,,,hold for verification,unknown,Brief
+F,Restaurant Order Tracking System,Restaurant Order Status Tracking,commercial,Floor manager,/restaurant-order-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+F,Real Time Restaurant Orders,Restaurant Order Status Tracking,commercial,Floor manager,/restaurant-order-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+F,Restaurant Takeaway Management,Takeaway Ordering Software,commercial,Floor manager,/takeaway-ordering-system,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+F,Takeaway Ordering Software,Restaurant Takeaway Management,commercial,Floor manager,/takeaway-ordering-system,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+F,Restaurant Delivery Management,,commercial,Floor manager,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+F,Restaurant Dine In Software,Restaurant Order Status Tracking,commercial,Floor manager,/restaurant-order-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+F,Restaurant Section Management,Restaurant Table Management,commercial,Floor manager,/table-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+F,Restaurant Multiple Order Management,Restaurant Order Status Tracking,commercial,Floor manager,/restaurant-order-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+F,Restaurant Order Dashboard,Restaurant Order Status Tracking,commercial,Floor manager,/restaurant-order-management,direct,P2,Review click and lead quality,,,local build,medium,Brief
+F,Restaurant Table QR System,TapnBite QR Ordering,commercial,Floor manager,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+F,Restaurant Order Notification System,Restaurant Order Status Tracking,commercial,Floor manager,/restaurant-order-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+G,Restaurant Inventory Management,,commercial,Administrator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+G,Restaurant Inventory Software,,commercial,Administrator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+G,Restaurant Stock Management,,commercial,Administrator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+G,Food Inventory Management,,commercial,Administrator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+G,Restaurant Ingredient Management,,commercial,Administrator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+G,Restaurant Inventory Tracking,,commercial,Administrator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+G,Restaurant Stock Tracking Software,,commercial,Administrator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+G,Restaurant Purchase Management,,commercial,Administrator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+G,Restaurant Expense Management,,commercial,Administrator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+G,Restaurant Cost Management,,commercial,Administrator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+G,Restaurant Profit Tracking,,commercial,Administrator,/tools/restaurant-profit-calculator,direct,P2,Review click and lead quality,,,local build,medium,Brief
+G,Restaurant Staff Management,Restaurant Role Based Access,commercial,Administrator,/restaurant-staff-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+G,Restaurant Employee Management,,commercial,Administrator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+G,Restaurant Role Based Access,Restaurant Staff Management,commercial,Administrator,/restaurant-staff-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+G,Restaurant Multi User Management,Restaurant Staff Management,commercial,Administrator,/restaurant-staff-management,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+G,Restaurant Admin Dashboard,TapnBite Features,commercial,Administrator,/features,direct,P2,Review click and lead quality,,,local build,medium,Brief
+G,Restaurant Revenue Management,,commercial,Administrator,,undetermined,hold,Verify before targeting,,,hold for verification,unknown,Brief
+G,Restaurant Analytics Software,Restaurant Sales Analytics,commercial,Administrator,/restaurant-analytics,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+G,Restaurant Sales Analytics,Restaurant Analytics Software,commercial,Administrator,/restaurant-analytics,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+G,Restaurant Sales Tracking,Restaurant Analytics Software,commercial,Administrator,/restaurant-analytics,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+G,Restaurant Daily Sales Report,Restaurant Analytics Software,commercial,Administrator,/restaurant-analytics,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+G,Restaurant Business Intelligence,,commercial,Administrator,,undetermined,hold,Verify before targeting,,,hold for verification,unknown,Brief
+G,Restaurant Performance Dashboard,Restaurant Analytics Software,commercial,Administrator,/restaurant-analytics,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+G,Best Selling Food Items Report,Restaurant Analytics Software,commercial,Administrator,/restaurant-analytics,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+H,Cafe Management Software,Cafe Ordering System,commercial,Outlet operator,/cafe-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+H,Cafe POS Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Cafe Ordering System,Cafe Management Software,commercial,Outlet operator,/cafe-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+H,Cafe QR Menu,TapnBite Digital Menu,commercial,Outlet operator,/qr-menu,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+H,Coffee Shop Management Software,Cafe Management Software,commercial,Outlet operator,/cafe-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+H,Bakery Management Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Bakery Billing Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Cloud Kitchen Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Cloud Kitchen Management Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Cloud Kitchen Order Management,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Fast Food Restaurant Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Quick Service Restaurant Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,QSR Management Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Fine Dining Restaurant Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Casual Dining Restaurant Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Family Restaurant Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Multi Cuisine Restaurant Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Food Court Management Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Food Truck Management Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Pizza Shop Management Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Burger Shop Billing Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Juice Shop Billing Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Ice Cream Parlour Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Sweet Shop Billing Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Dhaba Management Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Small Cafe Software,Cafe Management Software,commercial,Outlet operator,/cafe-management-software,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+H,Canteen Management Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Food Outlet Management Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Rooftop Restaurant Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Takeaway Restaurant Software,Restaurant Takeaway Management,commercial,Outlet operator,/takeaway-ordering-system,direct,P2,Test matching page in GSC,,,local build,medium,Brief
+H,Vegetarian Restaurant Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Non Vegetarian Restaurant Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Multi Outlet Restaurant Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Restaurant Chain Management Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Hotel Restaurant Management Software,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Hotel Room Food Ordering System,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Hotel Room QR Ordering,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+H,Resort Food Ordering System,,commercial,Outlet operator,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+I,Buy Restaurant Management Software,TapnBite Demo,transactional,Restaurant owner,/request-demo,direct,P1,Test matching page in GSC,,,local build,high,Brief
+I,Buy Restaurant Billing Software,,transactional,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+I,Buy Restaurant POS Software,,transactional,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+I,Restaurant Management Software Price,TapnBite Pricing,transactional,Restaurant owner,/pricing,direct,P1,Test matching page in GSC,,,local build,high,Brief
+I,Restaurant Software Pricing,TapnBite Pricing,transactional,Restaurant owner,/pricing,direct,P1,Test matching page in GSC,,,local build,high,Brief
+I,Restaurant Software Cost in India,TapnBite Pricing,transactional,Restaurant owner,/pricing,direct,P1,Test matching page in GSC,,,local build,high,Brief
+I,Affordable Restaurant Management Software,Restaurant Management Software,transactional,Restaurant owner,/restaurant-management-software,direct,P1,Test matching page in GSC,,,local build,high,Brief
+I,Restaurant Software Demo,TapnBite Demo,transactional,Restaurant owner,/request-demo,direct,P1,Test matching page in GSC,,,local build,high,Brief
+I,Book Restaurant Software Demo,TapnBite Demo,transactional,Restaurant owner,/request-demo,direct,P1,Test matching page in GSC,,,local build,high,Brief
+I,Restaurant Software Free Demo,TapnBite Demo,transactional,Restaurant owner,/request-demo,direct,P1,Test matching page in GSC,,,local build,high,Brief
+I,Restaurant Software Provider,Restaurant Software Company,transactional,Restaurant owner,/about,direct,P1,Test matching page in GSC,,,local build,high,Brief
+I,Restaurant Software Company,Restaurant Software Provider,transactional,Restaurant owner,/about,direct,P1,Test matching page in GSC,,,local build,high,Brief
+I,Restaurant Software Vendor,Restaurant Software Provider,transactional,Restaurant owner,/about,direct,P1,Test matching page in GSC,,,local build,high,Brief
+I,Restaurant Software Near Me,,transactional,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+I,Restaurant POS Near Me,,transactional,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+I,QR Menu Service Provider,TapnBite Digital Menu,transactional,Restaurant owner,/qr-menu,direct,P1,Test matching page in GSC,,,local build,high,Brief
+I,Restaurant QR Code Service,TapnBite Digital Menu,transactional,Restaurant owner,/qr-menu,direct,P1,Test matching page in GSC,,,local build,high,Brief
+I,Digital Menu Service Provider,TapnBite Digital Menu,transactional,Restaurant owner,/qr-menu,direct,P1,Test matching page in GSC,,,local build,high,Brief
+I,Restaurant Software Installation,TapnBite Demo,transactional,Restaurant owner,/request-demo,direct,P1,Test matching page in GSC,,,local build,high,Brief
+I,Restaurant Billing Software Provider,,transactional,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+I,Low Cost Restaurant Software,Restaurant Management Software,transactional,Restaurant owner,/restaurant-management-software,direct,P1,Test matching page in GSC,,,local build,high,Brief
+I,Restaurant Software Without Commission,,transactional,Restaurant owner,,undetermined,hold,Verify before targeting,,,hold for verification,unknown,Brief
+I,Restaurant Software Without Monthly Fees,TapnBite Pricing,transactional,Restaurant owner,/pricing,direct,P2,Review click and lead quality,,,local build,medium,Launch period qualification required
+I,One Time Payment Restaurant Software,TapnBite Pricing,transactional,Restaurant owner,/pricing,direct,P2,Review click and lead quality,,,local build,medium,Launch period qualification required
+I,Restaurant Software Subscription,,transactional,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+I,Restaurant Software Annual Plan,,transactional,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+I,Restaurant Software for New Restaurants,Restaurant Management Software,transactional,Restaurant owner,/restaurant-management-software,direct,P1,Test matching page in GSC,,,local build,high,Brief
+J,How to increase restaurant sales,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to increase restaurant profit,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to reduce restaurant expenses,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to reduce restaurant staff workload,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to reduce restaurant waiting time,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to reduce restaurant order mistakes,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to manage restaurant orders,Restaurant Order Status Tracking,educational,Restaurant owner,/restaurant-order-management,direct,P2,Review click and lead quality,,,local build,medium,Brief
+J,How to automate a restaurant,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to digitize a restaurant,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to create a QR menu,QR Code Menu Generator,educational,Restaurant owner,/tools/qr-code-generator,direct,P2,Review click and lead quality,,,local build,medium,Brief
+J,How to create a digital menu,TapnBite Digital Menu,educational,Restaurant owner,/qr-menu,direct,P2,Review click and lead quality,,,local build,medium,Brief
+J,How to manage restaurant tables,Restaurant Table Management,educational,Restaurant owner,/table-management,direct,P2,Review click and lead quality,,,local build,medium,Brief
+J,How to manage a small restaurant,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to manage restaurant inventory,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to manage a cloud kitchen,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to take food orders online,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to track restaurant sales,Restaurant Analytics Software,educational,Restaurant owner,/restaurant-analytics,direct,P2,Review click and lead quality,,,local build,medium,Brief
+J,How to improve restaurant customer experience,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to increase restaurant productivity,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to manage restaurant rush hours,,educational,Restaurant owner,/blog/rush-hour,direct,P2,Review click and lead quality,,,review draft,medium,Brief
+J,How to reduce kitchen delays,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to manage restaurant staff,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to start a restaurant in India,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to choose restaurant software,,educational,Restaurant owner,/blog/buying-checklist,direct,P2,Review click and lead quality,,,review draft,medium,Brief
+J,How to avoid food order confusion,,educational,Restaurant owner,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Brief
+J,How to calculate daily restaurant sales,restaurant daily sales reconciliation worksheet,educational,Restaurant owner,/tools/restaurant-daily-sales-calculator,direct,P2,Review click and lead quality,,,local build,medium,Brief
+K,Restaurant ka software,,educational,Hindi-speaking operator,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Hindi intent hypothesis
+K,Restaurant billing software ka price,,educational,Hindi-speaking operator,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Hindi intent hypothesis
+K,Restaurant ka management kaise kare,,educational,Hindi-speaking operator,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Hindi intent hypothesis
+K,Restaurant ki sales kaise badhaye,,educational,Hindi-speaking operator,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Hindi intent hypothesis
+K,Restaurant ka QR code kaise banaye,Restaurant mein QR menu kaise lagaye,educational,Hindi-speaking operator,/blog/menu-check,direct,P2,Review click and lead quality,,,review draft,medium,Hindi intent hypothesis
+K,Hotel ka billing software,,educational,Hindi-speaking operator,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Hindi intent hypothesis
+K,Restaurant mein QR menu kaise lagaye,Restaurant ka QR code kaise banaye,educational,Hindi-speaking operator,/blog/menu-check,direct,P2,Review click and lead quality,,,review draft,medium,Hindi intent hypothesis
+K,Restaurant ka digital menu kaise banaye,,educational,Hindi-speaking operator,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Hindi intent hypothesis
+K,Cafe ka software,,educational,Hindi-speaking operator,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Hindi intent hypothesis
+K,Restaurant ka hisab kaise rakhe,,educational,Hindi-speaking operator,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Hindi intent hypothesis
+K,Restaurant ke liye best software,,educational,Hindi-speaking operator,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Hindi intent hypothesis
+K,Restaurant software kitne ka aata hai,,educational,Hindi-speaking operator,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Hindi intent hypothesis
+K,Restaurant mein order kaise manage kare,,educational,Hindi-speaking operator,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Hindi intent hypothesis
+K,Restaurant mein staff kaise manage kare,,educational,Hindi-speaking operator,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Hindi intent hypothesis
+K,Restaurant ki kamai kaise badhaye,,educational,Hindi-speaking operator,,undetermined,hold,Validate demand and fit,,,editorial research,unknown,Hindi intent hypothesis
+L,Restaurant Software Reseller,,commercial,Potential reseller,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+L,Restaurant Software Reseller India,,commercial,Potential reseller,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+L,Restaurant POS Reseller,,commercial,Potential reseller,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+L,Restaurant Software Dealership,,commercial,Potential reseller,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+L,Restaurant Software Distributor,,commercial,Potential reseller,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+L,POS Software Partnership,,commercial,Potential reseller,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+L,Restaurant Technology Partner,,commercial,Potential reseller,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+L,Restaurant Software Referral Program,,commercial,Potential reseller,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+L,Restaurant Software Channel Partner,,commercial,Potential reseller,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+L,Restaurant Software Affiliate Program,,commercial,Potential reseller,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+L,QR Menu Reseller,,commercial,Potential reseller,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+L,Restaurant Software Business Opportunity,,commercial,Potential reseller,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+L,Restaurant POS Hardware Partner,,commercial,Potential reseller,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+L,Restaurant Software Sales Partner,,commercial,Potential reseller,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+L,Restaurant Software Commission Based Sales,,commercial,Potential reseller,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Brief
+M,Petpooja Alternative,Petpooja Competitors,evaluation,Restaurant owner,/compare/tapnbite-vs-petpooja,direct,P1,Test matching page in GSC,,,local build,high,Competitor register
+M,Petpooja Competitors,Petpooja Alternative,evaluation,Restaurant owner,/compare/tapnbite-vs-petpooja,direct,P1,Test matching page in GSC,,,local build,high,Competitor register
+M,TapnBite vs Petpooja,Petpooja Alternative,evaluation,Restaurant owner,/compare/tapnbite-vs-petpooja,direct,P1,Test matching page in GSC,,,local build,high,Competitor register
+M,Restroworks Alternative,Posist Alternative,evaluation,Restaurant owner,/compare/tapnbite-vs-restroworks,direct,P1,Test matching page in GSC,,,local build,high,Competitor register
+M,Posist Alternative,Restroworks Alternative,evaluation,Restaurant owner,/compare/tapnbite-vs-restroworks,direct,P1,Test matching page in GSC,,,local build,high,Competitor register
+M,SlickPOS Alternative,,evaluation,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Competitor register
+M,DotPe Alternative,,evaluation,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Competitor register
+M,Restaurant POS Alternatives,,evaluation,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Competitor register
+M,Affordable Restaurant Software Alternatives,,evaluation,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Competitor register
+M,TapnBite vs Restroworks,Restroworks Alternative,evaluation,Restaurant owner,/compare/tapnbite-vs-restroworks,direct,P1,Test matching page in GSC,,,local build,high,Competitor register
+M,TapnBite vs SlickPOS,,evaluation,Restaurant owner,,undetermined,hold,Validate demand and fit,,,hold for verification,unknown,Competitor register
+N,QR menu vs PDF menu for a restaurant,TapnBite Digital Menu,commercial,Restaurant owner,/qr-menu,direct,P2,Test matching page in GSC,,,local build,medium,See competitor and editorial sources
+N,restaurant scan and order without app download,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,See competitor and editorial sources
+N,QR ordering with kitchen display for dine in,Kitchen Display System,commercial,Restaurant owner,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,See competitor and editorial sources
+N,how to set up QR ordering at each table,TapnBite QR Ordering,educational,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,See competitor and editorial sources
+N,half and full portion prices on QR menu,TapnBite Digital Menu,transactional,Restaurant owner,/qr-menu,direct,P2,Review click and lead quality,,,local build,medium,See competitor and editorial sources
+N,restaurant kitchen display vs printed KOT,Kitchen Display System,commercial,Restaurant owner,/kitchen-display-system,direct,P2,Test matching page in GSC,,,local build,medium,See competitor and editorial sources
+N,table QR ordering for cafes in India,TapnBite QR Ordering,commercial,Restaurant owner,/qr-code-ordering,direct,P2,Test matching page in GSC,,,local build,medium,See competitor and editorial sources
+N,how to price a dish using food cost percentage,,educational,Restaurant owner,/tools/menu-pricing-calculator,direct,P2,Test matching page in GSC,,,local build,medium,See competitor and editorial sources
+N,restaurant daily sales reconciliation worksheet,How to calculate daily restaurant sales,commercial,Restaurant owner,/tools/restaurant-daily-sales-calculator,direct,P2,Test matching page in GSC,,,local build,medium,See competitor and editorial sources
+N,restaurant software cost comparison for one year,,commercial,Restaurant owner,/tools/restaurant-software-cost-calculator,direct,P2,Test matching page in GSC,,,local build,medium,See competitor and editorial sources
+N,QR code for takeaway pickup counter,Restaurant Takeaway Management,commercial,Restaurant owner,/takeaway-ordering-system,direct,P2,Test matching page in GSC,,,local build,medium,See competitor and editorial sources
+N,how to check restaurant order status by table,Restaurant Order Status Tracking,educational,Restaurant owner,/restaurant-order-management,direct,P2,Test matching page in GSC,,,local build,medium,See competitor and editorial sources
+N,restaurant menu QR code PNG download,QR Code Menu Generator,commercial,Restaurant owner,/tools/qr-code-generator,direct,P2,Test matching page in GSC,,,local build,medium,See competitor and editorial sources

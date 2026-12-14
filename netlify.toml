@@ -1,9 +1,7 @@
-# Static preview config. Netlify does not execute PHP, so /chat.php and
-# /submit-form.php are unavailable there — production should stay on a PHP host
-# (e.g. Hostinger) serving dist/ with public/.htaccess.
-
 [build]
   command = "npm run build"
   publish = "dist"
+  functions = "netlify/functions"
 
-# Redirect rules live in `_redirects`, which Vite copies from public/ into dist/.
+[build.processing]
+  skip_processing = true

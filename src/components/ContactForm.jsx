@@ -1,7 +1,9 @@
+import { useTestMode, track } from '../lib/analytics.js';
+import { useRef } from 'react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from './icons.jsx';
-import { pushLeadToSheet } from '../lib/leads.js';
+import { leadRateOk, pushLeadToSheet } from '../lib/leads.js';
 
 /**
  * Writes the lead straight to the Google Sheet — there is no PHP backend any more.
@@ -27,13 +29,16 @@ const FIELDS = [
 const inputClass = 'field w-full rounded-xl border border-slate-300 bg-slate-50/60 px-4 py-3 outline-none';
 
 export default function ContactForm() {
+  const testMode = useTestMode();
+  const started = useRef(false);
+  const inFlight = useRef(false);
   const navigate = useNavigate();
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
 
   async function onSubmit(e) {
     e.preventDefault();
-    if (sending) return;
+    if (sending || inFlight.current) return;
 
     const data = new FormData(e.target);
 
@@ -44,7 +49,16 @@ export default function ContactForm() {
     }
     data.delete('company');
 
+    if (
+      !data.get('restaurantName').trim() ||
+      !/^\+?[0-9 ()-]+$/.test(data.get('phone')) ||
+      data.get('phone').replace(/\D/g, '').length < 7 ||
+      data.get('phone').replace(/\D/g, '').length > 15
+    )
+      return setError('Check the restaurant name and phone number.');
+    if (!testMode && !leadRateOk()) return setError('Too many attempts. Please try later.');
     const form = e.target;
+    inFlight.current = true;
     setSending(true);
     setError('');
 
@@ -53,19 +67,32 @@ export default function ContactForm() {
       source: 'contact-form',
     });
 
+    inFlight.current = false;
     setSending(false);
 
     if (!written) {
+      track('form_submission_failure');
       setError('We could not submit your request right now. Please try again, or message us on WhatsApp.');
       return;
     }
 
+    track('form_submission_success');
+    track('request_demo');
+    track('generate_lead');
     form.reset();
     navigate('/thank-you');
   }
 
   return (
     <form
+      method="post"
+      data-clarity-mask="true"
+      onFocus={() => {
+        if (!started.current) {
+          started.current = true;
+          track('contact_form_start');
+        }
+      }}
       onSubmit={onSubmit}
       className="relative rounded-3xl border border-slate-200/90 bg-white/95 p-8 shadow-card-hover backdrop-blur"
     >
@@ -84,6 +111,7 @@ export default function ContactForm() {
               id={field.name}
               name={field.name}
               type={field.type}
+              maxLength={120}
               required={field.required}
               placeholder={field.placeholder}
               className={inputClass}
@@ -105,7 +133,11 @@ export default function ContactForm() {
             {error}
           </p>
         ) : (
-          <p className="text-center text-xs text-slate-500">Your request will be sent directly to our team.</p>
+          <p className="text-center text-xs text-slate-500">
+            {testMode
+              ? 'Test only · No enquiry will be sent.'
+              : 'Your request will be sent directly to our team.'}
+          </p>
         )}
       </div>
     </form>

@@ -1,0 +1,974 @@
+[
+  {
+    "name": "Andhra Pradesh",
+    "type": "state",
+    "path": "/locations/andhra-pradesh",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Vijayawada",
+        "aliases": [],
+        "path": "/locations/andhra-pradesh/vijayawada",
+        "status": "draft"
+      },
+      {
+        "name": "Visakhapatnam",
+        "aliases": [],
+        "path": "/locations/andhra-pradesh/visakhapatnam",
+        "status": "draft"
+      },
+      {
+        "name": "Tirupati",
+        "aliases": [],
+        "path": "/locations/andhra-pradesh/tirupati",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Arunachal Pradesh",
+    "type": "state",
+    "path": "/locations/arunachal-pradesh",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Itanagar",
+        "aliases": [],
+        "path": "/locations/arunachal-pradesh/itanagar",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Assam",
+    "type": "state",
+    "path": "/locations/assam",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Guwahati",
+        "aliases": [],
+        "path": "/locations/assam/guwahati",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Bihar",
+    "type": "state",
+    "path": "/locations/bihar",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Patna",
+        "aliases": [],
+        "path": "/locations/bihar/patna",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Chhattisgarh",
+    "type": "state",
+    "path": "/locations/chhattisgarh",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Raipur",
+        "aliases": [],
+        "path": "/locations/chhattisgarh/raipur",
+        "status": "draft"
+      },
+      {
+        "name": "Bilaspur",
+        "aliases": [],
+        "path": "/locations/chhattisgarh/bilaspur",
+        "status": "draft"
+      },
+      {
+        "name": "Bhilai",
+        "aliases": [],
+        "path": "/locations/chhattisgarh/bhilai",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Goa",
+    "type": "state",
+    "path": "/locations/goa",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Panaji",
+        "aliases": [],
+        "path": "/locations/goa/panaji",
+        "status": "draft"
+      },
+      {
+        "name": "Margao",
+        "aliases": [],
+        "path": "/locations/goa/margao",
+        "status": "draft"
+      },
+      {
+        "name": "Mapusa",
+        "aliases": [],
+        "path": "/locations/goa/mapusa",
+        "status": "draft"
+      },
+      {
+        "name": "Vasco da Gama",
+        "aliases": [],
+        "path": "/locations/goa/vasco-da-gama",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Gujarat",
+    "type": "state",
+    "path": "/locations/gujarat",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Ahmedabad",
+        "aliases": [],
+        "path": "/locations/gujarat/ahmedabad",
+        "status": "draft"
+      },
+      {
+        "name": "Surat",
+        "aliases": [],
+        "path": "/locations/gujarat/surat",
+        "status": "draft"
+      },
+      {
+        "name": "Vadodara",
+        "aliases": [],
+        "path": "/locations/gujarat/vadodara",
+        "status": "draft"
+      },
+      {
+        "name": "Rajkot",
+        "aliases": [],
+        "path": "/locations/gujarat/rajkot",
+        "status": "draft"
+      },
+      {
+        "name": "Gandhinagar",
+        "aliases": [],
+        "path": "/locations/gujarat/gandhinagar",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Haryana",
+    "type": "state",
+    "path": "/locations/haryana",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Gurugram",
+        "aliases": [],
+        "path": "/locations/haryana/gurugram",
+        "status": "draft"
+      },
+      {
+        "name": "Faridabad",
+        "aliases": [],
+        "path": "/locations/haryana/faridabad",
+        "status": "draft"
+      },
+      {
+        "name": "Panchkula",
+        "aliases": [],
+        "path": "/locations/haryana/panchkula",
+        "status": "draft"
+      },
+      {
+        "name": "Ambala",
+        "aliases": [],
+        "path": "/locations/haryana/ambala",
+        "status": "draft"
+      },
+      {
+        "name": "Panipat",
+        "aliases": [],
+        "path": "/locations/haryana/panipat",
+        "status": "draft"
+      },
+      {
+        "name": "Karnal",
+        "aliases": [],
+        "path": "/locations/haryana/karnal",
+        "status": "draft"
+      },
+      {
+        "name": "Yamunanagar",
+        "aliases": [],
+        "path": "/locations/haryana/yamunanagar",
+        "status": "draft"
+      },
+      {
+        "name": "Sonipat",
+        "aliases": [],
+        "path": "/locations/haryana/sonipat",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Himachal Pradesh",
+    "type": "state",
+    "path": "/locations/himachal-pradesh",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Shimla",
+        "aliases": [],
+        "path": "/locations/himachal-pradesh/shimla",
+        "status": "draft"
+      },
+      {
+        "name": "Manali",
+        "aliases": [],
+        "path": "/locations/himachal-pradesh/manali",
+        "status": "draft"
+      },
+      {
+        "name": "Dharamshala",
+        "aliases": [],
+        "path": "/locations/himachal-pradesh/dharamshala",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Jharkhand",
+    "type": "state",
+    "path": "/locations/jharkhand",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Ranchi",
+        "aliases": [],
+        "path": "/locations/jharkhand/ranchi",
+        "status": "draft"
+      },
+      {
+        "name": "Jamshedpur",
+        "aliases": [],
+        "path": "/locations/jharkhand/jamshedpur",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Karnataka",
+    "type": "state",
+    "path": "/locations/karnataka",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Bengaluru",
+        "aliases": [
+          "Bangalore"
+        ],
+        "path": "/locations/karnataka/bengaluru",
+        "status": "draft"
+      },
+      {
+        "name": "Mysuru",
+        "aliases": [],
+        "path": "/locations/karnataka/mysuru",
+        "status": "draft"
+      },
+      {
+        "name": "Mangalore",
+        "aliases": [],
+        "path": "/locations/karnataka/mangalore",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Kerala",
+    "type": "state",
+    "path": "/locations/kerala",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Kochi",
+        "aliases": [],
+        "path": "/locations/kerala/kochi",
+        "status": "draft"
+      },
+      {
+        "name": "Thiruvananthapuram",
+        "aliases": [],
+        "path": "/locations/kerala/thiruvananthapuram",
+        "status": "draft"
+      },
+      {
+        "name": "Kozhikode",
+        "aliases": [],
+        "path": "/locations/kerala/kozhikode",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Madhya Pradesh",
+    "type": "state",
+    "path": "/locations/madhya-pradesh",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Indore",
+        "aliases": [],
+        "path": "/locations/madhya-pradesh/indore",
+        "status": "draft"
+      },
+      {
+        "name": "Bhopal",
+        "aliases": [],
+        "path": "/locations/madhya-pradesh/bhopal",
+        "status": "draft"
+      },
+      {
+        "name": "Gwalior",
+        "aliases": [],
+        "path": "/locations/madhya-pradesh/gwalior",
+        "status": "draft"
+      },
+      {
+        "name": "Jabalpur",
+        "aliases": [],
+        "path": "/locations/madhya-pradesh/jabalpur",
+        "status": "draft"
+      },
+      {
+        "name": "Ujjain",
+        "aliases": [],
+        "path": "/locations/madhya-pradesh/ujjain",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Maharashtra",
+    "type": "state",
+    "path": "/locations/maharashtra",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Mumbai",
+        "aliases": [],
+        "path": "/locations/maharashtra/mumbai",
+        "status": "draft"
+      },
+      {
+        "name": "Navi Mumbai",
+        "aliases": [],
+        "path": "/locations/maharashtra/navi-mumbai",
+        "status": "draft"
+      },
+      {
+        "name": "Thane",
+        "aliases": [],
+        "path": "/locations/maharashtra/thane",
+        "status": "draft"
+      },
+      {
+        "name": "Pune",
+        "aliases": [],
+        "path": "/locations/maharashtra/pune",
+        "status": "draft"
+      },
+      {
+        "name": "Nagpur",
+        "aliases": [],
+        "path": "/locations/maharashtra/nagpur",
+        "status": "draft"
+      },
+      {
+        "name": "Nashik",
+        "aliases": [],
+        "path": "/locations/maharashtra/nashik",
+        "status": "draft"
+      },
+      {
+        "name": "Aurangabad",
+        "aliases": [],
+        "path": "/locations/maharashtra/aurangabad",
+        "status": "draft"
+      },
+      {
+        "name": "Kolhapur",
+        "aliases": [],
+        "path": "/locations/maharashtra/kolhapur",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Manipur",
+    "type": "state",
+    "path": "/locations/manipur",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Imphal",
+        "aliases": [],
+        "path": "/locations/manipur/imphal",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Meghalaya",
+    "type": "state",
+    "path": "/locations/meghalaya",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Shillong",
+        "aliases": [],
+        "path": "/locations/meghalaya/shillong",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Mizoram",
+    "type": "state",
+    "path": "/locations/mizoram",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Aizawl",
+        "aliases": [],
+        "path": "/locations/mizoram/aizawl",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Nagaland",
+    "type": "state",
+    "path": "/locations/nagaland",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Kohima",
+        "aliases": [],
+        "path": "/locations/nagaland/kohima",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Odisha",
+    "type": "state",
+    "path": "/locations/odisha",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Bhubaneswar",
+        "aliases": [],
+        "path": "/locations/odisha/bhubaneswar",
+        "status": "draft"
+      },
+      {
+        "name": "Cuttack",
+        "aliases": [],
+        "path": "/locations/odisha/cuttack",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Punjab",
+    "type": "state",
+    "path": "/locations/punjab",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Mohali",
+        "aliases": [],
+        "path": "/locations/punjab/mohali",
+        "status": "draft"
+      },
+      {
+        "name": "Ludhiana",
+        "aliases": [],
+        "path": "/locations/punjab/ludhiana",
+        "status": "draft"
+      },
+      {
+        "name": "Amritsar",
+        "aliases": [],
+        "path": "/locations/punjab/amritsar",
+        "status": "draft"
+      },
+      {
+        "name": "Jalandhar",
+        "aliases": [],
+        "path": "/locations/punjab/jalandhar",
+        "status": "draft"
+      },
+      {
+        "name": "Patiala",
+        "aliases": [],
+        "path": "/locations/punjab/patiala",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Rajasthan",
+    "type": "state",
+    "path": "/locations/rajasthan",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Jaipur",
+        "aliases": [],
+        "path": "/locations/rajasthan/jaipur",
+        "status": "draft"
+      },
+      {
+        "name": "Udaipur",
+        "aliases": [],
+        "path": "/locations/rajasthan/udaipur",
+        "status": "draft"
+      },
+      {
+        "name": "Jodhpur",
+        "aliases": [],
+        "path": "/locations/rajasthan/jodhpur",
+        "status": "draft"
+      },
+      {
+        "name": "Kota",
+        "aliases": [],
+        "path": "/locations/rajasthan/kota",
+        "status": "draft"
+      },
+      {
+        "name": "Ajmer",
+        "aliases": [],
+        "path": "/locations/rajasthan/ajmer",
+        "status": "draft"
+      },
+      {
+        "name": "Bikaner",
+        "aliases": [],
+        "path": "/locations/rajasthan/bikaner",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Sikkim",
+    "type": "state",
+    "path": "/locations/sikkim",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Gangtok",
+        "aliases": [],
+        "path": "/locations/sikkim/gangtok",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Tamil Nadu",
+    "type": "state",
+    "path": "/locations/tamil-nadu",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Chennai",
+        "aliases": [],
+        "path": "/locations/tamil-nadu/chennai",
+        "status": "draft"
+      },
+      {
+        "name": "Coimbatore",
+        "aliases": [],
+        "path": "/locations/tamil-nadu/coimbatore",
+        "status": "draft"
+      },
+      {
+        "name": "Madurai",
+        "aliases": [],
+        "path": "/locations/tamil-nadu/madurai",
+        "status": "draft"
+      },
+      {
+        "name": "Salem",
+        "aliases": [],
+        "path": "/locations/tamil-nadu/salem",
+        "status": "draft"
+      },
+      {
+        "name": "Tiruchirappalli",
+        "aliases": [],
+        "path": "/locations/tamil-nadu/tiruchirappalli",
+        "status": "draft"
+      },
+      {
+        "name": "Vellore",
+        "aliases": [],
+        "path": "/locations/tamil-nadu/vellore",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Telangana",
+    "type": "state",
+    "path": "/locations/telangana",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Hyderabad",
+        "aliases": [],
+        "path": "/locations/telangana/hyderabad",
+        "status": "draft"
+      },
+      {
+        "name": "Warangal",
+        "aliases": [],
+        "path": "/locations/telangana/warangal",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Tripura",
+    "type": "state",
+    "path": "/locations/tripura",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Agartala",
+        "aliases": [],
+        "path": "/locations/tripura/agartala",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Uttar Pradesh",
+    "type": "state",
+    "path": "/locations/uttar-pradesh",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Noida",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/noida",
+        "status": "draft"
+      },
+      {
+        "name": "Greater Noida",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/greater-noida",
+        "status": "draft"
+      },
+      {
+        "name": "Ghaziabad",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/ghaziabad",
+        "status": "draft"
+      },
+      {
+        "name": "Saharanpur",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/saharanpur",
+        "status": "draft"
+      },
+      {
+        "name": "Meerut",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/meerut",
+        "status": "draft"
+      },
+      {
+        "name": "Muzaffarnagar",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/muzaffarnagar",
+        "status": "draft"
+      },
+      {
+        "name": "Shamli",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/shamli",
+        "status": "draft"
+      },
+      {
+        "name": "Bijnor",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/bijnor",
+        "status": "draft"
+      },
+      {
+        "name": "Hapur",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/hapur",
+        "status": "draft"
+      },
+      {
+        "name": "Moradabad",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/moradabad",
+        "status": "draft"
+      },
+      {
+        "name": "Bareilly",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/bareilly",
+        "status": "draft"
+      },
+      {
+        "name": "Lucknow",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/lucknow",
+        "status": "draft"
+      },
+      {
+        "name": "Kanpur",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/kanpur",
+        "status": "draft"
+      },
+      {
+        "name": "Agra",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/agra",
+        "status": "draft"
+      },
+      {
+        "name": "Mathura",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/mathura",
+        "status": "draft"
+      },
+      {
+        "name": "Vrindavan",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/vrindavan",
+        "status": "draft"
+      },
+      {
+        "name": "Varanasi",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/varanasi",
+        "status": "draft"
+      },
+      {
+        "name": "Prayagraj",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/prayagraj",
+        "status": "draft"
+      },
+      {
+        "name": "Gorakhpur",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/gorakhpur",
+        "status": "draft"
+      },
+      {
+        "name": "Ayodhya",
+        "aliases": [],
+        "path": "/locations/uttar-pradesh/ayodhya",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Uttarakhand",
+    "type": "state",
+    "path": "/locations/uttarakhand",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Dehradun",
+        "aliases": [],
+        "path": "/locations/uttarakhand/dehradun",
+        "status": "draft"
+      },
+      {
+        "name": "Haridwar",
+        "aliases": [],
+        "path": "/locations/uttarakhand/haridwar",
+        "status": "draft"
+      },
+      {
+        "name": "Roorkee",
+        "aliases": [],
+        "path": "/locations/uttarakhand/roorkee",
+        "status": "draft"
+      },
+      {
+        "name": "Nainital",
+        "aliases": [],
+        "path": "/locations/uttarakhand/nainital",
+        "status": "draft"
+      },
+      {
+        "name": "Mussoorie",
+        "aliases": [],
+        "path": "/locations/uttarakhand/mussoorie",
+        "status": "draft"
+      },
+      {
+        "name": "Rishikesh",
+        "aliases": [],
+        "path": "/locations/uttarakhand/rishikesh",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "West Bengal",
+    "type": "state",
+    "path": "/locations/west-bengal",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Kolkata",
+        "aliases": [],
+        "path": "/locations/west-bengal/kolkata",
+        "status": "draft"
+      },
+      {
+        "name": "Howrah",
+        "aliases": [],
+        "path": "/locations/west-bengal/howrah",
+        "status": "draft"
+      },
+      {
+        "name": "Siliguri",
+        "aliases": [],
+        "path": "/locations/west-bengal/siliguri",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Andaman and Nicobar Islands",
+    "type": "union territory",
+    "path": "/locations/andaman-and-nicobar-islands",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Sri Vijaya Puram",
+        "aliases": [],
+        "path": "/locations/andaman-and-nicobar-islands/sri-vijaya-puram",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Chandigarh",
+    "type": "union territory",
+    "path": "/locations/chandigarh",
+    "status": "draft",
+    "cities": []
+  },
+  {
+    "name": "Dadra and Nagar Haveli and Daman and Diu",
+    "type": "union territory",
+    "path": "/locations/dadra-and-nagar-haveli-and-daman-and-diu",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Daman",
+        "aliases": [],
+        "path": "/locations/dadra-and-nagar-haveli-and-daman-and-diu/daman",
+        "status": "draft"
+      },
+      {
+        "name": "Silvassa",
+        "aliases": [],
+        "path": "/locations/dadra-and-nagar-haveli-and-daman-and-diu/silvassa",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Delhi",
+    "type": "union territory",
+    "path": "/locations/delhi",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "New Delhi",
+        "aliases": [],
+        "path": "/locations/delhi/new-delhi",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Jammu and Kashmir",
+    "type": "union territory",
+    "path": "/locations/jammu-and-kashmir",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Jammu",
+        "aliases": [],
+        "path": "/locations/jammu-and-kashmir/jammu",
+        "status": "draft"
+      },
+      {
+        "name": "Srinagar",
+        "aliases": [],
+        "path": "/locations/jammu-and-kashmir/srinagar",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Ladakh",
+    "type": "union territory",
+    "path": "/locations/ladakh",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Leh",
+        "aliases": [],
+        "path": "/locations/ladakh/leh",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Lakshadweep",
+    "type": "union territory",
+    "path": "/locations/lakshadweep",
+    "status": "draft",
+    "cities": [
+      {
+        "name": "Kavaratti",
+        "aliases": [],
+        "path": "/locations/lakshadweep/kavaratti",
+        "status": "draft"
+      }
+    ]
+  },
+  {
+    "name": "Puducherry",
+    "type": "union territory",
+    "path": "/locations/puducherry",
+    "status": "draft",
+    "cities": []
+  }
+]

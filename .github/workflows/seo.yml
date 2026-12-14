@@ -1,0 +1,30 @@
+name: Local-equivalent SEO checks
+on:
+  workflow_dispatch:
+    inputs:
+      period:
+        type: choice
+        options: [daily, weekly, monthly]
+        default: weekly
+# Optional after approval only. Add schedule under on and choose period by cron.
+# daily 30 2 * * * / weekly 30 3 * * 1 / monthly 30 4 1 * *
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run audit:seo
+      - run: npm run test:browser
+      - run: npm run lighthouse
+      - run: npm run report -- "${{ inputs.period }}"
+        # No private report uploads or delivery. Attach credentials only in a protected environment.
+

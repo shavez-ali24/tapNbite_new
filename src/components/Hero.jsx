@@ -42,7 +42,7 @@ export default function Hero() {
       tl.to(q('[data-hero="badge"]'), { y: 0, opacity: 1, duration: 0.7, ease: EASE_EXPO }, 0.1)
         // The headline words are animated by AnimatedText on its own delay; the copy
         // below slots in just behind them.
-        .to(q('[data-hero="sub"]'), { y: 0, opacity: 1, duration: 0.9 }, 0.58)
+        .to(q('[data-hero="sub"]'), { y: 0, opacity: 1, duration: 0.9 }, 0.32)
         .to(q('[data-hero="panel"]'), { y: 0, opacity: 1, scale: 1, duration: 1.3, ease: EASE_EXPO }, 0.7)
         .to(q('[data-hero="cta"]'), { y: 0, opacity: 1, duration: 0.8, stagger: 0.09 }, 1.05)
         .to(q('[data-hero="pill"]'), { y: 0, opacity: 1, duration: 0.6, stagger: 0.07 }, 1.2);
@@ -92,17 +92,17 @@ export default function Hero() {
             className="inline-flex items-center gap-2.5 rounded-full border border-brand-200/80 bg-white/80 px-4 py-2 text-sm font-semibold text-brand-700 shadow-sm backdrop-blur"
           >
             <PingDot />
-            One-Time Setup · Software Free
+            One-Time Setup · Software Free During Launch
           </div>
 
           <AnimatedText
             as="h1"
             className="mt-6 text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.08] tracking-tight text-slate-900"
-            text="One System Runs Your Whole"
+            text="QR Ordering for Your"
             highlight="Restaurant Floor"
             highlightClassName="text-gradient animate-gradient-x"
             immediate
-            delay={0.22}
+            delay={0.1}
           />
 
           <p data-hero="sub" className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600 sm:text-xl">

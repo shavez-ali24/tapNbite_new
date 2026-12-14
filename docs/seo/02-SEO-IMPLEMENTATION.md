@@ -1,0 +1,11 @@
+# From content to HTML
+
+The route catalogue in src/data/catalog.js combines existing page metadata, products, comparisons, editorial records and utilities. Add an owner question, evidence, steps, screenshot and useful next action before creating a product URL. Reuse the current intent if an equivalent page exists. See 03 for individual search terms and 04 for the canonical owners. Priority and conversion potential are editorial judgements. Volume and competition are unknown. Research context for groups M and N is in 05 and 06.
+
+The client uses React Router, including lazy route boundaries. scripts/build.mjs builds matching server and client modules. The renderer waits for completed boundaries and injects HTML with shared head data. On navigation Seo updates marked tags. Query strings never change the canonical. The crawl check starts at home and follows static internal links. It checks fragments, image variants and duplicate metadata. See [Google canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).
+
+The sitemap uses one URL set with image entries. Add a sitemap index before reaching either 50,000 URLs or 50 MB uncompressed. XML and feed generation run at build time. Keep review drafts out of production. The loader removes draft articles before bundling. Publishing requires an approved record with published status and an ISO publication date. Update the individual record rather than changing defaults for every article. Use the author responsible for review. The four current articles remain unpublished.
+
+Schema includes Organization, WebSite, WebPage, ImageObject and applicable BreadcrumbList, SoftwareApplication, FAQPage and BlogPosting. No unsupported ratings, offers, offices, videos or product prices. No duplicate service schema for the same application. The Hindi checklist has its own language attribute. No equivalent translations exist for hreflang. Static content and references are available to readers and crawlers. No promises of AI citations or rich results.
+
+The URL register is generated from the build. Equivalent pages use permanent aliases. Other proposed routes are held where the workflow overlaps, a product claim is uncertain or there is no distinct first-hand evidence. Preserve brand terms TapnBite and Tap N Bite. Treat Tap and Bite as a search variant only.

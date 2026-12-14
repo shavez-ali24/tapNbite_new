@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChatBubble, Close, Refresh, Send } from './icons.jsx';
-import { sendChat } from '../lib/chat.js';
+import { track } from '../lib/analytics.js';
 
 const GREETING =
   "Hi, I'm Ryan from Tap N Bite. We're onboarding restaurants right now and going " +
@@ -40,8 +40,9 @@ export default function ChatWidget() {
   }, []);
 
   useEffect(() => {
+    if(open) track("chatbot_open");
     if (open && window.matchMedia('(min-width: 640px)').matches) inputRef.current?.focus();
-    if (!open) toggleRef.current?.focus();
+    if (!open && historyRef.current.length) toggleRef.current?.focus({preventScroll:true});
   }, [open]);
 
   const autoGrow = (el) => {
@@ -62,7 +63,9 @@ export default function ChatWidget() {
     setBusy(true);
 
     try {
-      const { reply } = await sendChat(historyRef.current);
+      const {sendChat}=await import("../lib/chat.js");
+      const { reply,leadSaved } = await sendChat(historyRef.current);
+      if(leadSaved){track('chatbot_lead');track('generate_lead')}
       setMessages((prev) => [...prev, { role: 'assistant', content: reply }]);
       historyRef.current = [...historyRef.current, { role: 'assistant', content: reply }];
     } catch (err) {
@@ -89,7 +92,7 @@ export default function ChatWidget() {
   }
 
   return (
-    <div id="tnb-chat" className="fixed bottom-24 right-5 z-50 sm:bottom-28 sm:right-6">
+    <div data-clarity-mask="true" id="tnb-chat" className="fixed bottom-24 right-5 z-50 sm:bottom-28 sm:right-6">
       <div
         className={`absolute bottom-16 right-0 flex w-[min(23rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-glow-lg transition-all duration-300 sm:bottom-[4.25rem] ${
           open ? '' : 'pointer-events-none invisible translate-y-3 scale-95 opacity-0'
@@ -227,7 +230,7 @@ export default function ChatWidget() {
           AI assistant — may be imprecise. Details you share here are sent to our team so they can contact you. Prefer
           to talk now?{' '}
           <a
-            href="https://wa.me/91-9286617017"
+            href="https://wa.me/919286617017"
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-slate-500 underline decoration-slate-300 hover:text-brand-600"

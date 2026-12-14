@@ -1,5 +1,5 @@
+import useScrollReveal from '../hooks/useScrollReveal.js';
 import { useEffect, useRef } from 'react';
-import Seo from '../components/Seo.jsx';
 import AnimatedText from '../components/AnimatedText.jsx';
 import { Check } from '../components/icons.jsx';
 import { CtaBanner, IconTile, ScreenshotFrame } from '../components/ui.jsx';
@@ -31,6 +31,7 @@ const PRINCIPLES = [
 ];
 
 export default function About() {
+  useScrollReveal();
   const railRef = useRef(null);
 
   // Vertical rail that fills as the principles scroll past, so the list reads as a
@@ -60,11 +61,6 @@ export default function About() {
 
   return (
     <main id="main">
-      <Seo
-        title="About – Tap N Bite"
-        description="Learn the story behind Tap N Bite, a QR code restaurant ordering system built for busy restaurant teams."
-        keywords="Tap N Bite about, restaurant ordering platform, QR menu company, hospitality software, digital restaurant solutions, contactless dining, restaurant technology, food service innovation, Tap N Bite team"
-      />
 
       {/* Page hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-cream to-red-50/70 pt-20 pb-16">

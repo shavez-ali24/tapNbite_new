@@ -1,10 +1,13 @@
+import useScrollReveal from '../hooks/useScrollReveal.js';
+import {useTestMode} from '../lib/analytics.js';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import Seo from '../components/Seo.jsx';
 import { ArrowRight } from '../components/icons.jsx';
 import { gsap, prefersReducedMotion } from '../lib/animate.js';
 
 export default function ThankYou() {
+ const testMode=useTestMode()
+  useScrollReveal();
   const sealRef = useRef(null);
 
   // The tick draws itself inside an expanding ring — a confirmation worth watching for
@@ -48,11 +51,6 @@ export default function ThankYou() {
       id="main"
       className="relative isolate mx-auto flex min-h-[calc(100vh-5rem)] w-full max-w-3xl items-center overflow-hidden px-4 py-12 sm:px-6"
     >
-      <Seo
-        title="Thank You | Tap N Bite"
-        description="Your request has been submitted successfully. The Tap N Bite team will contact you soon."
-        bodyClass="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50 text-slate-900 antialiased"
-      />
       <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-brand-300/25 blur-3xl animate-blob" />
       <div
         className="pointer-events-none absolute -right-16 bottom-10 h-72 w-72 rounded-full bg-ember-400/20 blur-3xl animate-blob"
@@ -71,8 +69,7 @@ export default function ThankYou() {
         </span>
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Thank you for reaching out.</h1>
         <p className="mt-4 text-lg leading-relaxed text-slate-700">
-          We received your request and sent it to our team at{' '}
-          <span className="font-semibold text-slate-900">contact@tapnbite.com</span>. We will get back to you shortly.
+          {testMode?'Local test complete. No information was sent.':'We received your request. Our team will get back to you shortly.'}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
@@ -93,7 +90,7 @@ export default function ThankYou() {
         <p className="mt-6 text-sm text-slate-500">
           Need something urgently? Message us on{' '}
           <a
-            href="https://wa.me/91-9286617017"
+            href="https://wa.me/919286617017"
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-[#128C7E] underline decoration-[#25D366]/40 underline-offset-2 transition-colors hover:text-[#25D366]"

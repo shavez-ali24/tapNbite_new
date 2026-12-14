@@ -1,3 +1,4 @@
+import Picture from '../components/Picture.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowRight } from './icons.jsx';
@@ -112,7 +113,7 @@ export default function Header({ contactHref = '/#contact' }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             <Link to="/" className="flex items-center" aria-label="Tap N Bite home">
-              <img src="/images/logo.png" alt="Tap N Bite" className="site-logo h-12 sm:h-14" />
+              <Picture src="/images/logo.png" style={{width:"auto"}} alt="Tap N Bite" className="site-logo h-12 sm:h-14" />
             </Link>
             <nav className="hidden md:flex items-center gap-9" aria-label="Main">
               {LINKS.map((link) => (
@@ -124,7 +125,7 @@ export default function Header({ contactHref = '/#contact' }) {
                 to={contactHref}
                 className="btn-sheen group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-ember-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-500/45"
               >
-                Get Started
+                Request Demo
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </nav>
@@ -163,7 +164,7 @@ export default function Header({ contactHref = '/#contact' }) {
         id="mobile-nav"
         data-open={open ? 'true' : 'false'}
         className={`fixed inset-0 z-50 overflow-hidden md:hidden ${open ? '' : 'pointer-events-none'}`}
-        aria-hidden={!open}
+        aria-hidden={!open} inert={open?undefined:''}
       >
         <div
           onClick={() => setOpen(false)}
@@ -190,7 +191,7 @@ export default function Header({ contactHref = '/#contact' }) {
           </button>
           <div className="relative flex h-full flex-col px-6 pb-8 pt-6 sm:px-8">
             <Link to="/" className="inline-flex items-center pr-16" onClick={() => setOpen(false)}>
-              <img src="/images/logo.png" alt="Tap N Bite" className="h-11" />
+              <Picture src="/images/logo.png" style={{width:"auto"}} alt="Tap N Bite" className="h-11" />
             </Link>
             <nav className="mt-10 flex flex-col gap-2" aria-label="Mobile">
               {LINKS.map((link) => (

@@ -1,0 +1,16 @@
+Capability,Repository evidence,Decision,Limit
+Browser QR and pickup codes,Features block 02 and chatKnowledge,Document,One code per table or pickup
+Live table view,Features 01 and Live-table.png,Document,Available occupied billed move and bill print only
+Menu management,Features 05,Document,Categories pricing availability specials
+Order queue,Features 04,Document,Pending completed cancelled
+Order types,Features 03,Document,Delivery intake only
+KDS,Features 08,Document,Kitchen tickets and notes
+Staff permissions,Features 07,Document,Order handling without revenue
+Sales,Features 06,Document,Period filters and item trends
+Setup charge,Pricing and chatKnowledge,Keep,No quoted figure or future promises
+Inventory,Features and Pricing,Hold,Coming soon
+Full POS GST payments hardware integrations PMS courier dispatch,No sufficient evidence,Hold,Requires product validation
+Partners reseller locations and stories,No terms or service evidence,Hold,Obtain approvals
+Phone,Footer vs chatKnowledge,Conflict,Retain public links and withhold from model until confirmed
+Customer names,Home BRANDS,Existing only,Verify permissions before release
+Onboarding time,StatsBand,Existing only,Verify typical time before release

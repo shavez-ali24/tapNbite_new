@@ -1,0 +1,101 @@
+ID,Review day within 90 days,Topic,Category,Research starting point,Related URL,Stage,Editorial task
+1,1,Test a QR menu before printing table cards,QR rollout,https://www.petpooja.com/poss/scan-and-order,/qr-code-ordering,draft,Review reference and validate an original example
+2,1,Name half and full portions clearly,Menu,https://scanorbit.app/qr-code-menu-india,/qr-menu,opportunity,Review reference and validate an original example
+3,2,Run a rush-hour rehearsal,Kitchen,https://www.restroworks.com/llm-info/,/kitchen-display-system,draft,Review reference and validate an original example
+4,3,Measure turns without double-counting tables,Floor,https://tapnbite.com/features,/table-management,opportunity,Check workflow with operator and obtain example
+5,4,Reconcile daily sales before closing,Reporting,https://www.restroworks.com/llm-info/,/restaurant-analytics,draft,Review reference and validate an original example
+6,5,Calculate recipe cost after cooking loss,Costs,https://pos.toasttab.com/blog/on-the-line/restaurant-menu-pricing-strategy,/tools,opportunity,Review reference and validate an original example
+7,6,Score a software demo with the same test order,Buying,https://www.gofrugal.com/restaurant/,/compare,draft,Review reference and validate an original example
+8,7,Train a new server with five sample orders,Staff,https://tapnbite.com/features,/restaurant-staff-management,opportunity,Check workflow with operator and obtain example
+9,8,Label two similar takeaway bags,Pickup,https://www.urbanpiper.com/,/takeaway-ordering-system,opportunity,Review reference and validate an original example
+10,9,Digitise a cafe one counter at a time,Cafe growth,https://dotpe.in/,/cafe-management-software,opportunity,Review reference and validate an original example
+11,9,Compare a PDF menu with a live order flow,QR rollout,https://www.petpooja.com/poss/scan-and-order,/qr-code-ordering,opportunity,Review reference and validate an original example
+12,10,Photograph a dish for small screens,Menu,https://scanorbit.app/qr-code-menu-india,/qr-menu,opportunity,Review reference and validate an original example
+13,11,Compare a KDS with a printed ticket,Kitchen,https://www.restroworks.com/llm-info/,/kitchen-display-system,opportunity,Review reference and validate an original example
+14,12,Move a party indoors during rain,Floor,https://tapnbite.com/features,/table-management,opportunity,Check workflow with operator and obtain example
+15,13,Compare a holiday with a regular weekday,Reporting,https://www.restroworks.com/llm-info/,/restaurant-analytics,opportunity,Review reference and validate an original example
+16,14,Price a combo without double-counting sides,Costs,https://pos.toasttab.com/blog/on-the-line/restaurant-menu-pricing-strategy,/tools,opportunity,Review reference and validate an original example
+17,15,Compare first-year and renewal costs,Buying,https://www.gofrugal.com/restaurant/,/compare,opportunity,Review reference and validate an original example
+18,16,Separate cashier and kitchen responsibilities,Staff,https://tapnbite.com/features,/restaurant-staff-management,opportunity,Check workflow with operator and obtain example
+19,17,Design a pickup queue in a narrow cafe,Pickup,https://www.urbanpiper.com/,/takeaway-ordering-system,opportunity,Review reference and validate an original example
+20,18,Test a breakfast offer with a control week,Cafe growth,https://dotpe.in/,/cafe-management-software,opportunity,Review reference and validate an original example
+21,18,Choose a sign position under dim lights,QR rollout,https://www.petpooja.com/poss/scan-and-order,/qr-code-ordering,opportunity,Review reference and validate an original example
+22,19,Decide category order using guest tasks,Menu,https://scanorbit.app/qr-code-menu-india,/qr-menu,opportunity,Review reference and validate an original example
+23,20,Set up a pass for two cooks,Kitchen,https://www.restroworks.com/llm-info/,/kitchen-display-system,opportunity,Review reference and validate an original example
+24,21,Choose section names for a large dining room,Floor,https://tapnbite.com/features,/table-management,opportunity,Check workflow with operator and obtain example
+25,22,Check average bill across service periods,Reporting,https://www.restroworks.com/llm-info/,/restaurant-analytics,opportunity,Review reference and validate an original example
+26,23,Compare two supplier pack sizes,Costs,https://pos.toasttab.com/blog/on-the-line/restaurant-menu-pricing-strategy,/tools,opportunity,Review reference and validate an original example
+27,24,Test a vendor claim about receipt printing,Buying,https://www.gofrugal.com/restaurant/,/compare,opportunity,Review reference and validate an original example
+28,25,Review access on a shared tablet,Staff,https://tapnbite.com/features,/restaurant-staff-management,opportunity,Check workflow with operator and obtain example
+29,26,Estimate a realistic pickup window,Pickup,https://www.urbanpiper.com/,/takeaway-ordering-system,opportunity,Review reference and validate an original example
+30,27,Measure pastry attachment per coffee order,Cafe growth,https://dotpe.in/,/cafe-management-software,opportunity,Review reference and validate an original example
+31,27,Audit table codes after rearranging a terrace,QR rollout,https://www.petpooja.com/poss/scan-and-order,/qr-code-ordering,opportunity,Review reference and validate an original example
+32,28,Handle a lunchtime sellout,Menu,https://scanorbit.app/qr-code-menu-india,/qr-menu,opportunity,Review reference and validate an original example
+33,29,Read back special requests,Kitchen,https://www.restroworks.com/llm-info/,/kitchen-display-system,opportunity,Review reference and validate an original example
+34,30,Track wait time from arrival to seating,Floor,https://tapnbite.com/features,/table-management,opportunity,Check workflow with operator and obtain example
+35,31,Calculate a cancellation rate by shift,Reporting,https://www.restroworks.com/llm-info/,/restaurant-analytics,opportunity,Review reference and validate an original example
+36,32,Choose a target food cost for a snack,Costs,https://pos.toasttab.com/blog/on-the-line/restaurant-menu-pricing-strategy,/tools,opportunity,Review reference and validate an original example
+37,33,Ask for a data export before signing,Buying,https://www.gofrugal.com/restaurant/,/compare,opportunity,Review reference and validate an original example
+38,34,Prepare for a manager absence,Staff,https://tapnbite.com/features,/restaurant-staff-management,opportunity,Check workflow with operator and obtain example
+39,35,Decide when to pause delivery intake,Pickup,https://www.urbanpiper.com/,/takeaway-ordering-system,opportunity,Review reference and validate an original example
+40,36,Plan a college rush without extra seating,Cafe growth,https://dotpe.in/,/cafe-management-software,opportunity,Review reference and validate an original example
+41,36,Handle a guest without mobile data,QR rollout,https://www.petpooja.com/poss/scan-and-order,/qr-code-ordering,opportunity,Review reference and validate an original example
+42,37,Write a useful dish description in two languages,Menu,https://scanorbit.app/qr-code-menu-india,/qr-menu,opportunity,Review reference and validate an original example
+43,38,Audit tickets that wait after plating,Kitchen,https://www.restroworks.com/llm-info/,/kitchen-display-system,opportunity,Review reference and validate an original example
+44,39,Prepare tables for a group booking manually,Floor,https://tapnbite.com/features,/table-management,opportunity,Check workflow with operator and obtain example
+45,40,Use top dishes to plan prep,Reporting,https://www.restroworks.com/llm-info/,/restaurant-analytics,opportunity,Review reference and validate an original example
+46,41,Calculate break-even covers,Costs,https://pos.toasttab.com/blog/on-the-line/restaurant-menu-pricing-strategy,/tools,opportunity,Review reference and validate an original example
+47,42,Evaluate a POS alongside QR ordering,Buying,https://www.gofrugal.com/restaurant/,/compare,opportunity,Review reference and validate an original example
+48,43,Explain a menu change to the whole shift,Staff,https://tapnbite.com/features,/restaurant-staff-management,opportunity,Check workflow with operator and obtain example
+49,44,Compare dine-in and takeaway packaging costs,Pickup,https://www.urbanpiper.com/,/takeaway-ordering-system,opportunity,Review reference and validate an original example
+50,45,Estimate demand for a new lunch special,Cafe growth,https://dotpe.in/,/cafe-management-software,opportunity,Review reference and validate an original example
+51,45,Label multiple pickup areas clearly,QR rollout,https://www.petpooja.com/poss/scan-and-order,/qr-code-ordering,opportunity,Review reference and validate an original example
+52,46,Test menu legibility on older phones,Menu,https://scanorbit.app/qr-code-menu-india,/qr-menu,opportunity,Review reference and validate an original example
+53,47,Hand over pending tickets at a shift change,Kitchen,https://www.restroworks.com/llm-info/,/kitchen-display-system,opportunity,Review reference and validate an original example
+54,48,Reconcile billed tables before reseating,Floor,https://tapnbite.com/features,/table-management,opportunity,Check workflow with operator and obtain example
+55,49,Separate refunds from discounts,Reporting,https://www.restroworks.com/llm-info/,/restaurant-analytics,opportunity,Review reference and validate an original example
+56,50,Separate staff cost from owner drawings,Costs,https://pos.toasttab.com/blog/on-the-line/restaurant-menu-pricing-strategy,/tools,opportunity,Review reference and validate an original example
+57,51,Check a new vendor against existing devices,Buying,https://www.gofrugal.com/restaurant/,/compare,opportunity,Review reference and validate an original example
+58,52,Measure training time for a new starter,Staff,https://tapnbite.com/features,/restaurant-staff-management,opportunity,Check workflow with operator and obtain example
+59,53,Reconcile a delayed courier handoff,Pickup,https://www.urbanpiper.com/,/takeaway-ordering-system,opportunity,Review reference and validate an original example
+60,54,Ask for feedback after a slow service,Cafe growth,https://dotpe.in/,/cafe-management-software,opportunity,Review reference and validate an original example
+61,54,Run a QR pilot with one section,QR rollout,https://www.petpooja.com/poss/scan-and-order,/qr-code-ordering,opportunity,Review reference and validate an original example
+62,55,Build a daily specials handoff,Menu,https://scanorbit.app/qr-code-menu-india,/qr-menu,opportunity,Review reference and validate an original example
+63,56,Decide who marks a dish ready,Kitchen,https://www.restroworks.com/llm-info/,/kitchen-display-system,opportunity,Review reference and validate an original example
+64,57,Decide when to check in on a long sitting,Floor,https://tapnbite.com/features,/table-management,opportunity,Check workflow with operator and obtain example
+65,58,Estimate lost sales during a sellout,Reporting,https://www.restroworks.com/llm-info/,/restaurant-analytics,opportunity,Review reference and validate an original example
+66,59,Read gross margin and markup correctly,Costs,https://pos.toasttab.com/blog/on-the-line/restaurant-menu-pricing-strategy,/tools,opportunity,Review reference and validate an original example
+67,60,Review software terms for seasonal closure,Buying,https://www.gofrugal.com/restaurant/,/compare,opportunity,Review reference and validate an original example
+68,61,Reduce repeated walks to the kitchen,Staff,https://tapnbite.com/features,/restaurant-staff-management,opportunity,Check workflow with operator and obtain example
+69,62,Handle an uncollected takeaway order,Pickup,https://www.urbanpiper.com/,/takeaway-ordering-system,opportunity,Review reference and validate an original example
+70,63,Choose between a longer menu and faster prep,Cafe growth,https://dotpe.in/,/cafe-management-software,opportunity,Review reference and validate an original example
+71,63,Separate a guest menu link from a payment link,QR rollout,https://www.petpooja.com/poss/scan-and-order,/qr-code-ordering,opportunity,Review reference and validate an original example
+72,64,Review duplicate dish names,Menu,https://scanorbit.app/qr-code-menu-india,/qr-menu,opportunity,Review reference and validate an original example
+73,65,Measure ticket time by service window,Kitchen,https://www.restroworks.com/llm-info/,/kitchen-display-system,opportunity,Review reference and validate an original example
+74,66,Manage a second order after the first course,Floor,https://tapnbite.com/features,/table-management,opportunity,Check workflow with operator and obtain example
+75,67,Choose a reporting cutoff after midnight,Reporting,https://www.restroworks.com/llm-info/,/restaurant-analytics,opportunity,Review reference and validate an original example
+76,68,Estimate waste cost per shift,Costs,https://pos.toasttab.com/blog/on-the-line/restaurant-menu-pricing-strategy,/tools,opportunity,Review reference and validate an original example
+77,69,Evaluate a chain dashboard with two outlets,Buying,https://www.gofrugal.com/restaurant/,/compare,opportunity,Review reference and validate an original example
+78,70,Introduce QR ordering to regular guests,Staff,https://tapnbite.com/features,/restaurant-staff-management,opportunity,Check workflow with operator and obtain example
+79,71,Plan a cloud kitchen dispatch desk,Pickup,https://www.urbanpiper.com/,/takeaway-ordering-system,opportunity,Review reference and validate an original example
+80,72,Measure how often guests reorder drinks,Cafe growth,https://dotpe.in/,/cafe-management-software,opportunity,Review reference and validate an original example
+81,72,Decide when printed menus should stay,QR rollout,https://www.petpooja.com/poss/scan-and-order,/qr-code-ordering,opportunity,Review reference and validate an original example
+82,73,Mark seasonal items for reopening,Menu,https://scanorbit.app/qr-code-menu-india,/qr-menu,opportunity,Review reference and validate an original example
+83,74,Handle a cancellation after prep starts,Kitchen,https://www.restroworks.com/llm-info/,/kitchen-display-system,opportunity,Review reference and validate an original example
+84,75,Plan a small restaurant floor walk,Floor,https://tapnbite.com/features,/table-management,opportunity,Check workflow with operator and obtain example
+85,76,Check sales against pickup handovers,Reporting,https://www.restroworks.com/llm-info/,/restaurant-analytics,opportunity,Review reference and validate an original example
+86,77,Count opening and closing stock consistently,Costs,https://pos.toasttab.com/blog/on-the-line/restaurant-menu-pricing-strategy,/tools,opportunity,Review reference and validate an original example
+87,78,Prepare an integration acceptance test,Buying,https://www.gofrugal.com/restaurant/,/compare,opportunity,Review reference and validate an original example
+88,79,Role-play an incorrect order correction,Staff,https://tapnbite.com/features,/restaurant-staff-management,opportunity,Check workflow with operator and obtain example
+89,80,Map a counter order to the correct ticket,Pickup,https://www.urbanpiper.com/,/takeaway-ordering-system,opportunity,Review reference and validate an original example
+90,81,Compare weekday and weekend staffing,Cafe growth,https://dotpe.in/,/cafe-management-software,opportunity,Review reference and validate an original example
+91,81,Recover from a damaged table sign,QR rollout,https://www.petpooja.com/poss/scan-and-order,/qr-code-ordering,opportunity,Review reference and validate an original example
+92,82,Restaurant mein QR menu kaise lagaye,Menu,https://scanorbit.app/qr-code-menu-india,/qr-menu,opportunity,Review reference and validate an original example
+93,83,Rehearse kitchen downtime with a paper log,Kitchen,https://www.restroworks.com/llm-info/,/kitchen-display-system,opportunity,Review reference and validate an original example
+94,84,Build a host handover checklist,Floor,https://tapnbite.com/features,/table-management,opportunity,Check workflow with operator and obtain example
+95,85,Restaurant ka hisab kaise rakhe,Reporting,https://www.restroworks.com/llm-info/,/restaurant-analytics,opportunity,Review reference and validate an original example
+96,86,Calculate restaurant operating profit,Costs,https://pos.toasttab.com/blog/on-the-line/restaurant-menu-pricing-strategy,/tools,opportunity,Review reference and validate an original example
+97,87,Restaurant software kitne ka aata hai,Buying,https://www.gofrugal.com/restaurant/,/compare,opportunity,Review reference and validate an original example
+98,88,Restaurant mein staff kaise manage kare,Staff,https://tapnbite.com/features,/restaurant-staff-management,opportunity,Check workflow with operator and obtain example
+99,89,Prepare a takeaway closing checklist,Pickup,https://www.urbanpiper.com/,/takeaway-ordering-system,opportunity,Review reference and validate an original example
+100,90,Restaurant ki sales kaise badhaye,Cafe growth,https://dotpe.in/,/cafe-management-software,opportunity,Review reference and validate an original example

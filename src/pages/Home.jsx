@@ -1,6 +1,7 @@
+import useScrollReveal from '../hooks/useScrollReveal.js';
+import Picture from '../components/Picture.jsx';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import Seo from '../components/Seo.jsx';
 import ContactForm from '../components/ContactForm.jsx';
 import Hero from '../components/Hero.jsx';
 import AnimatedText from '../components/AnimatedText.jsx';
@@ -126,7 +127,7 @@ function MarqueeTrack({ ariaHidden = false }) {
       {TRACK_BRANDS.map((brand, i) => (
         <span key={`${brand}-${i}`} className="contents">
           <span
-            className={`text-lg font-semibold text-slate-400 ${ariaHidden ? '' : 'transition-colors hover:text-brand-600'}`}
+            className={`text-lg font-semibold text-slate-600 ${ariaHidden ? '' : 'transition-colors hover:text-brand-600'}`}
           >
             {brand}
           </span>
@@ -138,6 +139,7 @@ function MarqueeTrack({ ariaHidden = false }) {
 }
 
 export default function Home() {
+  useScrollReveal();
   const stepsRef = useRef(null);
 
   // Draw the connecting rail across the onboarding steps as they scroll into view, and
@@ -179,11 +181,6 @@ export default function Home() {
 
   return (
     <main id="main">
-      <Seo
-        title="Tap N Bite – QR Code Restaurant Ordering & Booking SaaS"
-        description="Tap N Bite is a QR code restaurant ordering and table-side ordering system. One-time setup charge, then the software is free during our launch phase. Guests scan and order while you manage everything from one admin panel."
-        keywords="Tap N Bite, QR code restaurant ordering, QR menu restaurant, digital menu, contactless ordering, tableside ordering, mobile restaurant ordering, restaurant order management, online food ordering, restaurant POS software, restaurant SaaS, QR table ordering, takeaway ordering, delivery restaurant orders, no monthly fee restaurant software, hospitality technology"
-      />
 
       <Hero />
 
@@ -326,7 +323,7 @@ export default function Home() {
             <div data-reveal="right" className="relative">
               <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-r from-brand-400 to-ember-500 opacity-20 blur-2xl" />
               <div className="relative overflow-hidden rounded-2xl border-8 border-white shadow-2xl">
-                <img src="/images/inventory-ui.png" alt="Inventory Dashboard" className="w-full h-auto" />
+                <Picture src="/images/inventory-ui.png" alt="Preview of the planned inventory dashboard" className="w-full h-auto" />
               </div>
             </div>
           </div>
@@ -349,7 +346,8 @@ export default function Home() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="relative overflow-hidden bg-white py-24">
+      <nav aria-label="Restaurant guides" className="flex flex-wrap justify-center gap-6 px-6 py-8 font-semibold text-brand-800"><Link to="/restaurant-management-software">Restaurant software</Link><Link to="/qr-code-ordering">QR ordering</Link><Link to="/resources">Owner resources</Link></nav>
+      <section id="contact"  className="relative overflow-hidden bg-white py-24">
         <div className="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-brand-200/25 blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12">
@@ -376,7 +374,7 @@ export default function Home() {
                 <ContactRow icon={<Phone />} label="Call or WhatsApp">
                   <p className="font-medium text-slate-800">
                     <a
-                      href="https://wa.me/91-9286617017"
+                      href="https://wa.me/919286617017"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="transition-colors hover:text-brand-600"

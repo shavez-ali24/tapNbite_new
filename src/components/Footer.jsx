@@ -1,7 +1,12 @@
+import Picture from '../components/Picture.jsx';
 import { Link } from 'react-router-dom';
 import { Clock, Instagram, Mail, Phone, WhatsApp } from './icons.jsx';
 
 const QUICK_LINKS = [
+  { to: '/resources', label: 'Resources' },
+  { to: '/tools', label: 'Calculators' },
+  { to: '/compare', label: 'Compare software' },
+  { to: '/request-demo', label: 'Contact' },
   { to: '/features', label: 'Features' },
   { to: '/pricing', label: 'Pricing' },
   { to: '/about', label: 'About' },
@@ -17,7 +22,7 @@ export default function Footer() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <img src="/images/logo.png" alt="Tap N Bite" className="h-12 mb-5 brightness-0 invert" />
+            <Picture src="/images/logo.png" style={{width:"auto"}} alt="Tap N Bite" className="h-12 mb-5 brightness-0 invert" />
             <p className="max-w-sm text-sm leading-relaxed text-slate-400">
               Turn every table into a smart ordering point. QR menus, live orders, and a floor you can read at a
               glance — one-time setup, then free to run while we grow.
@@ -35,7 +40,7 @@ export default function Footer() {
                   <Instagram />
                 </a>
                 <a
-                  href="https://wa.me/91-9286617017"
+                  href="https://wa.me/919286617017"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-slate-300 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#25D366] hover:text-white hover:ring-transparent"
@@ -79,7 +84,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="tel:+91-9286617017" className="inline-flex items-center gap-3 transition-colors hover:text-white">
+                <a href="tel:+919286617017" className="inline-flex items-center gap-3 transition-colors hover:text-white">
                   <span className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-white/5 text-brand-400 ring-1 ring-white/10">
                     <Phone className="h-4 w-4" />
                   </span>
@@ -88,7 +93,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://wa.me/91-9286617017"
+                  href="https://wa.me/919286617017"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 transition-colors hover:text-white"

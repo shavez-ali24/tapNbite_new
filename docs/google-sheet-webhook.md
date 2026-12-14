@@ -1,15 +1,13 @@
 # Google Sheet lead capture
 
-Two sources write to the same Sheet, both via `pushLeadToSheet()` in
-[src/lib/leads.js](../src/lib/leads.js). The URL comes from `VITE_SHEET_WEBHOOK_URL`
-in `.env` (with the current deployment as a fallback in the code).
+The public form uses VITE_SHEET_WEBHOOK_URL. The chat function uses server-only SHEET_WEBHOOK_URL. Both pass through [the shared encoder](../src/lib/sheet.js). Preview and localhost skip writes. Set the two URLs separately on the approved host. There is no committed fallback.
 
 | Source | `source` value | Where |
 | --- | --- | --- |
 | Home-page contact form | `contact-form` | [src/components/ContactForm.jsx](../src/components/ContactForm.jsx) |
-| Chat assistant collecting details in conversation | `chatbot` | [src/lib/chat.js](../src/lib/chat.js), via the `save_lead` tool |
+| Chat assistant collecting details in conversation | `chatbot` | [server/chat.js](../server/chat.js), via the `save_lead` tool |
 
-The write now happens **from the visitor's browser** — there is no PHP backend. Two
+The contact form writes **from the visitor's browser** — there is no PHP backend. Two
 consequences:
 
 - The webhook URL is public (it is in the JS bundle). Anyone can post rows to your

@@ -1,18 +1,2 @@
-# Netlify `_redirects` for the React SPA.
-# Note: the /chat.php and /submit-form.php endpoints need a PHP host — on Netlify
-# they 404, so the chat widget and lead form only work behind Apache/Hostinger.
-
-# Legacy URLs from the PHP build of the site.
-/index.php        /           301
-/index.html       /           301
-/features.php     /features   301
-/features.html    /features   301
-/pricing.php      /pricing    301
-/pricing.html     /pricing    301
-/about.php        /about      301
-/about.html       /about      301
-/thank-you.php    /thank-you  301
-/thank-you.html   /thank-you  301
-
-# Client-side routing fallback.
-/*                /index.html 200
+# Generated routes and legacy redirects are added during the build.
+/* /404.html 404

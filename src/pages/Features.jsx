@@ -1,4 +1,5 @@
-import Seo from '../components/Seo.jsx';
+import useScrollReveal from '../hooks/useScrollReveal.js';
+import Picture from '../components/Picture.jsx';
 import AnimatedText from '../components/AnimatedText.jsx';
 import TableFloorDemo from '../components/TableFloorDemo.jsx';
 import { Badge, CheckItem, CtaBanner, ScreenshotFrame } from '../components/ui.jsx';
@@ -192,13 +193,9 @@ function FeatureBlock({ block }) {
 }
 
 export default function Features() {
+  useScrollReveal();
   return (
     <main id="main">
-      <Seo
-        title="Features – Tap N Bite QR Restaurant Ordering"
-        description="Explore Tap N Bite features: QR code table ordering, live order management, live table view, menu control, sales analytics, staff permissions, and more."
-        keywords="Tap N Bite features, QR code table ordering, restaurant order management, live kitchen display, live table view, restaurant table management, table status available occupied billed, digital menu management, restaurant sales analytics, staff roles restaurant, inventory restaurant software, flexible order types, eat in takeaway delivery, restaurant dashboard, QR ordering system, table QR codes"
-      />
 
       {/* Page hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-cream to-red-50/70 pt-20 pb-16">
@@ -274,7 +271,7 @@ export default function Features() {
           </div>
           <div className="mx-auto max-w-4xl" data-reveal="scale">
             <div className="overflow-hidden rounded-[1.5rem] border-8 border-white shadow-2xl">
-              <img src="/images/inventory-ui.png" alt="Inventory Module" className="w-full h-auto" />
+              <Picture src="/images/inventory-ui.png" alt="Preview of the planned inventory module" className="w-full h-auto" />
             </div>
           </div>
         </div>

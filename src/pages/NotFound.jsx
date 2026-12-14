@@ -1,11 +1,9 @@
 import { Link } from 'react-router-dom';
-import Seo from '../components/Seo.jsx';
 import { ArrowRight } from '../components/icons.jsx';
 
 export default function NotFound() {
   return (
     <main id="main" className="relative isolate flex min-h-[60vh] items-center justify-center px-4 py-24">
-      <Seo title="Page not found | Tap N Bite" description="The page you were looking for does not exist." />
       <div className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-brand-300/20 blur-3xl animate-blob" />
       <div className="relative text-center">
         <p className="font-display text-6xl font-extrabold text-gradient">404</p>

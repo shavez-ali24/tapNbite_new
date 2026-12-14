@@ -1,3 +1,4 @@
+import Picture from '../components/Picture.jsx';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Plus } from './icons.jsx';
@@ -146,7 +147,7 @@ export function ScreenshotFrame({ src, alt, reveal, className = '', hover = true
         ref={frameRef}
         className={`tilt-card group relative overflow-hidden rounded-[1.5rem] border-8 border-white shadow-2xl ${className}`}
       >
-        <img ref={imageRef} src={src} alt={alt} className="w-full h-auto scale-[1.08] will-change-transform" />
+        <Picture ref={imageRef} src={src} alt={alt} className="w-full h-auto scale-[1.08] will-change-transform" />
       </div>
     </div>
   );

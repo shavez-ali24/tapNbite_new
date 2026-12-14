@@ -1,3 +1,4 @@
+import Picture from '../components/Picture.jsx';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap, prefersReducedMotion } from '../lib/animate.js';
 
@@ -156,7 +157,8 @@ export default function HeroBeams() {
   }, []);
 
   // Layout effect so the first paint already has correct geometry.
-  useLayoutEffect(() => {
+  const useMeasure=import.meta.env.SSR?useEffect:useLayoutEffect;
+  useMeasure(() => {
     measure();
 
     const wrap = wrapRef.current;
@@ -311,7 +313,7 @@ export default function HeroBeams() {
                 ref={hubRef}
                 className="relative flex h-24 w-24 items-center justify-center rounded-[1.35rem] border border-white/15 bg-gradient-to-br from-ink-700 to-ink-900 shadow-[0_0_46px_-8px_rgba(249,115,22,0.65)] lg:h-28 lg:w-28"
               >
-                <img src="/images/logo.png" alt="Tap N Bite" className="h-14 w-auto brightness-0 invert lg:h-16" />
+                <Picture src="/images/logo.png" style={{width:"auto",objectFit:"contain",flexShrink:0}} alt="Tap N Bite" className="h-14 w-auto brightness-0 invert lg:h-16" />
               </div>
             </div>
             <span className="mt-3 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-bold tracking-wide text-white">

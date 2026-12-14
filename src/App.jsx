@@ -1,16 +1,22 @@
+import { lazy, Suspense } from 'react';
+import { lookup, redirects } from './data/catalog.js';
+import Seo from './components/Seo.jsx';
+import Consent from './components/Consent.jsx';
+import { Navigate } from 'react-router-dom';
+const Resources = lazy(() => import('./pages/Resources.jsx'));
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import ChatWidget from './components/ChatWidget.jsx';
 import WhatsAppButton from './components/WhatsAppButton.jsx';
-import useScrollReveal from './hooks/useScrollReveal.js';
+
 import { ScrollTrigger } from './lib/animate.js';
-import Home from './pages/Home.jsx';
-import Features from './pages/Features.jsx';
-import Pricing from './pages/Pricing.jsx';
-import About from './pages/About.jsx';
-import ThankYou from './pages/ThankYou.jsx';
+const Home = lazy(() => import('./pages/Home.jsx'));
+const Features = lazy(() => import('./pages/Features.jsx'));
+const Pricing = lazy(() => import('./pages/Pricing.jsx'));
+const About = lazy(() => import('./pages/About.jsx'));
+const ThankYou = lazy(() => import('./pages/ThankYou.jsx'));
 import NotFound from './pages/NotFound.jsx';
 
 /** Restores the browser behaviour the multi-page PHP site got for free. */
@@ -97,23 +103,74 @@ function ScrollManager() {
 }
 
 export default function App() {
-  useScrollReveal();
+  const { pathname, search, hash } = useLocation();
+  const p = lookup(pathname);
+  const alias = redirects[pathname] || pathname.replace(/\/+$/, '') || '/';
+  if (alias !== pathname && lookup(alias)) return <Navigate to={{ pathname: alias, search, hash }} replace />;
 
   return (
     <>
+      <Seo />
       <ScrollManager />
       <Header />
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/features" element={<Features />} />
-        <Route path="/pricing" element={<Pricing />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/thank-you" element={<ThankYou />} />
-        <Route path="*" element={<NotFound />} />
+        <Route
+          path="/"
+          element={
+            <Suspense fallback={<main id="main">Loading…</main>}>
+              <Home />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/features"
+          element={
+            <Suspense fallback={<main id="main">Loading…</main>}>
+              <Features />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/pricing"
+          element={
+            <Suspense fallback={<main id="main">Loading…</main>}>
+              <Pricing />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/about"
+          element={
+            <Suspense fallback={<main id="main">Loading…</main>}>
+              <About />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/thank-you"
+          element={
+            <Suspense fallback={<main id="main">Loading…</main>}>
+              <ThankYou />
+            </Suspense>
+          }
+        />
+        <Route
+          path="*"
+          element={
+            p && p.path !== '/404' ? (
+              <Suspense fallback={<main id="main">Loading…</main>}>
+                <Resources key={pathname} p={p} />
+              </Suspense>
+            ) : (
+              <NotFound />
+            )
+          }
+        />
       </Routes>
       <Footer />
       <ChatWidget />
       <WhatsAppButton />
+      <Consent />
     </>
   );
 }

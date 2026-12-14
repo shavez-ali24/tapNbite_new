@@ -1,5 +1,5 @@
+import useScrollReveal from '../hooks/useScrollReveal.js';
 import { Link } from 'react-router-dom';
-import Seo from '../components/Seo.jsx';
 import AnimatedText from '../components/AnimatedText.jsx';
 import { ArrowRight } from '../components/icons.jsx';
 import { CheckItem, CtaBanner, FaqItem, IconTile, MutedCheckItem, PingDot } from '../components/ui.jsx';
@@ -76,13 +76,9 @@ const FAQS = [
 ];
 
 export default function Pricing() {
+  useScrollReveal();
   return (
     <main id="main">
-      <Seo
-        title="Pricing – Tap N Bite QR Restaurant Ordering"
-        description="One-time setup charge, then the Tap N Bite software is free to run during our launch phase — no monthly fee, no per-order fee, no per-table fee. See exactly what's included."
-        keywords="Tap N Bite pricing, restaurant software cost, one-time setup fee, QR menu pricing, hospitality SaaS pricing, no monthly fee restaurant software, affordable POS alternative, QR ordering pricing, restaurant plans"
-      />
 
       {/* Page hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-cream to-red-50/70 pt-20 pb-16">
