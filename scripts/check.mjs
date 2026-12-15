@@ -1,9 +1,11 @@
+import {checkDiscovery} from './geo-check.mjs'
 import { verifiedComparisons } from './comparisons.mjs';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { parse } from 'parse5';
 import { XMLValidator, XMLParser } from 'fast-xml-parser';
 import assert from 'node:assert/strict';
 const output = process.env.TNB_HOSTINGER_BUILD === '1' ? '.seo/hostinger' : 'dist';
+checkDiscovery(output);
 const read = (f) => readFileSync(output + '/' + f, 'utf8');
 const { paths, redirects, staging } = JSON.parse(read('routes.json'));
 const comparisons = verifiedComparisons();
@@ -28,7 +30,7 @@ assert.equal(read(token), readFileSync('public/' + token, 'utf8'));
 const robots = read('robots.txt');
 assert(
   robots.includes('Allow: /') &&
-    !robots.includes('Disallow: /') &&
+    robots.includes('User-agent: *\nAllow: /') &&
     (staging || robots.includes('Sitemap: ' + base + '/sitemap.xml')),
 );
 for (const xml of ['sitemap.xml', 'feed.xml']) assert.equal(XMLValidator.validate(read(xml)), true);
@@ -140,7 +142,7 @@ for (const path of paths) {
     const url = new URL(n.href, base + path);
     verify(url.protocol !== 'http:', 'insecure ' + n.href);
     if (url.origin !== base) continue;
-    if (url.pathname === '/feed.xml') {
+    if (['/feed.xml','/help.xml','/product.json'].includes(url.pathname)) {
       asset(url.pathname);
       continue;
     }

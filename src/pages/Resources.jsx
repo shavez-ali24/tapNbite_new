@@ -1,3 +1,6 @@
+import HelpContent from '../components/HelpContent.jsx'
+import { contact, email } from '../data/contact.js';
+import GuideActions from '../components/GuideActions.jsx';
 import { lazy, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { crumbs, lookup, posts, comparisons, origin } from '../data/catalog.js';
@@ -174,9 +177,10 @@ export default function Resources({ p }) {
             with any vendor.
           </aside>
         )}
+        {['guide','help'].includes(p.kind)&&<HelpContent page={p}/>}
         {p.path === '/resources' && (
           <>
-            <Cards items={['/tools', '/blog', '/compare', '/faq', '/locations'].map(lookup)} />
+            <Cards items={['/help','/tools', '/blog', '/compare', '/faq', '/locations'].map(lookup)} />
             <h2>Explore restaurant workflows</h2>
             <Cards items={products} />
           </>
@@ -188,7 +192,7 @@ export default function Resources({ p }) {
               <p>
                 Bring one difficult order and a sample menu. We can walk through setup, staff permissions and
                 launch terms. Leave a preferred call time or email{' '}
-                <a href="mailto:Contact@tapnbite.com">Contact@tapnbite.com</a>.
+                <a href={contact.mail}>{email}</a>.
               </p>
             </div>
             <ContactForm />
@@ -288,6 +292,7 @@ export default function Resources({ p }) {
             ))}
           </>
         )}
+        {p.kind==="product"&&<p><Link to="/help">Read setup and service instructions</Link></p>}
         {p.links && <Cards items={p.links.map(lookup)} />}
         {p.fields && (
           <p>
@@ -297,16 +302,7 @@ export default function Resources({ p }) {
         )}
         {p.kind === 'qr' && <Link to="/qr-code-ordering">Explore ordering with table-specific codes</Link>}
       </article>
-      <div className="flex flex-wrap items-center gap-5 border-t border-orange-200 pt-7">
-        {p.path !== '/request-demo' && (
-          <Link className="action" to="/request-demo">
-            Request a demo
-          </Link>
-        )}
-        <Link to="/pricing">See pricing</Link>
-        <a href="https://wa.me/919286617017">Ask on WhatsApp</a>
-        <Link to="/resources">All resources</Link>
-      </div>
+      <GuideActions path={p.path}/>
     </main>
   );
 }

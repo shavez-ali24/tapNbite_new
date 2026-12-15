@@ -1,3 +1,4 @@
+import { aiEvents } from '../src/lib/ai-referral.js';
 // Manual, read-only reporting. Never serve this directory through Vite.
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -179,6 +180,9 @@ if (token) {
           },
         },
       });
+      const aiFilter = { filter: { fieldName: 'eventName', inListFilter: { values: aiEvents } } };
+      report.aiTraffic = await analytics(['eventName'], ['eventCount', 'totalUsers'], 0, aiFilter);
+      report.priorAiTraffic = await analytics(['eventName'], ['eventCount', 'totalUsers'], 1, aiFilter);
       const leads = report.events.find((e) => e.eventName === 'generate_lead');
       if (leads && report.audience[0]?.totalUsers)
         report.leadUserPercent = (100 * leads.totalUsers) / report.audience[0].totalUsers;

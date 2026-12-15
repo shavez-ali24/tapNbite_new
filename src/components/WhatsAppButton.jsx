@@ -1,9 +1,13 @@
+import { contact } from '../data/contact.js';
 import { WhatsApp } from './icons.jsx';
 
 export default function WhatsAppButton() {
   return (
     <a
-      href="https://wa.me/919286617017?text=Hi%20Tap%20N%20Bite%2C%20I%27d%20like%20to%20know%20more%20about%20your%20QR%20ordering%20system."
+      href={
+        contact.whatsapp +
+        '?text=Hi%20Tap%20N%20Bite%2C%20I%27d%20like%20to%20know%20more%20about%20your%20QR%20ordering%20system.'
+      }
       target="_blank"
       rel="noopener noreferrer"
       title="Chat with us on WhatsApp"

@@ -12,6 +12,31 @@ try {
     assert.equal(r.status, 301, from);
     assert.equal(r.headers.get('location'), to);
   }
+  for (const agent of [
+    'Googlebot',
+    'bingbot',
+    'OAI-SearchBot',
+    'PerplexityBot',
+    'Claude-SearchBot',
+    'ChatGPT-User',
+    'Perplexity-User',
+    'Claude-User',
+  ]) {
+    for (const path of [
+      '/robots.txt',
+      '/help/first-service',
+      '/product.json',
+      '/help.xml',
+      '/faq',
+      '/pricing',
+    ]) {
+      const r = await fetch(baseURL + path, { headers: { 'User-Agent': agent } });
+      assert.equal(r.status, 200, agent + ' ' + path);
+      const text = await r.text();
+      if (!path.includes('.'))
+        assert(text.includes('<h1') && (staging || !text.includes('content="noindex')));
+    }
+  }
   for (const path of paths) {
     const r = await fetch(baseURL + path);
     assert.equal(r.status, 200, path);
@@ -25,6 +50,33 @@ try {
   console.log('HTTP routes, redirects, private/unknown 404s and verification passed');
   browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome', headless: true });
   const page = await browser.newPage({ baseURL });
+  const quickLinks = page
+    .locator('footer ul')
+    .filter({ has: page.locator('a[href="/help"]') })
+    .locator('a');
+  async function checkQuickLinks() {
+    // Playwright considers zero-opacity elements visible, so check the entire ancestor chain.
+    const visible = await quickLinks.evaluateAll((links) =>
+      links
+        .filter((a) => a.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+        .map((a) => a.getAttribute('href')),
+    );
+    assert.deepEqual(
+      visible,
+      [
+        '/help',
+        '/resources',
+        '/tools',
+        '/compare',
+        '/request-demo',
+        '/features',
+        '/pricing',
+        '/about',
+        '/#contact',
+      ],
+      page.url() + ' footer links',
+    );
+  }
   page.setDefaultTimeout(5000);
   const errors = [];
   page.on('pageerror', (err) => errors.push(err.message));
@@ -48,6 +100,9 @@ try {
       '/pricing',
       '/request-demo',
       '/qr-code-ordering',
+      '/help',
+      '/help/first-service',
+      '/faq',
       ...paths.filter((p) => p === '/compare' || p.startsWith('/compare/')),
       '/tools/restaurant-profit-calculator',
       ...paths.filter((p) => p.startsWith('/blog') || p === '/locations'),
@@ -71,6 +126,7 @@ try {
         width + ' overflow ' + path,
       );
       assert(await page.locator('footer a[href^="https://wa.me/919"]').count());
+      await checkQuickLinks();
     }
     console.log('layout', width);
   }
@@ -81,12 +137,70 @@ try {
   await page.waitForURL('**/features');
   await page.reload();
   await page.locator('main h1').waitFor();
+  await checkQuickLinks();
+  for (const path of ['/resources', '/help', '/features']) {
+    await page.locator(`footer a[href="${path}"]`).first().click();
+    await page.waitForURL('**' + path);
+    await checkQuickLinks();
+  }
   await page.getByLabel('Ask about Tap N Bite').click();
   await page.getByPlaceholder('Type your question…').fill('Test');
   await page.getByLabel('Send message').click();
   await page.getByText(/Local test only/).waitFor();
-  page.on('dialog', (d) => d.dismiss());
-  await page.locator('a[title="Chat with us on WhatsApp"]').click();
+  // Observe default handling after app listeners, then cancel in the test before opening external apps.
+  for (const path of [
+    '/',
+    '/features',
+    '/pricing',
+    '/request-demo',
+    '/resources',
+    '/qr-menu',
+    '/thank-you',
+    '/help',
+  ]) {
+    await page.goto(path);
+    await page.locator('main h1').waitFor();
+    const checked = await page.evaluate(() => {
+      const anchors = [
+        ...document.querySelectorAll('a[href^="tel:"],a[href^="mailto:"],a[href^="https://wa.me/"]'),
+      ];
+      return anchors.map((a) => {
+        let allowed = false;
+        window.addEventListener(
+          'click',
+          (e) => {
+            allowed = !e.defaultPrevented;
+            e.preventDefault();
+          },
+          { once: true },
+        );
+        a.click();
+        return [a.href, allowed];
+      });
+    });
+    assert(
+      checked.length >= 3 &&
+        checked.every(
+          ([href, allowed]) =>
+            allowed &&
+            /^(tel:\+919286617017$|mailto:Contact@tapnbite\.com$|https:\/\/wa\.me\/919286617017)/.test(href),
+        ),
+      path + ' contact links',
+    );
+  }
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/qr-menu');
+    const actions = page.locator('.guide-actions a');
+    await actions.first().waitFor();
+    assert.equal(await actions.count(), 6);
+    for (const a of await actions.all()) {
+      await a.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await a.click({ trial: true, timeout: 4000 });
+    }
+    await actions.first().click();
+    await page.locator('#restaurantName').waitFor();
+  }
   for (const fail of [true, false]) {
     await page.goto('/request-demo' + (fail ? '?testFailure=1' : ''));
     await page.locator('#restaurantName').fill('Test');
@@ -119,7 +233,7 @@ try {
   assert.equal(await page.locator('output').textContent(), '30 %');
   assert.deepEqual([...new Set(errors)], []);
   console.log(
-    'Menu, refresh, chat, mock forms, WhatsApp guard, QR, calculator, console and network checks passed',
+    'Menu, refresh, chat, mock forms, contact links, QR, calculator, console and network checks passed',
   );
 } finally {
   await browser?.close();

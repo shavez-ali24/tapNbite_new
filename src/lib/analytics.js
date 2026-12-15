@@ -1,3 +1,4 @@
+import { aiReferral } from './ai-referral.js';
 import { staging, lookup, origin } from '../data/catalog.js';
 import { useSyncExternalStore } from 'react';
 export const useTestMode = () =>
@@ -20,6 +21,7 @@ export const allowed =
 export function trackResellerEnquiry(saved) {
   if (saved === true) track('reseller_enquiry');
 }
+let source;
 let enabled = false,
   last = '',
   campaign = {};
@@ -40,6 +42,7 @@ export function track(event, depth) {
   if (depth) fields.percent_scrolled = depth;
   if (gtm) layer().push({ event, ...fields });
   else if (ga) tag('event', event, fields);
+  if (source && event === 'generate_lead') track('ai_lead_' + source);
 }
 export function view() {
   const p = lookup(location.pathname);
@@ -80,6 +83,8 @@ export function start() {
     window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
     script('https://www.clarity.ms/tag/' + clarity);
   }
+  source = aiReferral(document.referrer);
+  if (source) track('ai_referral_' + source);
   view();
 }
 export function handleLink(e) {
@@ -88,11 +93,6 @@ export function handleLink(e) {
   const wa = a.hostname === 'wa.me',
     phone = a.protocol === 'tel:',
     email = a.protocol === 'mailto:';
-  if (testMode && (wa || phone || email)) {
-    e.preventDefault();
-    window.alert('Local test only. Contact link blocked.');
-    return;
-  }
   const event =
     wa && a.pathname === '/'
       ? 'share'

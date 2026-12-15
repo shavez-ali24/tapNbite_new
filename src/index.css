@@ -334,7 +334,15 @@ details.faq[open] .faq-body {
 .guide { overflow-wrap:anywhere; }
 .guide > * + * { margin-top:2rem }
 .guide h2 { @apply mb-3 font-display text-2xl font-bold text-ink-900; }
-.guide a:not(.action):not(.block),.guide nav a { @apply font-semibold text-brand-800 underline underline-offset-4; }
+.guide a:not(.action):not(.block):not(.choice),.guide nav a { @apply font-semibold text-brand-800 underline underline-offset-4; }
 .guide input,.guide select { @apply min-w-0 max-w-full rounded-xl border border-slate-400 bg-white p-3; }
 .guide .action { @apply inline-block rounded-full bg-brand-700 px-6 py-3 text-center font-bold text-white hover:bg-brand-800; }
 .guide summary { overflow-wrap:anywhere }
+.guide-actions .choice {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-orange-200 bg-white px-5 py-3 font-display text-base font-semibold leading-tight text-brand-800 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-md;
+}
+.guide-actions .choice.primary {
+  @apply border-transparent bg-gradient-to-r from-brand-700 to-ember-600 text-white shadow-glow;
+}
+.guide-actions .choice.whatsapp { @apply border-emerald-200 bg-emerald-50 text-emerald-900 hover:border-emerald-500; }
+.guide-actions a:focus-visible { @apply outline outline-2 outline-offset-4 outline-brand-600; }
