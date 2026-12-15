@@ -171,6 +171,8 @@ if (token) {
           fieldName: 'eventName',
           inListFilter: {
             values: [
+              'demo_click',
+              'form_submission_success',
               'request_demo',
               'generate_lead',
               'whatsapp_click',

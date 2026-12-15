@@ -1,3 +1,5 @@
+import DemoLink from './DemoLink.jsx';
+import { priceLabel } from '../data/knowledge.js';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import AnimatedText from './AnimatedText.jsx';
@@ -7,7 +9,7 @@ import { ArrowRight, Check } from './icons.jsx';
 import { PingDot } from './ui.jsx';
 import { EASE, EASE_EXPO, ScrollTrigger, driftBlob, gsap, prefersReducedMotion } from '../lib/animate.js';
 
-const PILLS = ['No app download required', 'Setup in 15 minutes', 'Unlimited orders & tables'];
+const PILLS = ['No app download required', 'Table-specific QR codes', 'Kitchen display'];
 
 export default function Hero() {
   const root = useRef(null);
@@ -92,7 +94,7 @@ export default function Hero() {
             className="inline-flex items-center gap-2.5 rounded-full border border-brand-200/80 bg-white/80 px-4 py-2 text-sm font-semibold text-brand-700 shadow-sm backdrop-blur"
           >
             <PingDot />
-            One-Time Setup · Software Free During Launch
+            India · {priceLabel}
           </div>
 
           <AnimatedText
@@ -107,7 +109,7 @@ export default function Hero() {
 
           <p data-hero="sub" className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600 sm:text-xl">
             QR dine-in, takeaway and delivery orders, kitchen display, live tables and sales — wired into one admin
-            panel your team can learn in minutes.
+            panel for your team.
           </p>
         </div>
 
@@ -116,6 +118,7 @@ export default function Hero() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <DemoLink />
           <MagneticLink
             to="/pricing"
             data-hero="cta"

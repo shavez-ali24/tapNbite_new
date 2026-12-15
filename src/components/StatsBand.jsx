@@ -1,3 +1,4 @@
+import { priceLabel } from '../data/knowledge.js';
 import { useEffect, useRef } from 'react';
 import { countUp } from '../lib/animate.js';
 
@@ -7,10 +8,10 @@ import { countUp } from '../lib/animate.js';
  * because that would be invented.
  */
 const STATS = [
-  { to: 15, suffix: ' min', label: 'From signup to first live order', sub: 'Typical setup' },
+  { to: 1, suffix: '', label: 'QR code per table', sub: 'Scan to open the menu' },
   { to: 0, suffix: '', label: 'Apps for guests to install', sub: 'Opens in the browser' },
   { to: 3, suffix: '', label: 'Order types in one system', sub: 'Eat here · Takeaway · Delivery' },
-  { to: 1, suffix: '', label: 'One-time setup charge to go live', sub: 'Software free during launch' },
+  { to: 2, suffix: '', label: 'Billing options in India', sub: priceLabel },
 ];
 
 export default function StatsBand() {

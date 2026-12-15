@@ -1,6 +1,10 @@
 // Reviewed against Features.jsx, Pricing.jsx and docs/seo/25-FEATURE-VERIFICATION.csv.
 // Only public product facts belong here. Keep sales prompts and lead data separate.
 import { email } from './contact.js';
+export const annualPrice = '₹9,999';
+export const monthlyPrice = '₹999';
+export const priceLabel = `${annualPrice} per year or ${monthlyPrice} per month per restaurant`;
+export const quoteTerms = 'Ask for a written quote confirming whether setup is included and how taxes apply.';
 export const brand = {
   name: 'Tap N Bite',
   alternateName: 'TapnBite',
@@ -9,8 +13,7 @@ export const brand = {
   reviewed: '2026-12-15',
   description:
     'Tap N Bite is browser-based restaurant software for QR table ordering, digital menus, kitchen tickets, live table status and sales reports.',
-  pricing:
-    'A one-time setup charge applies. The team confirms the amount during a demo. During launch there are no monthly, per-table or per-order software fees. Ask for written terms beyond launch.',
+  pricing: `In India, Tap N Bite costs ${priceLabel}. ${quoteTerms}`,
 };
 export const capabilities = [
   ['QR table ordering', 'Guests scan a table code and order in their phone browser.', '/qr-code-ordering'],
@@ -72,7 +75,7 @@ export const faq = [
   ],
   [
     'What should I prepare for a demo?',
-    'Bring a sample menu, your section and table labels and one difficult order. Ask the team to show it from scan to kitchen and quote the setup cost.',
+    'Bring a sample menu, your section and table labels and one difficult order. Ask the team to show it from scan to kitchen and confirm setup and tax terms.',
   ],
 ];
 export const guides = [
@@ -135,7 +138,7 @@ export const guides = [
         'Agree on one milestone such as handover. At shift change, review every pending order with the incoming lead. Confirm cancellations with the kitchen separately so preparation does not continue.',
       ],
     ],
-    ['/kitchen-display-system', '/takeaway-ordering-system', '/restaurant-order-management'],
+    ['/qr-code-ordering', '/kitchen-display-system', '/takeaway-ordering-system', '/restaurant-order-management'],
   ],
   [
     'closing-checks',
@@ -163,13 +166,13 @@ export const guides = [
     'Ask both suppliers to quote the same outlet count, order volume, equipment and support period. Keep unquoted items open until you have a written answer.',
     [
       [
-        'What is included in Tap N Bite setup?',
-        'The pricing page lists menu setup, table codes, floor mapping, branding and a staff walkthrough. Bring a sample menu and check which tasks you will maintain after setup.',
+        'Which setup tasks should I discuss?',
+        'Ask about menu setup, table codes, floor mapping and a staff walkthrough. Bring a sample menu and check which tasks you will maintain after setup.',
       ],
-      ['What does the launch offer cover?', brand.pricing],
+      ['How much does Tap N Bite cost in India?', brand.pricing],
       [
         'How do I compare the first year?',
-        'List setup and required equipment once. Add the recurring and usage charges that apply to each month. For a temporary launch offer, ask when terms change. Run a second calculation for peak months before deciding.',
+        'List setup and required equipment once. Add the recurring and usage charges that apply to each month. Check whether the quote includes taxes and setup. Run a second calculation for peak months before deciding.',
       ],
       [
         'What should be demonstrated before I choose?',

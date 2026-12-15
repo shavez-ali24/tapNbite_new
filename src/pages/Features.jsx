@@ -1,3 +1,4 @@
+import WorkflowExample from '../components/WorkflowExample.jsx';
 import useScrollReveal from '../hooks/useScrollReveal.js';
 import Picture from '../components/Picture.jsx';
 import AnimatedText from '../components/AnimatedText.jsx';
@@ -118,7 +119,7 @@ const BLOCKS = [
   {
     number: '08',
     kicker: 'Kitchen Display',
-    title: 'Kitchen Display System for Faster Prep',
+    title: 'Kitchen Display for Table Orders',
     body: 'Send orders straight to the kitchen on a dedicated screen. Your back-of-house team sees what to cook, in what order, and when items are ready—without paper tickets or missed chits.',
     image: '/images/kds.png',
     alt: 'Kitchen Display System',
@@ -166,7 +167,8 @@ function FeatureBlock({ block }) {
     </div>
   );
 
-  const shot = (
+  const shot = block.image !== '/images/Live-table.png' ?
+    <WorkflowExample name={block.image.split('/').pop().split('.')[0]} /> : (
     <ScreenshotFrame
       src={block.image}
       alt={block.alt}

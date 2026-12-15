@@ -1,4 +1,4 @@
-import { brand, faq, help, guides } from './knowledge.js';
+import { brand, faq, help, guides, priceLabel } from './knowledge.js';
 import { products } from './products.js';
 import { articles } from './articles.js';
 import { tools } from './calculators.js';
@@ -24,17 +24,17 @@ const base = [
   [
     '/',
     'TapnBite India | QR ordering for restaurants',
-    'Let guests scan a menu and order at their table. Manage kitchen tickets, takeaway and live sales with Tap N Bite.',
+    `QR ordering and kitchen tickets in India at ${priceLabel}. See a table order and request a demo.`,
   ],
   [
     '/features',
     'Tap N Bite features for restaurant teams',
-    'Explore the table map, live order queue, kitchen display, menu editor and staff permissions with product screenshots.',
+    'Explore the table map, live order queue, kitchen display, menu editor and staff permissions with a product screenshot and examples.',
   ],
   [
     '/pricing',
     'Restaurant software pricing and setup',
-    'See what the one-time setup covers and how Tap N Bite launch pricing works. Ask for a quote for your restaurant.',
+    brand.pricing,
   ],
   [
     '/about',
@@ -50,7 +50,7 @@ const base = [
   [
     '/request-demo',
     'Request a restaurant software demo',
-    'Show us a typical order. Ask the team to demonstrate your menu, table layout and kitchen handoff and confirm setup costs.',
+    `Request a Tap N Bite demo on WhatsApp. Try an order from your menu. India pricing is ${priceLabel}.`,
   ],
   [
     '/resources',
@@ -70,7 +70,7 @@ const base = [
   [
     '/faq',
     'Restaurant ordering questions',
-    'Find answers about guest devices, opening hours, staff access and getting a Tap N Bite setup quote.',
+    `Learn about guest devices, staff access and India pricing of ${priceLabel}.`,
   ],
   ...(posts.length
     ? [

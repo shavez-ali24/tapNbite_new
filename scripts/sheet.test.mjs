@@ -6,6 +6,8 @@ test('Only affirmative Sheet responses count as leads', async (t) => {
     ['{"result":"success"}', 200, true],
     ['<html>sign in', 200, false],
     ['error', 200, false],
+    ['{"ok":true,"status":"pending"}', 200, false],
+    ['{"result":"success","status":"error"}', 200, false],
     ['{"ok":false}', 200, false],
     ['ok', 500, false],
     ['ok', 200, true],

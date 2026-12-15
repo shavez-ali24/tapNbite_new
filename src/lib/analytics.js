@@ -93,6 +93,7 @@ export function handleLink(e) {
   const wa = a.hostname === 'wa.me',
     phone = a.protocol === 'tel:',
     email = a.protocol === 'mailto:';
+  if (wa && a.hasAttribute('data-demo')) track('demo_click');
   const event =
     wa && a.pathname === '/'
       ? 'share'

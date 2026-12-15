@@ -1,61 +1,10 @@
-# Google Sheet lead capture
+# Callback delivery
 
-The public form uses VITE_SHEET_WEBHOOK_URL. The chat function uses server-only SHEET_WEBHOOK_URL. Both pass through [the shared encoder](../src/lib/sheet.js). Preview and localhost skip writes. Set the two URLs separately on the approved host. There is no committed fallback.
+Static hosting offers WhatsApp. The optional Node release reads SHEET_WEBHOOK_URL from its private runtime and checks DEMO_DELIVERY_VERIFIED before showing a callback form. The browser sees only a boolean at /demo-config.json and submits JSON to /api/demo. Do not configure a VITE webhook. Retire an endpoint previously bundled into a public release.
 
-| Source | `source` value | Where |
-| --- | --- | --- |
-| Home-page contact form | `contact-form` | [src/components/ContactForm.jsx](../src/components/ContactForm.jsx) |
-| Chat assistant collecting details in conversation | `chatbot` | [server/chat.js](../server/chat.js), via the `save_lead` tool |
+[The handler](../server/demo.js) checks the origin, method, media type, body size, field lengths, phone, email, honeypot and per-peer rate. It fixes the source to contact-form. [The encoder](../src/lib/sheet.js) protects formula-like fields and posts to the server-configured receiver. Only an explicit acknowledgement produces HTTP 201 with accepted true. A login page, bare HTTP 200, timeout or failure leaves the form available for retry. A timeout may leave delivery uncertain. Check for duplicates at the receiver.
 
-The contact form writes **from the visitor's browser** — there is no PHP backend. Two
-consequences:
-
-- The webhook URL is public (it is in the JS bundle). Anyone can post rows to your
-  Sheet. The Apps Script is the only place you can filter that, so treat the `Status`
-  column as a review queue rather than assuming every row is genuine.
-- Leads no longer go out by email as well. The Sheet is the only record.
-
-The chatbot path is still validated before it writes: restaurant name, city, phone and
-email must all be present, the email must look like an email, and the phone must contain
-at least 7 digits. A failure is returned to the model as a tool result so it re-asks the
-guest instead of writing a bad row. Lead writes are capped at 5 per browser per hour
-(`localStorage`, so it is a brake, not a security boundary).
-
-## Requests must be CORS-simple
-
-`pushLeadToSheet()` sends a form-encoded body with **no custom headers**. That is
-deliberate: adding `Content-Type: application/json` would trigger a CORS preflight,
-and Apps Script cannot answer `OPTIONS`, so the request would fail before it ran.
-
-Apps Script also answers `/exec` with a `302` to `script.googleusercontent.com`, and
-some deployments drop CORS headers on that hop — which surfaces in the browser as a
-`TypeError` even though the row was written. `pushLeadToSheet()` retries once with
-`mode: 'no-cors'` in that case so the lead still lands.
-
-## Deployment settings
-
-In the Apps Script editor: **Deploy → Manage deployments → edit (pencil) → Web app**
-
-| Setting | Required value |
-| --- | --- |
-| Execute as | **Me** (your account) |
-| Who has access | **Anyone** |
-
-"Anyone **with a Google account**" is not enough — it still forces a sign-in. It must be
-plain "Anyone".
-
-Then **Deploy** and copy the `/exec` URL into `.env`. Each new deployment issues a new
-URL; re-deploying an existing one keeps it.
-
-Verify from the command line:
-
-```bash
-curl -s -o /dev/null -w '%{http_code}\n' -X POST \
-  -d 'email=t@example.com&phone=9999999999&restaurantName=test' \
-  'https://script.google.com/macros/s/.../exec'
-```
-
-`200` means it works. `401` means access is still restricted.
+Run npm run test:seo and npm run test:hostinger after packaging. Only use synthetic records and an isolated test destination. Verify the receiver writes the expected row before enabling any public form. The example receiver below requires its own access, validation and abuse review. The optional chat function is a separate deployment.
 
 ## Payload sent
 
@@ -161,5 +110,4 @@ so `getActiveSpreadsheet()` resolves. If the script is standalone instead, repla
 
 ## Disabling
 
-Set `VITE_SHEET_WEBHOOK_URL=` (empty) in `.env` and rebuild. The form will then report a
-failure to the visitor, so pair it with pointing them at WhatsApp instead.
+Unset DEMO_DELIVERY_VERIFIED and restart the Node service. Confirm the config reports disabled and the public WhatsApp path remains available.

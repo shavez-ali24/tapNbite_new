@@ -1,4 +1,5 @@
 // Optional standalone Node host. Only the files in the release manifest are public.
+import { demoHandler } from './server/demo.js';
 import { createServer } from 'node:http';
 import { readFileSync, createReadStream } from 'node:fs';
 import { extname } from 'node:path';
@@ -9,7 +10,7 @@ const mime = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
   '.css': 'text/css',
-  '.json':'application/json; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
   '.xml': 'application/xml',
   '.txt': 'text/plain',
   '.ico': 'image/x-icon',
@@ -18,8 +19,11 @@ const mime = {
   '.png': 'image/png',
   '.webp': 'image/webp',
 };
-export function host() {
+export function host(demo = demoHandler()) {
   return createServer((req, res) => {
+    if (req.url === '/api/demo' || req.url === '/demo-config.json') {
+      return demo(req, res).catch(() => res.destroy());
+    }
     const end = (status, headers = {}) => {
       res.writeHead(status, headers);
       res.end();

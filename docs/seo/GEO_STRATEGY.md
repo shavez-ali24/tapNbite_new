@@ -18,7 +18,7 @@ The production robots file permits public paths under the wildcard group and adv
 
 ## Published format and verification
 
-The build reads src/data/knowledge.js and src/data/contact.js. Keep the visible product, FAQ and pricing pages aligned with [feature evidence](25-FEATURE-VERIFICATION.csv). Stable identifiers /#org and /#software connect Organization, SoftwareApplication and guides. The launch policy has a setup charge without a published amount. Do not infer a zero price, rating or a permanent discount.
+The build reads src/data/knowledge.js and src/data/contact.js. Keep the visible product, FAQ and pricing pages aligned with [feature evidence](25-FEATURE-VERIFICATION.csv). Stable identifiers /#org and /#software connect Organization, SoftwareApplication and guides. The approved India software price is ₹9,999 per year or ₹999 per month per restaurant. Setup and tax treatment require written confirmation. Do not infer a zero price, rating or a permanent discount.
 
 Use /product.json for structured facts and /help.xml for guide RSS. /feed.xml contains approved articles only. /llms.txt and /llms-full.txt are optional [experimental indexes](https://llmstxt.org/). Set GENERATE_LLMS=false to omit both. They contain public facts and source links. Provider use is unconfirmed.
 

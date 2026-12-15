@@ -1,13 +1,27 @@
-import {generateDiscovery} from './discovery.mjs'
+import { generateDiscovery } from './discovery.mjs';
 import { build } from 'vite';
-import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 const mode =
   process.argv[2] || (process.env.CONTEXT && process.env.CONTEXT !== 'production' ? 'staging' : 'production');
 if (!['production', 'staging', 'review'].includes(mode)) throw Error('Unknown mode');
 // Keep the live Hostinger bundle separate from the local preview.
 const output = process.env.TNB_HOSTINGER_BUILD === '1' ? '.seo/hostinger' : 'dist';
-await build({ mode, build: { outDir: output } });
+await build({ mode, build: { outDir: output, copyPublicDir: false } });
+// Do not ship the source-media archive, including staff records and unapproved portraits.
+for (const folder of ['images', 'optimized']) mkdirSync(output + '/' + folder, { recursive: true });
+for (const file of [
+  'google375971aa549f584b.html',
+  'images/favicon.ico',
+  'images/logo.png',
+  'images/Live-table.png',
+  'images/inventory-ui.png',
+  ...readdirSync('public/optimized')
+    .filter((f) => /^(logo|table-overview|inventory-ui)-\d+\.(webp|avif)$/.test(f))
+    .map((f) => 'optimized/' + f),
+]) {
+  copyFileSync('public/' + file, output + '/' + file);
+}
 await build({
   mode,
   build: {
@@ -45,13 +59,26 @@ for (const p of pages) {
     throw Error('Unexpected production noindex');
   if (!html.includes('data-seo') || !html.includes('<main')) throw Error('Template injection failed ' + file);
   emit(file, html);
+  // Directory indexes keep direct navigation working on static hosts without rewrite support.
+  if (p.path !== '/' && p.path !== '/404') {
+    emit(p.path.slice(1) + '/index.html', html);
+    redirects[p.path + '/index.html'] = p.path;
+  }
 }
 if (
   readFileSync(output + '/google375971aa549f584b.html', 'utf8') !==
   'google-site-verification: google375971aa549f584b.html'
 )
   throw Error('Google token changed');
-emit('routes.json', JSON.stringify({ paths, redirects, staging, llms: process.env.GENERATE_LLMS !== 'false' }));
+emit(
+  'font-licenses.txt',
+  ['inter', 'outfit'].map(font => readFileSync('node_modules/@fontsource-variable/' + font + '/LICENSE','utf8')).join('\n\n'),
+);
+emit('demo-config.json', JSON.stringify({ enabled: false }));
+emit(
+  'routes.json',
+  JSON.stringify({ paths, redirects, staging, llms: process.env.GENERATE_LLMS !== 'false' }),
+);
 const xml = '<?xml version="1.0" encoding="UTF-8"?>';
 const urls = pages.filter(indexable);
 if (urls.length > 50000) throw Error('Split sitemap and generate an index');
@@ -72,7 +99,7 @@ emit(
       .join('\n') +
     '</urlset>',
 );
-generateDiscovery({origin,staging,emit,escapeText})
+generateDiscovery({ origin, staging, emit, escapeText });
 emit(
   'feed.xml',
   xml +

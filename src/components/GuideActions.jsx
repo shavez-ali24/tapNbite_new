@@ -14,7 +14,7 @@ export default function GuideActions({ path }) {
           : 'See how a shift would work in your restaurant'}
       </h2>
       <p className="max-w-2xl text-base text-slate-600">
-        Bring a sample menu to a free demo. Walk through a table order and ask for your setup quote.
+        Bring a sample menu to a free demo. Walk through a table order and compare monthly and yearly prices, setup and tax terms.
       </p>
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:flex lg:flex-wrap">
         {path !== '/request-demo' && (

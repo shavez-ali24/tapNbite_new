@@ -1,3 +1,4 @@
+import { brand } from '../data/knowledge.js';
 import {contact,email,phoneLabel} from '../data/contact.js';
 import useScrollReveal from '../hooks/useScrollReveal.js';
 import Picture from '../components/Picture.jsx';
@@ -78,19 +79,10 @@ const STEPS = [
   { title: 'Track Sales', body: 'Monitor revenue and close restaurant when needed' },
 ];
 
-const HERO_PILLS = ['No app download required', 'Setup in 15 minutes', 'Unlimited orders & tables'];
-
-const BRANDS = ['Sevenz Restaurant', 'Winterland Hotel', 'Flame N Dough Restaurant'];
-
-// Each track scrolls left by exactly its own width, so a track narrower than the viewport
-// leaves a visible gap between loops. Repeating the (short) brand list keeps it seamless.
-const TRACK_BRANDS = [...BRANDS, ...BRANDS, ...BRANDS];
-
 const FAQS = [
   {
     question: 'What does Tap N Bite cost?',
-    answer:
-      'There is a one-time setup charge to get your menu, QR codes and floor plan configured, and the software itself is free to run during our launch phase — no monthly fee, no per-order fee and no per-table fee. The team confirms the exact setup amount on your demo call.',
+    answer: brand.pricing,
   },
   {
     question: 'Do my guests need to download an app?',
@@ -120,23 +112,6 @@ const FAQS = [
 
 function Strong({ children }) {
   return <strong className="font-semibold text-slate-800">{children}</strong>;
-}
-
-function MarqueeTrack({ ariaHidden = false }) {
-  return (
-    <div className="marquee__track" aria-hidden={ariaHidden || undefined}>
-      {TRACK_BRANDS.map((brand, i) => (
-        <span key={`${brand}-${i}`} className="contents">
-          <span
-            className={`text-lg font-semibold text-slate-600 ${ariaHidden ? '' : 'transition-colors hover:text-brand-600'}`}
-          >
-            {brand}
-          </span>
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-200" />
-        </span>
-      ))}
-    </div>
-  );
 }
 
 export default function Home() {
@@ -192,31 +167,18 @@ export default function Home() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_-10%,rgba(251,146,60,0.12),transparent)]" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center" data-reveal="">
-            <Badge className="mb-5">Live walkthrough</Badge>
+            <Badge className="mb-5">Sample order</Badge>
             <AnimatedText
               as="h2"
               className="mb-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900"
               text="One Scan, and the Whole Floor Keeps Up"
             />
             <p className="mx-auto max-w-2xl text-lg leading-relaxed text-slate-600">
-              This is the actual loop, playing on repeat — guest scans, your panel fills in, the kitchen sees it, the
-              table turns over.
+              Follow an example order from the guest’s phone to the kitchen.{' '}
+              <Link to="/qr-code-ordering" className="font-semibold text-brand-800 underline">Try QR table ordering</Link>
             </p>
           </div>
           <OrderFlowDemo />
-        </div>
-      </section>
-
-      {/* Social proof */}
-      <section className="border-y border-orange-100/80 bg-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="mb-7 text-center text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-            Trusted by restaurants and hotels
-          </p>
-          <div className="marquee">
-            <MarqueeTrack />
-            <MarqueeTrack ariaHidden />
-          </div>
         </div>
       </section>
 
@@ -270,7 +232,7 @@ export default function Home() {
               text="Get Started in 5 Simple Steps"
             />
             <p className="mx-auto max-w-2xl text-lg leading-relaxed text-slate-600">
-              From setup to your first order in under 15 minutes
+              From menu setup to your first table order
             </p>
           </div>
           <div className="relative" ref={stepsRef}>
@@ -352,16 +314,15 @@ export default function Home() {
         <div className="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-brand-200/25 blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12">
-            <div data-reveal="left">
+            <div>
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-200/80 bg-brand-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">
                 Get Started
               </div>
               <h2 className="mb-6 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900">
-                Ready to Transform Your Restaurant?
+                Request a restaurant demo
               </h2>
               <p className="mb-8 text-lg leading-relaxed text-slate-600">
-                Share a few details about your restaurant and we'll help you get started with Tap N Bite. No credit card
-                required.
+                {brand.pricing}
               </p>
               <div className="space-y-3">
                 <ContactRow icon={<Mail />} label="Email" href={contact.mail}>{email}</ContactRow>
@@ -372,8 +333,8 @@ export default function Home() {
                 </ContactRow>
               </div>
             </div>
-            <div data-reveal="right" className="relative">
-              <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-brand-400/25 to-ember-500/20 blur-2xl" />
+            <div className="relative">
+              <div className="pointer-events-none absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-brand-400/25 to-ember-500/20 blur-2xl" />
               <ContactForm />
             </div>
           </div>

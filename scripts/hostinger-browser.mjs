@@ -16,15 +16,12 @@ try {
   await context.route('**/*', async (route) => {
     const request = route.request(),
       url = new URL(request.url());
-    if (url.hostname === 'script.google.com' && request.method() === 'POST') {
+    if (url.origin === origin && url.pathname === '/demo-config.json')
+      return route.fulfill({ json: { enabled: true } });
+    if (url.origin === origin && url.pathname === '/api/demo' && request.method() === 'POST') {
       calls++;
-      const body = new URLSearchParams(request.postData());
-      assert.equal(body.get('source'), 'contact-form');
-      assert.equal(body.get('restaurantName'), 'Review only');
-      return route.fulfill({
-        headers: { 'access-control-allow-origin': origin },
-        json: { result: ok ? 'success' : 'error' },
-      });
+      assert.equal(request.postDataJSON().restaurantName, 'Review only');
+      return route.fulfill({ status: ok ? 201 : 502, json: { accepted: ok } });
     }
     if (url.origin !== origin || request.method() !== 'GET') return route.abort();
     const file =
@@ -36,19 +33,27 @@ try {
           : url.pathname + '.html');
     return route.fulfill({ path: file });
   });
-  await page.goto(origin + '/request-demo');
-  await page.locator('#restaurantName').fill('Review only');
-  await page.locator('#email').fill('test@example.invalid');
-  await page.locator('#phone').fill('0000000000');
-  const submit = page.locator('main form button[type=submit]');
-  await submit.click();
-  await page.getByRole('alert').waitFor();
-  assert.equal(calls, 1);
-  ok = true;
-  await submit.click();
-  await page.waitForURL(origin + '/thank-you');
-  assert.equal(calls, 2);
-  assert(!(await page.locator('main').innerText()).includes('Local test'));
+  for (const [width, path] of [
+    [390, '/'],
+    [1280, '/request-demo'],
+  ]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(origin + path);
+    calls = 0;
+    ok = false;
+    await page.locator('#restaurantName').fill('Review only');
+    await page.locator('#email').fill('test@example.invalid');
+    await page.locator('#phone').fill('0000000000');
+    const submit = page.locator('main form button[type=submit]');
+    await submit.click();
+    await page.getByRole('alert').waitFor();
+    assert.equal(calls, 1);
+    ok = true;
+    await submit.click();
+    await page.waitForURL(origin + '/thank-you');
+    await page.getByText('Demo request received').waitFor();
+    assert.equal(calls, 2);
+  }
   const wa = await page.locator('a[title="Chat with us on WhatsApp"]').getAttribute('href');
   assert(/^https:\/\/wa\.me\/\d+\?/.test(wa));
   const permitted = await page.evaluate(() => {
@@ -80,11 +85,14 @@ const { pathToFileURL } = await import('node:url');
 const dirNode = mkdtempSync(resolve('.seo/check-node-'));
 execFileSync('unzip', ['-q', 'release/tapnbite-hostinger-node.zip', '-d', dirNode]);
 const { host } = await import(pathToFileURL(dirNode + '/server.mjs'));
-const app = host();
+const { demoHandler } = await import(pathToFileURL(dirNode + '/server/demo.js'));
+const app = host(demoHandler(() => false));
 await new Promise((resolve) => app.listen(0, '127.0.0.1', resolve));
 try {
   const base = 'http://127.0.0.1:' + app.address().port;
   const manifest = JSON.parse(readFileSync(dirNode + '/manifest.json'));
+  assert.deepEqual(await (await fetch(base + '/demo-config.json')).json(), { enabled: false });
+  assert.equal((await fetch(base + '/api/demo', { method: 'POST' })).status, 503);
   for (const path of manifest.paths) {
     const r = await fetch(base + path);
     assert.equal(r.status, 200);

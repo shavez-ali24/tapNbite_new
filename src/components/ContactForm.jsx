@@ -1,17 +1,10 @@
-import { useTestMode, track } from '../lib/analytics.js';
-import { useRef } from 'react';
-import { useState } from 'react';
+import { track } from '../lib/analytics.js';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from './icons.jsx';
-import { leadRateOk, pushLeadToSheet } from '../lib/leads.js';
+import { submitDemo } from '../lib/leads.js';
+import DemoLink from './DemoLink.jsx';
 
-/**
- * Writes the lead straight to the Google Sheet — there is no PHP backend any more.
- *
- * Fields mirror the Sheet's columns (see docs/google-sheet-webhook.md):
- * restaurantName, email, phone, city, preferredTime, source. The Sheet's Notes
- * column is left to the chatbot — the form does not ask for a message.
- */
 const FIELDS = [
   { name: 'restaurantName', label: 'Restaurant name', type: 'text', required: true },
   { name: 'email', label: 'Work email', type: 'email', required: true },
@@ -29,7 +22,28 @@ const FIELDS = [
 const inputClass = 'field w-full rounded-xl border border-slate-300 bg-slate-50/60 px-4 py-3 outline-none';
 
 export default function ContactForm() {
-  const testMode = useTestMode();
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/demo-config.json', { signal: controller.signal, cache: 'no-store' })
+      .then((r) => r.ok && r.json())
+      .then((config) => setEnabled(config?.enabled === true))
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+  return (
+    <section className="relative rounded-3xl border border-orange-100 bg-white p-5 shadow-card sm:p-8">
+      <h2 className="mb-3 font-display text-2xl font-bold text-slate-900">See your menu in action</h2>
+      <p className="mb-5 text-base text-slate-600">
+        Send the message in WhatsApp to arrange a walkthrough. Include your preferred time to talk.
+      </p>
+      <DemoLink />
+      {enabled && <CallbackForm />}
+    </section>
+  );
+}
+
+function CallbackForm() {
   const started = useRef(false);
   const inFlight = useRef(false);
   const navigate = useNavigate();
@@ -42,13 +56,7 @@ export default function ContactForm() {
 
     const data = new FormData(e.target);
 
-    // Honeypot: bots fill hidden inputs. Pretend it worked and write nothing.
-    if ((data.get('company') || '').trim() !== '') {
-      navigate('/thank-you');
-      return;
-    }
-    data.delete('company');
-
+    if (data.get('company')) return setError('Please leave the company field blank.');
     if (
       !data.get('restaurantName').trim() ||
       !/^\+?[0-9 ()-]+$/.test(data.get('phone')) ||
@@ -56,17 +64,12 @@ export default function ContactForm() {
       data.get('phone').replace(/\D/g, '').length > 15
     )
       return setError('Check the restaurant name and phone number.');
-    if (!testMode && !leadRateOk()) return setError('Too many attempts. Please try later.');
     const form = e.target;
     inFlight.current = true;
     setSending(true);
     setError('');
 
-    const written = await pushLeadToSheet({
-      ...Object.fromEntries(data),
-      source: 'contact-form',
-    });
-
+    const written = await submitDemo(Object.fromEntries(data));
     inFlight.current = false;
     setSending(false);
 
@@ -80,7 +83,7 @@ export default function ContactForm() {
     track('request_demo');
     track('generate_lead');
     form.reset();
-    navigate('/thank-you');
+    navigate('/thank-you', { state: { accepted: true } });
   }
 
   return (
@@ -94,9 +97,10 @@ export default function ContactForm() {
         }
       }}
       onSubmit={onSubmit}
-      className="relative rounded-3xl border border-slate-200/90 bg-white/95 p-8 shadow-card-hover backdrop-blur"
+      className="mt-6 border-t pt-5"
     >
       <div className="space-y-5">
+        <h3 className="font-bold">Or request a callback</h3>
         <div className="hidden" aria-hidden="true">
           <label htmlFor="company">Company</label>
           <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
@@ -134,9 +138,7 @@ export default function ContactForm() {
           </p>
         ) : (
           <p className="text-center text-xs text-slate-500">
-            {testMode
-              ? 'Test only · No enquiry will be sent.'
-              : 'Your request will be sent directly to our team.'}
+            We will use your contact details to arrange the demo.
           </p>
         )}
       </div>

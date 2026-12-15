@@ -1,3 +1,4 @@
+import { priceLabel } from '../data/knowledge.js';
 import { contact, email, phoneLabel } from '../data/contact.js';
 import Picture from '../components/Picture.jsx';
 import { Link } from 'react-router-dom';
@@ -27,7 +28,7 @@ export default function Footer() {
             <Picture src="/images/logo.png" style={{width:"auto"}} alt="Tap N Bite" className="h-12 mb-5 brightness-0 invert" />
             <p className="max-w-sm text-sm leading-relaxed text-slate-400">
               Turn every table into a smart ordering point. QR menus, live orders, and a floor you can read at a
-              glance — one-time setup, then free to run while we grow.
+              glance.
             </p>
             <div className="mt-7">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 mb-3">Follow us</p>
@@ -123,7 +124,7 @@ export default function Footer() {
               <span className="absolute inline-flex h-full w-full rounded-full bg-brand-500 animate-pulse-ring" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
             </span>
-            No monthly fee during launch
+            India · {priceLabel}
           </p>
         </div>
       </div>

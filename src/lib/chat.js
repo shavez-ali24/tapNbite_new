@@ -2,7 +2,7 @@ import { testMode } from './analytics.js';
 export async function sendChat(messages) {
   if (testMode)
     return {
-      reply: 'Local test only. No message was sent. Try the demo form to simulate a callback request.',
+      reply: 'Chat is unavailable. Please request a demo on WhatsApp.',
       leadSaved: false,
     };
   const r = await fetch('/api/chat', {
@@ -10,6 +10,6 @@ export async function sendChat(messages) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ messages: messages.slice(-24) }),
   });
-  if (!r.ok) throw Error('Chat is unavailable. Please use the demo form or WhatsApp.');
+  if (!r.ok) throw Error('Chat is unavailable. Please request a demo on WhatsApp.');
   return r.json();
 }

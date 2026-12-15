@@ -1,4 +1,4 @@
-import {checkDiscovery} from './geo-check.mjs'
+import { checkDiscovery } from './geo-check.mjs';
 import { verifiedComparisons } from './comparisons.mjs';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { parse } from 'parse5';
@@ -55,6 +55,17 @@ function asset(url) {
 }
 for (const path of paths) {
   const html = read(path === '/' ? 'index.html' : path.slice(1) + '.html');
+  if (!['/', '/404'].includes(path)) assert.equal(read(path.slice(1) + '/index.html'), html, path);
+  assert(
+    !/Test only|No enquiry will be sent|free during launch|no monthly fee|one-time setup charge|Sevenz Restaurant|Winterland Hotel|Flame N Dough|https?:\/\/(localhost|127\.0\.0\.1)/i.test(
+      html,
+    ),
+    path,
+  );
+  assert(html.includes('₹9,999 per year or ₹999 per month per restaurant'), path);
+  if (['/', '/request-demo', '/qr-code-ordering'].includes(path)) {
+    assert(html.includes('data-demo') && !html.includes('name="restaurantName"'), path);
+  }
   const nodes = flatten(parse(html))
     .filter((n) => n.tagName)
     .map((n) => ({
@@ -142,7 +153,7 @@ for (const path of paths) {
     const url = new URL(n.href, base + path);
     verify(url.protocol !== 'http:', 'insecure ' + n.href);
     if (url.origin !== base) continue;
-    if (['/feed.xml','/help.xml','/product.json'].includes(url.pathname)) {
+    if (['/feed.xml', '/help.xml', '/product.json'].includes(url.pathname)) {
       asset(url.pathname);
       continue;
     }

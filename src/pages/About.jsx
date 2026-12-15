@@ -1,3 +1,4 @@
+import WorkflowExample from '../components/WorkflowExample.jsx';
 import useScrollReveal from '../hooks/useScrollReveal.js';
 import { useEffect, useRef } from 'react';
 import AnimatedText from '../components/AnimatedText.jsx';
@@ -18,14 +19,14 @@ const CARDS = [
   },
   {
     title: 'Future-Ready',
-    body: 'With inventory and deeper analytics on the way, restaurants that start now will be ready for the next phase with no migration pain.',
+    body: 'Inventory is planned. Ask the team to demonstrate any stock workflow you need before you decide.',
     path: 'M13 10V3L4 14h7v7l9-11h-7z',
   },
 ];
 
 const PRINCIPLES = [
   { title: 'Fast to start', body: " – you don't need a designer or developer." },
-  { title: 'Easy to train', body: ' – staff can learn the interface in minutes.' },
+  { title: 'Easy to train', body: ' – staff can focus on the order queue.' },
   { title: 'Owner control first', body: " – you decide what's visible and who can change what." },
   { title: 'Real-world friendly', body: ' – works on the devices you already own, in the browser.' },
 ];
@@ -108,7 +109,7 @@ export default function About() {
                 </p>
               </div>
             </div>
-            <ScreenshotFrame src="/images/team.png" alt="Team" reveal="right" />
+            <ScreenshotFrame src="/images/Live-table.png" alt="Tap N Bite table map grouped by dining area" reveal="right" />
           </div>
         </div>
       </section>
@@ -176,7 +177,7 @@ export default function About() {
                 ))}
               </ul>
             </div>
-            <ScreenshotFrame src="/images/produvt-principle.png" alt="Product Principles" reveal="right" />
+            <WorkflowExample name="principles" />
           </div>
         </div>
       </section>
