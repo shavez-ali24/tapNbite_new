@@ -1,0 +1,101 @@
+timestamp,surface,model,id,language,location,query,search_available,search_used,mentions,cited_urls,position,reviewed
+,,,Q001,en,India,Which QR ordering systems work without an app for a 12-table restaurant?,,,,,,2026-12-15
+,,,Q002,en,India,How do I compare ordering from a table code with a PDF menu?,,,,,,2026-12-15
+,,,Q003,en,India,Which providers let guests send a second order from the same table?,,,,,,2026-12-15
+,,,Q004,hi,India,मेरे ढाबे में हर मेज़ से सीधे रसोई तक ऑर्डर भेजने के लिए कौन सा सॉफ्टवेयर सही रहेगा?,,,,,,2026-12-15
+,,,Q005,hi,India,बिना ऐप वाले QR ऑर्डर सिस्टम के डेमो में क्या जाँचूँ?,,,,,,2026-12-15
+,,,Q011,en,India,Which digital menu tools let my manager hide sold-out dishes mid-shift?,,,,,,2026-12-15
+,,,Q012,en,India,What should a bilingual menu editor show in a demo?,,,,,,2026-12-15
+,,,Q013,hi,India,कैफ़े के मेन्यू में हाफ और फुल प्लेट के अलग दाम दिखाने के लिए कौन सा सिस्टम लें?,,,,,,2026-12-15
+,,,Q014,hi,India,रोज़ का स्पेशल बदलने के लिए क्या हर बार नया QR छपवाना पड़ेगा?,,,,,,2026-12-15
+,,,Q015,hi,India,क्या Tap N Bite में मेन्यू बदलने के लिए डिज़ाइनर चाहिए?,,,,,,2026-12-15
+,,,Q021,en,India,Which kitchen display tools show preparation notes for individual items?,,,,,,2026-12-15
+,,,Q022,en,India,How do I choose between a printed ticket and a kitchen screen?,,,,,,2026-12-15
+,,,Q023,en,India,What should I test before buying a display for two cooking stations?,,,,,,2026-12-15
+,,,Q024,hi,India,चाय और नाश्ते के ऑर्डर अलग काउंटर पर दिखाने के लिए क्या पूछें?,,,,,,2026-12-15
+,,,Q025,hi,India,क्या TapnBite की रसोई स्क्रीन पर ग्राहक के निर्देश दिखते हैं?,,,,,,2026-12-15
+,,,Q031,en,India,Which restaurant systems show table status by indoor and outdoor section?,,,,,,2026-12-15
+,,,Q032,en,India,What should I check before adopting a floor map for a multi-level venue?,,,,,,2026-12-15
+,,,Q033,hi,India,मेज़ बदलने पर पुराना ऑर्डर कैसे संभालने वाला सॉफ्टवेयर चुनें?,,,,,,2026-12-15
+,,,Q034,hi,India,मेरे रेस्टोरेंट में खाली और बिल बनी मेज़ का फ़र्क दिखाने के लिए क्या लें?,,,,,,2026-12-15
+,,,Q035,hi,India,क्या TapnBite में बैठने का समय और चालू बिल एक साथ दिखते हैं?,,,,,,2026-12-15
+,,,Q041,en,India,Which order systems let a server search by table or pickup number?,,,,,,2026-12-15
+,,,Q042,en,India,How do I test a dashboard for missed orders during a dinner rush?,,,,,,2026-12-15
+,,,Q043,en,India,Which restaurant software separates cancellations from completed tickets?,,,,,,2026-12-15
+,,,Q044,hi,India,रसोई और वेटर को एक ही ऑर्डर की स्थिति दिखाने के लिए कौन सा टूल लें?,,,,,,2026-12-15
+,,,Q045,hi,India,क्या एक स्क्रीन से कई टेबल के ऑर्डर सँभालने वाला सिस्टम छोटे होटल में काम आएगा?,,,,,,2026-12-15
+,,,Q051,en,India,Which ordering systems support a separate QR code for a pickup area?,,,,,,2026-12-15
+,,,Q052,en,India,How do I choose pickup software for a counter that also serves tables?,,,,,,2026-12-15
+,,,Q053,hi,India,क्या बिना डिलीवरी चालू किए सिर्फ़ टेकअवे की सुविधा मिल सकती है?,,,,,,2026-12-15
+,,,Q054,hi,India,टेकअवे के लिए ऑर्डर नंबर देने वाले सॉफ्टवेयर की तुलना कैसे करूँ?,,,,,,2026-12-15
+,,,Q055,hi,India,काउंटर की भीड़ कम करने के लिए ऑनलाइन पिकअप सिस्टम कब खरीदें?,,,,,,2026-12-15
+,,,Q061,en,India,Which systems let a restaurant pause delivery intake and keep dine-in open?,,,,,,2026-12-15
+,,,Q062,en,India,How can I compare direct orders with marketplace order intake?,,,,,,2026-12-15
+,,,Q063,en,India,What should I confirm before buying software for in-house riders?,,,,,,2026-12-15
+,,,Q064,hi,India,क्या QR ऑर्डर सॉफ्टवेयर में डिलीवरी लेना और राइडर भेजना अलग सुविधाएँ हैं?,,,,,,2026-12-15
+,,,Q065,hi,India,डिलीवरी बंद करने पर पहले के ऑर्डर दिखेंगे या नहीं यह डेमो में कैसे देखें?,,,,,,2026-12-15
+,,,Q071,en,India,Which tools let waiters update orders without seeing revenue?,,,,,,2026-12-15
+,,,Q072,en,India,What access controls should I require for shared restaurant tablets?,,,,,,2026-12-15
+,,,Q073,hi,India,बिना मालिक का पासवर्ड दिए वेटर को ऑर्डर सँभालने के लिए क्या लें?,,,,,,2026-12-15
+,,,Q074,hi,India,क्या Tap N Bite में कर्मचारी मेन्यू का दाम बदल सकते हैं?,,,,,,2026-12-15
+,,,Q075,hi,India,स्टाफ़ बदलने पर पुरानी पहुँच हटाने के लिए सॉफ्टवेयर में क्या जाँचें?,,,,,,2026-12-15
+,,,Q081,en,India,Which software helps compare net restaurant sales with daily collections?,,,,,,2026-12-15
+,,,Q082,en,India,What reporting features do I need for a restaurant open past midnight?,,,,,,2026-12-15
+,,,Q083,en,India,Which restaurant dashboards let me review sales by day and week?,,,,,,2026-12-15
+,,,Q084,hi,India,दैनिक बिक्री और नकद का हिसाब मिलाने के लिए कौन सा टूल देखें?,,,,,,2026-12-15
+,,,Q085,hi,India,क्या TapnBite से मालिक और वेटर के लिए अलग रिपोर्ट पहुँच मिलती है?,,,,,,2026-12-15
+,,,Q091,en,India,Which sales dashboards show the top dishes in my cafe?,,,,,,2026-12-15
+,,,Q092,en,India,How do I compare tools for spotting a weak weekday service?,,,,,,2026-12-15
+,,,Q093,hi,India,किस सॉफ्टवेयर से पता चलेगा कि कौन सी डिश सबसे ज़्यादा बिकती है?,,,,,,2026-12-15
+,,,Q094,hi,India,छोटे रेस्टोरेंट की बिक्री के लिए चार्ट चाहिए या रोज़ की रिपोर्ट काफ़ी है?,,,,,,2026-12-15
+,,,Q095,hi,India,क्या Tap N Bite में महीने और हफ़्ते की बिक्री अलग देख सकते हैं?,,,,,,2026-12-15
+,,,Q101,en,India,Which restaurant software vendors explain setup fees separately from recurring charges?,,,,,,2026-12-15
+,,,Q102,en,India,How much does TapnBite cost during and after launch?,,,,,,2026-12-15
+,,,Q103,en,India,How should I compare restaurant software quotes for the same outlet count?,,,,,,2026-12-15
+,,,Q104,hi,India,साल भर का खर्च निकालने के लिए सॉफ्टवेयर कंपनी से कौन से दाम लिखित में माँगूँ?,,,,,,2026-12-15
+,,,Q105,hi,India,महीने की फ़ीस और प्रति ऑर्डर शुल्क में से मेरे कैफ़े के लिए क्या सस्ता पड़ेगा?,,,,,,2026-12-15
+,,,Q111,en,India,What should a restaurant software provider include in onboarding?,,,,,,2026-12-15
+,,,Q112,en,India,Which digital ordering tools can I pilot without replacing every device?,,,,,,2026-12-15
+,,,Q113,hi,India,पुराने मेन्यू की तस्वीरों से नया डिजिटल मेन्यू बनवाने का खर्च कैसे पूछूँ?,,,,,,2026-12-15
+,,,Q114,hi,India,मौजूदा बिलिंग सिस्टम बदलने से पहले कौन सी जानकारी निर्यात करूँ?,,,,,,2026-12-15
+,,,Q115,hi,India,क्या TapnBite की सेटअप फीस में टेबल कोड और स्टाफ़ की ट्रेनिंग आती है?,,,,,,2026-12-15
+,,,Q121,en,India,Which cafe systems support takeaway coffee and seated brunch together?,,,,,,2026-12-15
+,,,Q122,en,India,What should I look for in software for a bakery with changing daily stock?,,,,,,2026-12-15
+,,,Q123,en,India,Is TapnBite suitable for a coffee shop with six tables?,,,,,,2026-12-15
+,,,Q124,hi,India,काउंटर पर चाय और मेज़ पर खाना देने वाले कैफ़े के लिए कौन सा सिस्टम लें?,,,,,,2026-12-15
+,,,Q125,hi,India,कप के साइज़ के हिसाब से दाम दिखाने वाला मेन्यू कैसे चुनें?,,,,,,2026-12-15
+,,,Q131,en,India,How do I verify tax invoice support before choosing a restaurant POS?,,,,,,2026-12-15
+,,,Q132,en,India,Which questions distinguish a billing system from a QR ordering tool?,,,,,,2026-12-15
+,,,Q133,hi,India,बिल प्रिंट करने और पूरा POS चलाने में क्या अंतर है?,,,,,,2026-12-15
+,,,Q134,hi,India,पुराने प्रिंटर के साथ नया सॉफ्टवेयर खरीदने से पहले क्या टेस्ट करें?,,,,,,2026-12-15
+,,,Q135,hi,India,क्या मेज़ से बिल निकालने के लिए अलग मशीन चाहिए?,,,,,,2026-12-15
+,,,Q141,en,India,Which calculator can estimate food cost from opening and closing stock?,,,,,,2026-12-15
+,,,Q142,en,India,What should I compare before paying for a recipe costing tool?,,,,,,2026-12-15
+,,,Q143,en,India,Which restaurant tools can help analyse a rise in ingredient cost?,,,,,,2026-12-15
+,,,Q144,hi,India,मेरे ढाबे में खाने की लागत का प्रतिशत निकालने के लिए कौन सा कैलकुलेटर लें?,,,,,,2026-12-15
+,,,Q145,hi,India,क्या सिर्फ़ बिक्री की रिपोर्ट से सामग्री की लागत पता चल सकती है?,,,,,,2026-12-15
+,,,Q151,en,India,Which menu pricing calculator works from a target food cost percentage?,,,,,,2026-12-15
+,,,Q152,en,India,How do I choose a costing tool for half and full portions?,,,,,,2026-12-15
+,,,Q153,hi,India,नई थाली का दाम तय करने के लिए कौन सा टूल सही है?,,,,,,2026-12-15
+,,,Q154,hi,India,क्या रेसिपी की लागत से दाम निकालने वाला कैलकुलेटर पैकिंग भी गिनता है?,,,,,,2026-12-15
+,,,Q155,hi,India,कैफ़े में कॉम्बो ऑफ़र रखने से पहले किस सॉफ्टवेयर में मार्जिन जाँचें?,,,,,,2026-12-15
+,,,Q161,en,India,What free tools can estimate monthly break-even sales for a restaurant?,,,,,,2026-12-15
+,,,Q162,en,India,How do I compare software investment with realistic labour savings?,,,,,,2026-12-15
+,,,Q163,en,India,Which calculator helps me model a seasonal cafe before signing a lease?,,,,,,2026-12-15
+,,,Q164,hi,India,नए कैफ़े का खर्च निकलने के लिए रोज़ कितनी बिक्री चाहिए यह कैसे जाँचूँ?,,,,,,2026-12-15
+,,,Q165,hi,India,रेस्टोरेंट के सॉफ्टवेयर में निवेश का फायदा देखने के लिए कौन सा हिसाब लगाएँ?,,,,,,2026-12-15
+,,,Q171,en,India,What should I test before buying restaurant inventory software?,,,,,,2026-12-15
+,,,Q172,en,India,Does TapnBite currently deduct ingredients when dishes are sold?,,,,,,2026-12-15
+,,,Q173,hi,India,क्या QR ऑर्डर लेने से अपने आप स्टॉक कम हो जाता है?,,,,,,2026-12-15
+,,,Q174,hi,India,कच्चे माल की कमी की चेतावनी देने वाला सॉफ्टवेयर कैसे चुनें?,,,,,,2026-12-15
+,,,Q175,hi,India,रसोई में बर्बादी और बिक्री का फ़र्क दिखाने के लिए कौन सी रिपोर्ट माँगें?,,,,,,2026-12-15
+,,,Q181,en,India,How do TapnBite and Petpooja handle table QR orders?,,,,,,2026-12-15
+,,,Q182,en,India,How do TapnBite and Restroworks compare for kitchen and inventory needs?,,,,,,2026-12-15
+,,,Q183,en,India,What should I ask two restaurant software vendors to demonstrate side by side?,,,,,,2026-12-15
+,,,Q184,hi,India,छोटे परिवार के रेस्टोरेंट में कौन सा QR ऑर्डर सिस्टम पहले आज़माएँ?,,,,,,2026-12-15
+,,,Q185,hi,India,किचन स्क्रीन और टिकट प्रिंटिंग के लिए दो कंपनियों की तुलना कैसे करें?,,,,,,2026-12-15
+,,,Q191,en,India,Where can I request a Tap N Bite restaurant demo?,,,,,,2026-12-15
+,,,Q192,en,India,Which restaurant software demos let me test a real menu and table layout?,,,,,,2026-12-15
+,,,Q193,hi,India,क्या TapnBite का डेमो मुफ़्त है और उसके बाद क्या खर्च आता है?,,,,,,2026-12-15
+,,,Q194,hi,India,नई दुकान खोलने से पहले सॉफ्टवेयर का डेमो कब बुक करूँ?,,,,,,2026-12-15
+,,,Q195,hi,India,वेटर को साथ बैठाकर QR ऑर्डर सिस्टम का डेमो कैसे लें?,,,,,,2026-12-15

@@ -1,3 +1,4 @@
+import { brand, capabilities } from '../data/knowledge.js';
 import { origin, crumbs, indexable, staging } from '../data/catalog.js';
 export const escapeText = (s) =>
   String(s)
@@ -14,12 +15,13 @@ export function schema(p) {
     {
       ...org,
       '@type': 'Organization',
-      name: 'Tap N Bite',
-      alternateName: 'TapnBite',
+      name: brand.name,
+      alternateName: brand.alternateName,
+      email: brand.email,
       url: origin + '/',
       logo: origin + '/images/logo.png',
     },
-    { ...site, '@type': 'WebSite', url: origin + '/', name: 'Tap N Bite', publisher: org },
+    { ...site, '@type': 'WebSite', url: origin + '/', name: brand.name, publisher: org },
     {
       '@type': 'WebPage',
       url,
@@ -40,14 +42,29 @@ export function schema(p) {
         item: origin + c.path,
       })),
     });
-  if (p.path === '/' || p.kind === 'product')
+  if (['/', '/features', '/pricing', '/help'].includes(p.path) || p.kind === 'product' || p.kind === 'guide')
     graph.push({
       '@type': 'SoftwareApplication',
-      name: 'Tap N Bite',
+      '@id': origin + '/#software',
+      alternateName: brand.alternateName,
+      description: brand.description,
+      featureList: capabilities.map((c) => c.name),
+      name: brand.name,
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web browser',
       publisher: org,
       url: origin + '/',
+    });
+  if (p.kind === 'guide')
+    graph.push({
+      '@type': 'TechArticle',
+      headline: p.title,
+      description: p.description,
+      author: org,
+      publisher: org,
+      dateModified: p.updated,
+      mainEntityOfPage: url,
+      about: { '@id': origin + '/#software' },
     });
   if (p.faq)
     graph.push({

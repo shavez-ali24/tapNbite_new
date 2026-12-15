@@ -1,3 +1,4 @@
+import { generateDiscovery } from './scripts/discovery.mjs';
 import { verifiedComparisons } from './scripts/comparisons.mjs';
 import { defineConfig } from 'vite';
 import { articles } from './src/data/articles.js';
@@ -30,10 +31,26 @@ export default defineConfig(({ mode }) => ({
     {
       name: 'static-status',
       configureServer(server) {
+        const files = new Map();
+        generateDiscovery({
+          origin: 'https://tapnbite.com',
+          staging: true,
+          emit: (path, value) => files.set('/' + path, value),
+          escapeText: (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
+        });
         server.middlewares.use(async (req, res, next) => {
           res.setHeader('X-Robots-Tag', 'noindex');
-          if (!req.headers.accept?.includes('text/html') || req.method !== 'GET') return next();
           const { pathname } = new URL(req.url, 'http://localhost');
+          if (files.has(pathname) && ['GET', 'HEAD'].includes(req.method)) {
+            const mime = pathname.endsWith('.xml')
+              ? 'application/rss+xml'
+              : pathname.endsWith('.json')
+                ? 'application/json'
+                : 'text/plain';
+            res.setHeader('Content-Type', mime + ';charset=utf-8');
+            return res.end(files.get(pathname));
+          }
+          if (!req.headers.accept?.includes('text/html') || req.method !== 'GET') return next();
           if (pathname.startsWith('/@') || pathname.includes('.') || pathname.startsWith('/src/'))
             return next();
           try {

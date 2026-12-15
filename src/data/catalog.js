@@ -1,9 +1,10 @@
+import { brand, faq, help, guides } from './knowledge.js';
 import { products } from './products.js';
 import { articles } from './articles.js';
 import { tools } from './calculators.js';
 export const previews = import.meta.env.DEV || import.meta.env.MODE === 'review';
 export const staging = previews || import.meta.env.MODE === 'staging';
-export const origin = import.meta.env.VITE_SITE_URL || 'https://tapnbite.com';
+export const origin = import.meta.env.VITE_SITE_URL || brand.url;
 if (!staging && origin !== 'https://tapnbite.com') throw Error('Use staging mode for other domains');
 export const posts = articles.filter((a) => previews || (a.status === 'published' && a.published));
 for (const post of posts) {
@@ -81,23 +82,12 @@ const base = [
       ]
     : []),
 ].map(([path, title, description]) => ({ path, title, description }));
-base.find((p) => p.path === '/faq').faq = [
-  [
-    'Can I keep paper menus?',
-    'Yes. Keep copies available for guests who prefer them or have no connection. Agree how the server will communicate verbal orders to the kitchen.',
-  ],
-  [
-    'Can guests place orders after closing?',
-    'Mark the restaurant closed to block new orders while keeping the menu visible.',
-  ],
-  ['Who can view revenue?', 'Sales reports are for administrators. Staff accounts can update orders.'],
-  [
-    'What will setup cost?',
-    'The team confirms the one-time charge during the demo. The software is free to run during launch. See Pricing for what is included.',
-  ],
-];
+Object.assign(
+  base.find((p) => p.path === '/faq'),
+  { faq, links: ['/help', '/help/buying-checks'] },
+);
 export const comparisons = __VERIFIED_COMPARISONS__;
-export const pages = [...base, ...products, ...tools, ...comparisons, ...posts];
+export const pages = [...base, help, ...guides, ...products, ...tools, ...comparisons, ...posts];
 export const lookup = (path) => pages.find((p) => p.path === path);
 export const indexable = (p) =>
   !['/thank-you', '/404'].includes(p.path) && p.status !== 'draft' && p.path !== '/locations';

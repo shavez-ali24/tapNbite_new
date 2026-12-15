@@ -1,8 +1,10 @@
+import { contact, email, phoneLabel } from '../data/contact.js';
 import Picture from '../components/Picture.jsx';
 import { Link } from 'react-router-dom';
 import { Clock, Instagram, Mail, Phone, WhatsApp } from './icons.jsx';
 
 const QUICK_LINKS = [
+  { to: '/help', label: 'Product help' },
   { to: '/resources', label: 'Resources' },
   { to: '/tools', label: 'Calculators' },
   { to: '/compare', label: 'Compare software' },
@@ -40,7 +42,7 @@ export default function Footer() {
                   <Instagram />
                 </a>
                 <a
-                  href="https://wa.me/919286617017"
+                  href={contact.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-slate-300 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#25D366] hover:text-white hover:ring-transparent"
@@ -56,7 +58,7 @@ export default function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 mb-5">Quick Links</h3>
             <ul className="space-y-3.5 text-sm">
               {QUICK_LINKS.map((link) => (
-                <li key={link.to} data-reveal="left">
+                <li key={link.to}>
                   <Link
                     to={link.to}
                     className="group inline-flex items-center gap-2 text-slate-300 transition-colors hover:text-white"
@@ -74,26 +76,26 @@ export default function Footer() {
             <ul className="space-y-3.5 text-sm text-slate-300">
               <li>
                 <a
-                  href="mailto:Contact@tapnbite.com"
+                  href={contact.mail}
                   className="inline-flex items-center gap-3 transition-colors hover:text-white"
                 >
                   <span className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-white/5 text-brand-400 ring-1 ring-white/10">
                     <Mail className="h-4 w-4" />
                   </span>
-                  Contact@tapnbite.com
+                  {email}
                 </a>
               </li>
               <li>
-                <a href="tel:+919286617017" className="inline-flex items-center gap-3 transition-colors hover:text-white">
+                <a href={contact.call} className="inline-flex items-center gap-3 transition-colors hover:text-white">
                   <span className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-white/5 text-brand-400 ring-1 ring-white/10">
                     <Phone className="h-4 w-4" />
                   </span>
-                  +91 92866 17017
+                  {phoneLabel}
                 </a>
               </li>
               <li>
                 <a
-                  href="https://wa.me/919286617017"
+                  href={contact.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 transition-colors hover:text-white"
@@ -101,7 +103,7 @@ export default function Footer() {
                   <span className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-[#25D366]/15 text-[#25D366] ring-1 ring-[#25D366]/25">
                     <WhatsApp className="h-4 w-4" />
                   </span>
-                  WhatsApp +91 92866 17017
+                  WhatsApp {phoneLabel}
                 </a>
               </li>
               <li className="inline-flex items-center gap-3 text-slate-400">

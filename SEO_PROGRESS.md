@@ -19,7 +19,7 @@ Branch SEO. Starting and current HEAD 53f4943. Existing package changes preserve
 - [x] 11 Completed local performance work. Split routes, local fonts, responsive assets, reduced motion, GSAP visibility, compression and caching templates. See 13 for measured results.
 - [x] 12 Completed local Search Console preparation and read-only integration. Verification and indexing inspection require external access and released URLs.
 - [x] 13 Completed integration code and guides. GA4 or GTM, optional Clarity, consent controls, campaign allowlist, lead events and failure handling. Reseller event reserved. Live measurement requires external access.
-- [x] 14 Completed local conversion paths, onboarding, pricing navigation, form validation, simulated success and failure, duplicate and spam checks, WhatsApp guards and mock chat. Previous numbers conflict. Existing public digits retained pending confirmation.
+- [x] 14 Completed local conversion paths, onboarding, pricing navigation, form validation, simulated success and failure, duplicate and spam checks, native contact links and mock chat. WhatsApp and phone use the supplied +91 92866 17017.
 - [x] 15 Completed tracker and outreach templates. Eligibility review in progress. Unknown commercial terms explicitly unverified. No outreach.
 - [x] 16 Completed local checks, report scripts, optional live checks and manual CI template. No schedules or delivery enabled.
 - [x] 17 Completed private local dashboard. Aggregate outcome imports and optional Google reads. Missing data stays absent. No public dashboard route.
@@ -53,3 +53,11 @@ Use port 5175 for draft content and port 4173 for the production-format HTML. Mo
 - [x] Checked the two comparison records against vendor feature and pricing pages. Added visible disclosures, source dates and pricing scope. Removed screenshots from comparative content and retired two branded aliases.
 - [x] Added record eligibility and static HTML checks. See [sources and rights-review flags](docs/seo/05-COMPETITOR-RESEARCH.md).
 - [ ] Reconfirm current terms and rights before any public release. Other vendor candidates remain internal research.
+
+## 15 December 2026 · answer content and discovery
+
+- [x] Native contact links, responsive guide actions and browser checks for default navigation
+- [x] [Discovery audit](docs/seo/GEO_STRATEGY.md), structured product data, optional text indexes and five help guides with RSS
+- [x] [Owner research](docs/seo/AEO_STRATEGY.md), 200 questions, 100 bilingual benchmark entries, manual templates and offline tests
+- [x] [Visibility reporting](docs/seo/AI_VISIBILITY_REPORT.md), consent-dependent attribution and [90-day plan](docs/seo/AI_90_DAY_ROADMAP.md)
+- [ ] Live provider results, real lead delivery, publication and outreach remain untested or pending approval.

@@ -1,3 +1,4 @@
+import {contact,email,phoneLabel} from '../data/contact.js';
 import useScrollReveal from '../hooks/useScrollReveal.js';
 import Picture from '../components/Picture.jsx';
 import { useEffect, useRef } from 'react';
@@ -8,7 +9,7 @@ import AnimatedText from '../components/AnimatedText.jsx';
 import TiltCard from '../components/TiltCard.jsx';
 import StatsBand from '../components/StatsBand.jsx';
 import OrderFlowDemo from '../components/OrderFlowDemo.jsx';
-import { ChevronRight, Clock, Mail, Phone } from '../components/icons.jsx';
+import { ChevronRight, Clock, Mail, Phone, WhatsApp } from '../components/icons.jsx';
 import { Badge, FaqItem, IconTile } from '../components/ui.jsx';
 import { EASE, ScrollTrigger, gsap, parallax, prefersReducedMotion } from '../lib/animate.js';
 
@@ -363,26 +364,9 @@ export default function Home() {
                 required.
               </p>
               <div className="space-y-3">
-                <ContactRow icon={<Mail />} label="Email">
-                  <a
-                    href="mailto:Contact@tapnbite.com"
-                    className="font-medium text-slate-800 transition-colors hover:text-brand-600"
-                  >
-                    Contact@tapnbite.com
-                  </a>
-                </ContactRow>
-                <ContactRow icon={<Phone />} label="Call or WhatsApp">
-                  <p className="font-medium text-slate-800">
-                    <a
-                      href="https://wa.me/919286617017"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="transition-colors hover:text-brand-600"
-                    >
-                      +91 92866 17017
-                    </a>
-                  </p>
-                </ContactRow>
+                <ContactRow icon={<Mail />} label="Email" href={contact.mail}>{email}</ContactRow>
+                <ContactRow icon={<Phone />} label="Call" href={contact.call}>{phoneLabel}</ContactRow>
+                <ContactRow icon={<WhatsApp />} label="WhatsApp" href={contact.whatsapp}>Chat on WhatsApp</ContactRow>
                 <ContactRow icon={<Clock />} label="Support Hours">
                   <p className="font-medium text-slate-800">9:00 AM – 9:00 PM (local time)</p>
                 </ContactRow>
@@ -399,16 +383,17 @@ export default function Home() {
   );
 }
 
-function ContactRow({ icon, label, children }) {
+function ContactRow({ icon, label, children, href }) {
+  const Tag = href ? 'a' : 'div';
   return (
-    <div className="group flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-card">
+    <Tag href={href} target={href===contact.whatsapp?"_blank":undefined} rel={href===contact.whatsapp?"noopener noreferrer":undefined} className="group flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-card">
       <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-ember-500 text-white shadow-md shadow-brand-500/25">
         {icon}
       </div>
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{label}</p>
-        {children}
+        <div className="font-medium text-slate-800 [overflow-wrap:anywhere]">{children}</div>
       </div>
-    </div>
+    </Tag>
   );
 }

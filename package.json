@@ -15,7 +15,7 @@
     "prebuild": "node scripts/images.mjs",
     "generate:sitemap": "npm run build",
     "check:seo": "node scripts/check.mjs",
-    "test:seo": "node --test scripts/*.test.mjs && npm run build && npm run check:seo",
+    "test:seo": "node --test scripts/*.test.mjs && npm run build && npm run check:seo && npm run test:ai",
     "audit:seo": "npm run test:seo && npm run analyze",
     "analyze": "node scripts/analyze.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
@@ -23,7 +23,13 @@
     "report": "node scripts/report.mjs",
     "check:links": "npm run check:seo",
     "check:metadata": "npm run check:seo",
-    "check:schema": "npm run check:seo"
+    "check:schema": "npm run check:seo",
+    "ai:weekly": "python3 -B scripts/ai_benchmark.py weekly",
+    "ai:monthly": "python3 -B scripts/ai_benchmark.py monthly",
+    "ai:import": "python3 -B scripts/ai_benchmark.py import",
+    "ai:api": "python3 -B scripts/ai_benchmark.py api",
+    "ai:validate": "python3 -B scripts/ai_benchmark.py validate",
+    "test:ai": "python3 -B -m unittest discover -s scripts -p 'test_ai*.py' && npm run ai:validate"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",

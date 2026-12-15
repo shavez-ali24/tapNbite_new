@@ -19,6 +19,6 @@ Use release/tapnbite-hostinger-node.zip in the Node.js Web App importer. It cont
 
 ## Behaviour and limits
 
-Both archives enable contact actions only on https://tapnbite.com. Other origins stay in simulated mode. The contact form preserves the existing direct public Apps Script endpoint. The endpoint can be read by visitors on the live site. Ensure it accepts writes only, validates input and has appropriate abuse controls. The packaging command requires VITE_SHEET_WEBHOOK_URL in the local build environment. Keep private credentials out of every VITE setting.
+Phone, email and WhatsApp links work on all origins. Both archives enable live demo submissions only on https://tapnbite.com. Other origins simulate form submissions. The contact form preserves the existing direct public Apps Script endpoint. The endpoint can be read by visitors on the live site. Ensure it accepts writes only, validates input and has appropriate abuse controls. The packaging command requires VITE_SHEET_WEBHOOK_URL in the local build environment. Keep private credentials out of every VITE setting.
 
 The local browser test simulates Sheet failure and success, intercepts WhatsApp, and never contacts a customer or Google. Live Sheet permissions and Hostinger-specific behaviour remain unverified. Analytics stays disabled until real IDs and consent settings are configured and the archives are rebuilt. Chatbot hosting was excluded from this task. The existing widget remains and needs its existing /api/chat backend for live replies. Draft articles and regional research remain excluded.

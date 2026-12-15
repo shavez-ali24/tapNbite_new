@@ -40,7 +40,7 @@ const inputs = [
   '.htaccess',
   'robots.txt',
   'sitemap.xml',
-  'feed.xml',
+  'feed.xml','help.xml','product.json',...['llms.txt','llms-full.txt'].filter(f=>existsSync(out+'/'+f)),
   'google375971aa549f584b.html',
   ...routes.paths.map((p) => (p === '/' ? 'index.html' : p.slice(1) + '.html')),
 ];

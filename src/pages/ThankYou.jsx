@@ -1,3 +1,4 @@
+import {contact} from '../data/contact.js';
 import useScrollReveal from '../hooks/useScrollReveal.js';
 import {useTestMode} from '../lib/analytics.js';
 import { useEffect, useRef } from 'react';
@@ -90,7 +91,7 @@ export default function ThankYou() {
         <p className="mt-6 text-sm text-slate-500">
           Need something urgently? Message us on{' '}
           <a
-            href="https://wa.me/919286617017"
+            href={contact.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-[#128C7E] underline decoration-[#25D366]/40 underline-offset-2 transition-colors hover:text-[#25D366]"

@@ -1,3 +1,4 @@
+import {generateDiscovery} from './discovery.mjs'
 import { build } from 'vite';
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -50,7 +51,7 @@ if (
   'google-site-verification: google375971aa549f584b.html'
 )
   throw Error('Google token changed');
-emit('routes.json', JSON.stringify({ paths, redirects, staging }));
+emit('routes.json', JSON.stringify({ paths, redirects, staging, llms: process.env.GENERATE_LLMS !== 'false' }));
 const xml = '<?xml version="1.0" encoding="UTF-8"?>';
 const urls = pages.filter(indexable);
 if (urls.length > 50000) throw Error('Split sitemap and generate an index');
@@ -71,7 +72,7 @@ emit(
       .join('\n') +
     '</urlset>',
 );
-emit('robots.txt', 'User-agent: *\nAllow: /\n' + (staging ? '' : 'Sitemap: ' + origin + '/sitemap.xml\n'));
+generateDiscovery({origin,staging,emit,escapeText})
 emit(
   'feed.xml',
   xml +
