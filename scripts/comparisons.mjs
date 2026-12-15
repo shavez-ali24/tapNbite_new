@@ -12,7 +12,7 @@ const records = [
       'Petpooja describes a guest scanning a table code and confirming the order with a one-time password. Its point-of-sale system then sends the order ticket to the kitchen.',
     source: 'https://www.petpooja.com/poss/scan-and-order',
     pricing:
-      'Petpooja lists QR ordering and a kitchen display in both Growth and Scale under Operations Manager. The listed prices exclude tax. Ask which plan, billing period and equipment apply to your outlet.',
+      'Petpooja lists QR ordering and a kitchen display on its pricing page. Ask which plan covers each feature, what equipment is required and how tax applies.',
     pricingSource: 'https://www.petpooja.com/poss/pricing',
     test: 'Order a starter, then add a second dish from the same table. Ask the kitchen team to identify each round and show where the table number appears. Check which steps require a phone confirmation.',
   },

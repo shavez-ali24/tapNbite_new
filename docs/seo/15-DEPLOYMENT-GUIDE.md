@@ -1,11 +1,11 @@
 # Release checklist for a future authorised deployment
 
-No deployment or submission has been made. A local production-format build still simulates enquiries by default.
+No deployment or submission has been made. Static builds use WhatsApp for demos.
 
 - [ ] Obtain explicit release permission. Record current live release, copy hosting rules and define rollback owner. Confirm the real host, TLS termination, apex redirects and Apache or Netlify routing support.
 - [ ] Verify public number and chat contact, commercial terms, customer name permissions, screenshots, typical onboarding time and country coverage. Review every comparison against current vendor sources. Remove or revise unsupported claims.
 - [ ] Configure the intended Sheets endpoint and server chat function in a protected environment. A static upload alone cannot run the function. Validate success and failure with a separate test Sheet and approved mock provider. Review access, spam limits and the model’s data handling.
-- [ ] Use VITE_SITE_URL=https://tapnbite.com. Set VITE_DEMO_PREVIEW=false for authorised real enquiries only. Keep analytics false until consent, privacy and tag review are complete. Never deploy .env files, .seo, server source as static files, repository archives or docs.
+- [ ] Use VITE_SITE_URL=https://tapnbite.com. For the Node callback option follow HOSTINGER.md. VITE_DEMO_PREVIEW does not enable the callback endpoint. Keep analytics false until consent, privacy and tag review are complete. Never deploy .env files, .seo, server source as static files, repository archives or docs.
 - [ ] Run npm ci, npm run audit:seo, npm run test:browser and npm run lighthouse. Check dist/routes.json has staging false, no drafts and exact verification content. Use the build command without staging or review arguments.
 - [ ] Protect staging with authentication. Use staging mode for isolated previews. Never expose private pages using robots rules alone.
 - [ ] Publish only the approved dist output with hidden hosting files. Deploy the function separately where supported. Verify Apache AllowOverride, mod_rewrite, DirectorySlash behaviour and ErrorDocument, or Netlify clean URLs and redirects. Retain the prior version for rollback.

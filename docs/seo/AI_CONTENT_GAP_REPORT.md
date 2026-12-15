@@ -4,7 +4,7 @@ The 200 questions map to existing destinations. A route match alone does not est
 
 | Priority | Need | Current evidence | Next decision |
 |---|---|---|---|
-| 1 | First-year cost | Launch terms and a cost calculator are available. Setup amount and later terms are undisclosed. | Obtain a dated quote policy before giving figures. |
+| 1 | First-year cost | India software costs ₹9,999 per year or ₹999 per month per restaurant. | Confirm setup and applicable taxes before giving an invoice total. |
 | 1 | Hindi onboarding | Hindi research questions exist. The operating guides are in English. | Validate vocabulary and test a first-service walkthrough with Hindi speakers. |
 | 1 | Billing, payment and integration requirements | Buying guide asks for demonstrations. Specific compatibility remains unverified. | Obtain supported versions and reproducible examples or keep claims on hold. |
 | 2 | Stock control | Menu availability is documented. Stock automation is unverified. | Keep inventory claims unpublished pending release evidence. |

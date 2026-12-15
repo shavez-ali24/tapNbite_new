@@ -3,8 +3,8 @@ import { ChatBubble, Close, Refresh, Send } from './icons.jsx';
 import { track } from '../lib/analytics.js';
 
 const GREETING =
-  "Hi, I'm Ryan from Tap N Bite. We're onboarding restaurants right now and going " +
-  'live takes about 15 minutes — the demo is free, no obligation.\n\nWhat kind of ' +
+  "Hi, I'm Ryan from Tap N Bite. We can show you how QR ordering works. " +
+  'The demo is free, no obligation.\n\nWhat kind of ' +
   'place are you running, and how are you taking table orders at the moment?';
 
 const SUGGESTIONS = [
@@ -227,8 +227,7 @@ export default function ChatWidget() {
         </form>
 
         <p className="bg-white px-4 pb-3 text-[11px] leading-snug text-slate-400">
-          AI assistant — may be imprecise. Details you share here are sent to our team so they can contact you. Prefer
-          to talk now?{' '}
+          AI answers may be inaccurate. To request a demo, contact the team directly.{' '}
           <a
             href="https://wa.me/919286617017"
             target="_blank"

@@ -31,9 +31,9 @@ Tap N Bite publishes these pages and sells one of the products compared. The sco
 
 | Public comparison | Product evidence | Pricing evidence |
 |---|---|---|
-| /compare/tapnbite-vs-petpooja | [Petpooja ordering guide](https://www.petpooja.com/poss/scan-and-order) describes a table scan, guest confirmation and kitchen ticket delivery. Removed the inference that every setup prints the ticket. | [Petpooja pricing](https://www.petpooja.com/poss/pricing) lists QR ordering and kitchen display under Operations Manager Growth and Scale with prices before tax. No annualised or numeric comparison because billing period, equipment and net costs require a matching quote. |
+| /compare/tapnbite-vs-petpooja | [Petpooja ordering guide](https://www.petpooja.com/poss/scan-and-order) describes a table scan, guest confirmation and kitchen ticket delivery. Removed the inference that every setup prints the ticket. | [Petpooja pricing](https://www.petpooja.com/poss/pricing) lists QR ordering and kitchen display. Plan eligibility and taxes need a current quote. No annualised or numeric comparison because billing period, equipment and net costs require a matching quote. |
 | /compare/tapnbite-vs-restroworks | [Restroworks product overview](https://www.restroworks.com/llm-info/) lists QR ordering, a kitchen display and inventory management. No assumptions about stock deductions after a cancellation or specific package entitlements. | [Restroworks pricing](https://www.restroworks.com/pricing/) explains quoting by modules, locations and hardware reuse. No public fixed price inferred. |
-| Tap N Bite on both pages | [Features](../../src/pages/Features.jsx) documents table-specific ordering, kitchen notes and planned inventory. | [Pricing](../../src/pages/Pricing.jsx) describes a setup fee and launch-period terms. No invented price or savings claim. |
+| Tap N Bite on both pages | [Features](../../src/pages/Features.jsx) documents table-specific ordering, kitchen notes and planned inventory. | [Pricing](../../src/pages/Pricing.jsx) shows the approved India price of ₹9,999 per year or ₹999 per month per restaurant. Setup and tax treatment remain unconfirmed. No invented price or savings claim. |
 
 ## Trademark and copyright review flags
 

@@ -16,6 +16,8 @@ export function checkDiscovery(output) {
   const data = JSON.parse(read('product.json'));
   assert.equal(data.name, brand.name);
   assert.equal(data.pricing, brand.pricing);
+  assert(data.pricing.includes('₹9,999 per year or ₹999 per month per restaurant'));
+  assert.deepEqual(JSON.parse(read('demo-config.json')), {enabled:false});
   assert.deepEqual(
     data.features.map((f) => f.url),
     capabilities.map((c) => brand.url + c.path),

@@ -5,19 +5,12 @@ import { loadEnv } from 'vite';
 import assert from 'node:assert/strict';
 
 const env = loadEnv('production', process.cwd(), 'VITE_');
-// This is the existing public, write-only Apps Script deployment. Never substitute a private token.
-const endpoint = env.VITE_SHEET_WEBHOOK_URL;
-assert(
-  /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint || ''),
-  'Set VITE_SHEET_WEBHOOK_URL to a public Apps Script /exec URL before packaging.',
-);
 const out = '.seo/hostinger';
 const childEnv = {
   ...process.env,
   TNB_HOSTINGER_BUILD: '1',
   VITE_DEMO_PREVIEW: 'false',
   VITE_SITE_URL: 'https://tapnbite.com',
-  VITE_SHEET_WEBHOOK_URL: endpoint,
 };
 for (const args of [['scripts/build.mjs', 'production'], ['scripts/check.mjs']]) {
   execFileSync(process.execPath, args, { stdio: 'inherit', env: childEnv });
@@ -26,12 +19,12 @@ const read = (f) => readFileSync(out + '/' + f, 'utf8');
 const routes = JSON.parse(read('routes.json'));
 assert(!routes.staging && !routes.paths.includes('/locations'));
 assert(!read('request-demo.html').includes('Test only'));
-assert(read('request-demo.html').includes('Your request will be sent directly'));
+assert(read('request-demo.html').includes('Request a demo on WhatsApp'));
 const js = readdirSync(out + '/assets')
   .filter((f) => f.endsWith('.js'))
   .map((f) => read('assets/' + f))
   .join('\n');
-assert(js.includes(endpoint), 'Form endpoint missing');
+assert(!js.includes('script.google.com'), 'Sheet endpoint exposed');
 assert(
   !/sk-[a-z0-9]{24,}|Bearer [a-z0-9_-]{24,}|BEGIN [A-Z ]*PRIVATE KEY|api\.deepseek\.com/i.test(js),
   'Unexpected private credential or provider detected',
@@ -39,9 +32,15 @@ assert(
 const inputs = [
   '.htaccess',
   'robots.txt',
+  'font-licenses.txt',
+  'demo-config.json',
   'sitemap.xml',
-  'feed.xml','help.xml','product.json',...['llms.txt','llms-full.txt'].filter(f=>existsSync(out+'/'+f)),
+  'feed.xml',
+  'help.xml',
+  'product.json',
+  ...['llms.txt', 'llms-full.txt'].filter((f) => existsSync(out + '/' + f)),
   'google375971aa549f584b.html',
+  ...routes.paths.filter((p) => p !== '/' && p !== '/404').map((p) => p.slice(1) + '/index.html'),
   ...routes.paths.map((p) => (p === '/' ? 'index.html' : p.slice(1) + '.html')),
 ];
 for (const folder of ['images', 'assets', 'optimized']) {
@@ -68,7 +67,7 @@ console.log(
 // A self-contained alternative for a Hostinger Node web app, without any dev dependencies.
 const { copyFileSync, mkdtempSync, writeFileSync } = await import('node:fs');
 const staging = mkdtempSync(resolve('.seo/node-package-'));
-const files = inputs.filter((f) => f !== '.htaccess');
+const files = inputs.filter((f) => f !== '.htaccess' && !f.endsWith('/index.html'));
 execFileSync('unzip', [
   '-q',
   resolve('release/tapnbite-hostinger.zip'),
@@ -77,6 +76,10 @@ execFileSync('unzip', [
   '-d',
   staging + '/dist',
 ]);
+for (const file of ['server/demo.js', 'server/leads.js', 'src/lib/sheet.js']) {
+  mkdirSync(staging + '/' + file.slice(0, file.lastIndexOf('/')), { recursive: true });
+  copyFileSync(file, staging + '/' + file);
+}
 copyFileSync('scripts/hostinger-node.mjs', staging + '/server.mjs');
 writeFileSync(staging + '/manifest.json', JSON.stringify({ ...routes, files }));
 writeFileSync(
@@ -92,9 +95,18 @@ writeFileSync(
   }),
 );
 const nodeZip = resolve('.seo/hostinger-node-' + process.pid + '.zip');
-execFileSync('zip', ['-q', '-X', '-r', nodeZip, 'package.json', 'server.mjs', 'manifest.json', 'dist'], {
-  cwd: staging,
-});
+execFileSync(
+  'zip',
+  ['-q', '-X', '-r', nodeZip, 'package.json', 'server.mjs', 'manifest.json', 'dist', 'server', 'src'],
+  {
+    cwd: staging,
+  },
+);
 execFileSync('unzip', ['-tq', nodeZip]);
+assert(
+  !execFileSync('unzip', ['-Z1', nodeZip], { encoding: 'utf8' })
+    .split('\n')
+    .some((f) => f.includes('.env')),
+);
 renameSync(nodeZip, 'release/tapnbite-hostinger-node.zip');
 console.log('Verified alternative Node archive release/tapnbite-hostinger-node.zip');

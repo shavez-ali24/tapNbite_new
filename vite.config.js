@@ -31,7 +31,7 @@ export default defineConfig(({ mode }) => ({
     {
       name: 'static-status',
       configureServer(server) {
-        const files = new Map();
+        const files = new Map([['/demo-config.json', '{"enabled":false}']]);
         generateDiscovery({
           origin: 'https://tapnbite.com',
           staging: true,

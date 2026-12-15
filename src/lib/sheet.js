@@ -11,11 +11,6 @@ export async function writeSheet(endpoint, lead) {
   try {
     res = await fetch(endpoint, { method: 'POST', body, signal: AbortSignal.timeout(12000) });
   } catch {
-    // A correctly deployed Web App ("Who has access: Anyone") answers with readable
-    // CORS headers. A throw here means the request never got through — almost always
-    // a 401 from a deployment that still requires a Google sign-in. Never report that
-    // as success: a `mode: 'no-cors'` retry would look like it worked and silently
-    // drop the lead.
     return false;
   }
 
@@ -28,10 +23,12 @@ export async function writeSheet(endpoint, lead) {
 
   try {
     const decoded = JSON.parse(text);
-    const result = String(decoded.result ?? decoded.status ?? '').toLowerCase();
-    if (decoded.ok === false) return false;
-    if (result === 'error' || result === 'fail' || result === 'failure') return false;
-    return result === 'success' || result === 'ok' || decoded.ok === true;
+    const statuses = [decoded.result, decoded.status].filter((v) => v !== undefined);
+    if ('ok' in decoded && decoded.ok !== true) return false;
+    return (
+      (statuses.length > 0 || decoded.ok === true) &&
+      statuses.every((value) => typeof value === 'string' && /^(success|ok)$/i.test(value))
+    );
   } catch {
     // Not JSON. If Google served its sign-in page instead of the script, that is a
     // misconfigured deployment, not a written row.

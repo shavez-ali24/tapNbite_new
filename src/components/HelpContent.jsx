@@ -66,7 +66,7 @@ export default function HelpContent({ page }) {
       )}
       <p className="text-sm">
         Reviewed <time dateTime={brand.reviewed}>{brand.reviewed}</time> against{' '}
-        <Link to="/features">Tap N Bite features</Link> and <Link to="/pricing">launch pricing</Link>.
+        <Link to="/features">Tap N Bite features</Link> and <Link to="/pricing">monthly and annual pricing</Link>.
       </p>
     </>
   );

@@ -1,13 +1,13 @@
 import {contact} from '../data/contact.js';
 import useScrollReveal from '../hooks/useScrollReveal.js';
-import {useTestMode} from '../lib/analytics.js';
+import { useLocation } from 'react-router-dom';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '../components/icons.jsx';
 import { gsap, prefersReducedMotion } from '../lib/animate.js';
 
 export default function ThankYou() {
- const testMode=useTestMode()
+ const accepted = useLocation().state?.accepted === true
   useScrollReveal();
   const sealRef = useRef(null);
 
@@ -68,9 +68,9 @@ export default function ThankYou() {
             <path data-tick strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
           </svg>
         </span>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Thank you for reaching out.</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{accepted ? 'Demo request received' : 'Contact Tap N Bite'}</h1>
         <p className="mt-4 text-lg leading-relaxed text-slate-700">
-          {testMode?'Local test complete. No information was sent.':'We received your request. Our team will get back to you shortly.'}
+          {accepted ? 'Our team will contact you to arrange the demo.' : 'Message the team on WhatsApp to arrange a demo.'}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link

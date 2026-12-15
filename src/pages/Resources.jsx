@@ -1,3 +1,7 @@
+import { brand, priceLabel } from '../data/knowledge.js';
+import WorkflowExample from '../components/WorkflowExample.jsx';
+import DemoLink from '../components/DemoLink.jsx';
+import TableOrderTrial from '../components/TableOrderTrial.jsx';
 import HelpContent from '../components/HelpContent.jsx'
 import { contact, email } from '../data/contact.js';
 import GuideActions from '../components/GuideActions.jsx';
@@ -191,7 +195,7 @@ export default function Resources({ p }) {
               <h2>Plan a walkthrough</h2>
               <p>
                 Bring one difficult order and a sample menu. We can walk through setup, staff permissions and
-                launch terms. Leave a preferred call time or email{' '}
+                pricing. {brand.pricing} You can also email{' '}
                 <a href={contact.mail}>{email}</a>.
               </p>
             </div>
@@ -211,8 +215,13 @@ export default function Resources({ p }) {
         )}
         {p.path === '/blog' && <Blog />}
         {p.path === '/locations' && LocationReview && <LocationReview />}
+        {p.path === '/qr-code-ordering' && <div className="flex flex-wrap items-center gap-5">
+          <Link to="/pricing">India · {priceLabel}</Link><DemoLink />
+        </div>}
         {p.problem && <p>{p.problem}</p>}
-        {p.image && (
+        {p.path === '/qr-code-ordering' && <TableOrderTrial />}
+        {p.example && <WorkflowExample name={p.example} />}
+        {p.image && p.image !== 'logo' && (
           <Picture
             src={'/images/' + p.image + '.png'}
             alt={p.alt}
@@ -222,7 +231,7 @@ export default function Resources({ p }) {
         )}
         {p.steps && (
           <>
-            <h2>Try it during a practice shift</h2>
+            <h2>{p.path === '/qr-code-ordering' ? 'How a table order reaches the kitchen' : 'Try it during a practice shift'}</h2>
             <ol className="list-decimal space-y-4 pl-6">
               {p.steps.map((step) => (
                 <li key={step}>{step}</li>
@@ -249,9 +258,7 @@ export default function Resources({ p }) {
               {p.pricing} <a href={p.pricingSource}>{p.vendor} pricing</a>
             </p>
             <p>
-              <Link to="/pricing">Tap N Bite’s launch terms</Link> include a one-time setup charge confirmed
-              during a demo. The software has no recurring fee during launch. Request written terms for the
-              same period and number of outlets from both suppliers.
+              <Link to="/pricing">Tap N Bite pricing</Link> · {brand.pricing} Compare both quotes for the same period and number of restaurants.
             </p>
             <h2>A test for both demos</h2>
             <p>{p.test}</p>

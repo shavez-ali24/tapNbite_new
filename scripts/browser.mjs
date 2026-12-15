@@ -146,7 +146,7 @@ try {
   await page.getByLabel('Ask about Tap N Bite').click();
   await page.getByPlaceholder('Type your question…').fill('Test');
   await page.getByLabel('Send message').click();
-  await page.getByText(/Local test only/).waitFor();
+  await page.getByText(/Chat is unavailable/).waitFor();
   // Observe default handling after app listeners, then cancel in the test before opening external apps.
   for (const path of [
     '/',
@@ -199,17 +199,47 @@ try {
       await a.click({ trial: true, timeout: 4000 });
     }
     await actions.first().click();
-    await page.locator('#restaurantName').waitFor();
+    await page.locator('main a[data-demo]').waitFor();
   }
-  for (const fail of [true, false]) {
-    await page.goto('/request-demo' + (fail ? '?testFailure=1' : ''));
-    await page.locator('#restaurantName').fill('Test');
-    await page.locator('#email').fill('test@example.invalid');
-    await page.locator('#phone').fill('0000000000');
-    await page.locator('form button[type=submit]').first().click();
-    if (fail) await page.getByRole('alert').waitFor();
-    else await page.getByText(/Local test complete/).waitFor();
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const path of [
+      '/',
+      '/features',
+      '/pricing',
+      '/about',
+      '/qr-code-ordering',
+      '/request-demo',
+      ...paths.filter((p) => p.startsWith('/compare/')),
+    ]) {
+      for (const navigate of [() => page.goto(path), () => page.reload()]) {
+        assert.equal((await navigate()).status(), 200);
+        await page.locator('main h1').waitFor();
+        assert.equal(
+          await page.locator('link[rel=canonical]').getAttribute('href'),
+          'https://tapnbite.com' + path,
+        );
+        assert.equal(await page.locator('#restaurantName').count(), 0);
+        if (['/', '/pricing', '/request-demo', '/qr-code-ordering'].includes(path)) {
+          const links = page.locator('main a[data-demo]');
+          assert.equal(await links.count(), path === '/' ? 2 : 1);
+          for (const link of await links.all()) {
+            const url = new URL(await link.getAttribute('href'));
+            assert.equal(url.origin + url.pathname, 'https://wa.me/919286617017');
+            assert.match(url.searchParams.get('text'), /demo/);
+            await link.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+            await link.click({ trial: true, timeout: 4000 });
+          }
+        }
+      }
+      if (path === '/qr-code-ordering') {
+        await page.getByText('Simulate QR scan').click();
+        await page.getByText('Place sample order').click();
+        await page.getByText('New order · Table 7').waitFor();
+      }
+    }
   }
+  console.log('Mobile and desktop direct pages, refresh, WhatsApp fallback and table demo passed');
   if (paths.includes('/locations')) {
     await page.goto('/locations');
     await page.locator('main input').fill('Bangalore');
@@ -233,7 +263,7 @@ try {
   assert.equal(await page.locator('output').textContent(), '30 %');
   assert.deepEqual([...new Set(errors)], []);
   console.log(
-    'Menu, refresh, chat, mock forms, contact links, QR, calculator, console and network checks passed',
+    'Menu, refresh, chat, demo links, contact links, QR, calculator, console and network checks passed',
   );
 } finally {
   await browser?.close();

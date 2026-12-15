@@ -44,7 +44,7 @@ Use port 5175 for draft content and port 4173 for the production-format HTML. Mo
 
 ## Hostinger packaging follow-up
 
-- [x] Created and locally tested separate File Manager and Node.js archives. See [Hostinger instructions](docs/seo/HOSTINGER.md). The standard dist preview retains simulated submissions.
+- [x] Created and locally tested separate File Manager and Node.js archives. See [Hostinger instructions](docs/seo/HOSTINGER.md). The standard dist preview uses WhatsApp for demos.
 - [x] Verified Apache and Node routing and exact token, simulated form errors and success, and checked WhatsApp behaviour on the intended origin. No external delivery.
 - [ ] Hostinger release, real enquiry validation and analytics activation remain pending. Chatbot hosting excluded by request.
 
